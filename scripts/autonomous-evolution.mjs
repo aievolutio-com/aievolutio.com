@@ -3398,8 +3398,18 @@ async function runTelemetryCritic(flags = {}) {
   const gscToken = process.env.GSC_ACCESS_TOKEN || accessToken || "";
   if (gscSiteUrl && gscToken) {
     gscQueries = await fetchGscDemandQueries(gscSiteUrl, gscToken);
-    if (gscQueries && gscQueries.length > 0) {
-      console.log(`Sensor GSC activo: ${gscQueries.length} consultas reales detectadas.`);
+    if (Array.isArray(gscQueries) && gscQueries.length > 0) {
+      console.log(
+        `Sensor GSC conectado (${gscSiteUrl}): ${gscQueries.length} consultas reales detectadas.`,
+      );
+    } else if (Array.isArray(gscQueries)) {
+      console.log(
+        `Sensor GSC conectado (${gscSiteUrl}): 0 consultas indexadas todavía en los últimos 28 días.`,
+      );
+    } else {
+      console.log(
+        `Sensor GSC: sin respuesta válida para ${gscSiteUrl} (revisa permiso Restringido de la cuenta de servicio y activación de searchconsole.googleapis.com).`,
+      );
     }
   }
 
@@ -4011,7 +4021,9 @@ async function runSelfHealer(
           .slice(0, 4)
           .map((q) => `«${q.query}» (${q.impressions} imp, CTR ${q.ctr}%)`)
           .join(" · ")
-      : "Pendiente habilitar `GSC_SITE_URL` y permiso `webmasters.readonly` en Search Console";
+      : Array.isArray(telemetry.gscQueries)
+        ? "Conectado (0 consultas indexadas todavía en los últimos 28 días)"
+        : "Pendiente habilitar permiso en Search Console y API `searchconsole.googleapis.com`";
 
   const digestContent = `# Informe de Evolución Autónoma — AIEvolutio
 

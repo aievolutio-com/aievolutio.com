@@ -70,37 +70,55 @@ export async function fetchGscDemandQueries(
   const startDate = options.startDate || startDateObj.toISOString().slice(0, 10);
 
   try {
-    const encodedSite = encodeURIComponent(siteUrl);
-    const res = await fetchImpl(
-      `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}/searchAnalytics/query`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          "Content-Type": "application/json",
+    const candidates = [siteUrl];
+    if (!options.noFallback) {
+      if (/^https?:\/\/([^/]+)\/?$/i.test(siteUrl)) {
+        const host = siteUrl.replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+        candidates.push(`sc-domain:${host}`);
+      } else if (/^sc-domain:(.+)$/i.test(siteUrl)) {
+        const host = siteUrl.replace(/^sc-domain:/i, "").trim();
+        candidates.push(`https://${host}/`);
+      }
+    }
+
+    for (const candidateUrl of candidates) {
+      const encodedSite = encodeURIComponent(candidateUrl);
+      const res = await fetchImpl(
+        `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}/searchAnalytics/query`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            startDate,
+            endDate,
+            dimensions: ["query"],
+            rowLimit: 15,
+          }),
         },
-        body: JSON.stringify({
-          startDate,
-          endDate,
-          dimensions: ["query"],
-          rowLimit: 15,
-        }),
-      },
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    const rows = Array.isArray(data.rows) ? data.rows : [];
-    return rows
-      .map((r) => ({
-        query: String(r?.keys?.[0] || "").trim(),
-        clicks: Number(r?.clicks || 0),
-        impressions: Number(r?.impressions || 0),
-        ctr: Math.round(Number(r?.ctr || 0) * 1000) / 10,
-        position: Math.round(Number(r?.position || 0) * 10) / 10,
-      }))
-      .filter((q) => q.query && q.impressions >= 1)
-      .sort((a, b) => b.impressions - a.impressions);
-  } catch {
+      );
+      if (!res.ok) {
+        console.warn(`[GSC API] HTTP ${res.status} al consultar "${candidateUrl}".`);
+        continue;
+      }
+      const data = await res.json();
+      const rows = Array.isArray(data.rows) ? data.rows : [];
+      return rows
+        .map((r) => ({
+          query: String(r?.keys?.[0] || "").trim(),
+          clicks: Number(r?.clicks || 0),
+          impressions: Number(r?.impressions || 0),
+          ctr: Math.round(Number(r?.ctr || 0) * 1000) / 10,
+          position: Math.round(Number(r?.position || 0) * 10) / 10,
+        }))
+        .filter((q) => q.query && q.impressions >= 1)
+        .sort((a, b) => b.impressions - a.impressions);
+    }
+    return null;
+  } catch (err) {
+    console.warn(`[GSC API] Error consultando Search Console: ${err.message}`);
     return null;
   }
 }
