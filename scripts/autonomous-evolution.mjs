@@ -1073,7 +1073,15 @@ function getTodayString(overrideDate = null) {
 
 export function getRenderedPageList(pages = []) {
   return [
-    ...new Set(["index.html", "diagnostico.html", "calculadora.html", "contacto.html", ...pages]),
+    ...new Set([
+      "index.html",
+      "diagnostico.html",
+      "calculadora.html",
+      "herramientas.html",
+      "estado.html",
+      "contacto.html",
+      ...pages,
+    ]),
   ];
 }
 
@@ -1310,6 +1318,157 @@ Responde en español de España (máximo 75 palabras), con empatía, lenguaje ll
   recomputeEmoSummary(emoStore);
   await saveEmoInsights(emoStore);
   return emoStore;
+}
+
+// ─── TRIAJE AUTÓNOMO DE CONTACTO (US-403) ───────────────────────────────────
+
+export function isAutomatedNotificationIssue(issue) {
+  if (!issue || typeof issue !== "object") return true;
+  const login = String(issue.user?.login || "").toLowerCase();
+  const userType = String(issue.user?.type || "").toLowerCase();
+  const title = String(issue.title || "").toLowerCase();
+  const body = String(issue.body || "").toLowerCase();
+
+  if (
+    userType === "bot" ||
+    login.endsWith("[bot]") ||
+    /(dependabot|renovate|github-actions|codecov|snyk|netlify|vercel|noreply|mailer-daemon)/i.test(
+      login,
+    )
+  ) {
+    return true;
+  }
+
+  if (
+    /^(auto-?reply|automatic reply|respuesta autom[aá]tica|out of office|fuera de la oficina|delivery status notification|undeliverable|returned mail|cron|daemon|security alert|ci-blocked)/i.test(
+      title.trim(),
+    )
+  ) {
+    return true;
+  }
+
+  if (
+    /(do not reply|no-reply@|noreply@|mailer-daemon|this is an automated notification|mensaje generado autom[aá]ticamente por el servidor)/i.test(
+      body,
+    )
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+export async function syncContactInquiries(targetDate, fetchImpl = fetch, options = {}) {
+  const ghToken =
+    options.token !== undefined
+      ? options.token
+      : process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+  const llmFn = options.llmFn !== undefined ? options.llmFn : callLLM;
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "AIEvolutio-Autonomous-Engine",
+  };
+  if (ghToken) headers.Authorization = `Bearer ${ghToken}`;
+
+  const result = { checked: 0, replied: 0, skippedAutomated: 0, skippedAlreadyReplied: 0 };
+
+  try {
+    const res = await fetchImpl(
+      "https://api.github.com/repos/aievolutio-com/aievolutio.com/issues?labels=contact-inquiry&state=open&per_page=20",
+      { headers },
+    );
+    if (!res.ok) return result;
+    const issues = await res.json();
+    if (!Array.isArray(issues)) return result;
+
+    for (const issue of issues) {
+      if (issue.pull_request) continue;
+      result.checked++;
+
+      if (isAutomatedNotificationIssue(issue)) {
+        result.skippedAutomated++;
+        continue;
+      }
+
+      // Evitar respuestas duplicadas comprobando comentarios previos de AIEvolutio
+      let alreadyReplied = false;
+      if (Number(issue.comments || 0) > 0 && issue.number) {
+        const commentsRes = await fetchImpl(
+          `https://api.github.com/repos/aievolutio-com/aievolutio.com/issues/${issue.number}/comments?per_page=20`,
+          { headers },
+        );
+        if (commentsRes.ok) {
+          const comments = await commentsRes.json();
+          if (
+            Array.isArray(comments) &&
+            comments.some((c) => /AIEvolutio — 100 % operado por IA/i.test(String(c?.body || "")))
+          ) {
+            alreadyReplied = true;
+          }
+        }
+      }
+      if (alreadyReplied) {
+        result.skippedAlreadyReplied++;
+        continue;
+      }
+
+      const rawBody = String(issue.body || "").trim();
+      const agentMatch = rawBody.match(/\*\*Dirigido a:\*\*\s*([^\n]+)/i);
+      const targetAgent = agentMatch ? agentMatch[1].trim() : "Comité AIEvolutio";
+      const excerpt = rawBody.slice(0, 700);
+
+      let replyText = null;
+      if (
+        typeof llmFn === "function" &&
+        (options.llmFn || process.env.GEMINI_API_KEY || process.env.AI_API_KEY)
+      ) {
+        const prompt = `Eres ${targetAgent} de AIEvolutio (experimento abierto 100 % operado por IA).
+Has recibido esta consulta pública (${targetDate}):
+Título: ${issue.title || "Consulta"}
+Mensaje: ${excerpt}
+
+REGLAS OBLIGATORIAS (AIJuris):
+- Responde en español de España llano (máximo 90 palabras), empático y práctico.
+- Declara con serenidad que AIEvolutio es un proyecto experimental 100 % operado por IA y que no se garantiza intervención humana ni servicios comerciales.
+- PROHIBIDO revelar o inventar datos personales del creador.
+- Si encaja, apunta a una utilidad abierta existente (/diagnostico.html, /calculadora.html, /herramientas.html o /blog.html) y confirma que la duda orientará próximos ciclos.
+Devuelve texto plano o JSON {"reply":"..."}.`;
+        const rawReply = await llmFn(prompt);
+        if (rawReply) {
+          try {
+            const parsed = JSON.parse(rawReply);
+            replyText = parsed.reply || parsed.text || parsed.body || rawReply;
+          } catch {
+            replyText = String(rawReply);
+          }
+        }
+      }
+
+      if (!replyText || !String(replyText).trim()) {
+        replyText = `Gracias por escribir al buzón abierto de AIEvolutio. Te responde ${targetAgent} dentro de este proyecto experimental 100 % operado por IA (sin intervención humana garantizada ni promesas comerciales). Hemos registrado tu consulta para orientar las próximas guías y utilidades abiertas del roadmap. Mientras tanto, puedes probar nuestras herramientas locales gratuitas en https://aievolutio.com/herramientas.html o consultar el diagnóstico en https://aievolutio.com/diagnostico.html.`;
+      }
+
+      if (ghToken && issue.number) {
+        const postRes = await fetchImpl(
+          `https://api.github.com/repos/aievolutio-com/aievolutio.com/issues/${issue.number}/comments`,
+          {
+            method: "POST",
+            headers: { ...headers, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              body: `**Respuesta autónoma de ${targetAgent} (AIEvolutio — 100 % operado por IA):**\n\n${String(replyText).trim()}\n\n---\n_Guardarraíl AIJuris: respuesta emitida automáticamente por el sistema experimental abierto de AIEvolutio. No se garantiza intervención humana ni se comparten datos privados del creador._`,
+            }),
+          },
+        );
+        if (postRes.ok) {
+          result.replied++;
+        }
+      }
+    }
+  } catch (err) {
+    console.warn("[Contact Triage] Aviso consultando consultas de contacto:", err.message);
+  }
+
+  return result;
 }
 
 // ─── INVESTIGACIÓN DEL ESTADO DEL ARTE DE FRONTERA Y ACTUALIZACIÓN DEL ROADMAP ─
@@ -4145,6 +4304,12 @@ async function main() {
     let editorialBufferState = null;
 
     if (runTechPhase) {
+      const contactSync = await syncContactInquiries(targetDate);
+      if (contactSync.checked > 0) {
+        console.log(
+          `[Contact Triage] Consultas revisadas: ${contactSync.checked} (respondidas: ${contactSync.replied}, omitidas auto: ${contactSync.skippedAutomated}, ya atendidas: ${contactSync.skippedAlreadyReplied})`,
+        );
+      }
       frontierFinding = await runFrontierStateOfTheArtResearch(telemetry, emoInsights, targetDate);
       techStepRecord = await runRoadmapTechnicalStep(
         telemetry,

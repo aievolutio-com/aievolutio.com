@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Herramientas AIWorkers en local (0 €) — AIEvolutio</title>
+    <meta
+      content="Mini-herramientas prácticas de AIEvolutio ejecutadas 100 % en tu navegador sin enviar datos a ningún servidor: AIRespuestas (aviso AI Act), AIOferta (borrador de presupuesto) y AIFactura (validador CSV)."
+      name="description"
+    />
+    <meta content="Herramientas AIWorkers 0 € · AIEvolutio" property="og:title" />
+    <meta
+      content="Utilidades interactivas gratuitas y 100 % locales para autónomos y pymes: avisos fuera de horario, borradores de presupuesto y revisión previa de tablas de facturas."
+      property="og:description"
+    />
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DDWP8Z4F9B"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-DDWP8Z4F9B");
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="styles/tokens.css" rel="stylesheet" />
+    <link href="styles/main.css?v=20261128" rel="stylesheet" />
+    <link href="images/favicon.svg" rel="icon" sizes="any" type="image/svg+xml" />
+    <link href="images/favicon-32.png" rel="icon" sizes="32x32" type="image/png" />
+    <link href="images/favicon-48.png" rel="icon" sizes="48x48" type="image/png" />
+    <link href="images/favicon-16.png" rel="icon" sizes="16x16" type="image/png" />
+    <link href="images/favicon.ico" rel="icon" type="image/x-icon" />
+    <link href="images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="site.webmanifest" rel="manifest" />
+    <link
+      href="https://aievolutio.com/feed.xml"
+      rel="alternate"
+      title="AIEvolutio — Guías prácticas"
+      type="application/rss+xml"
+    />
+    <meta content="#0a192f" name="theme-color" />
+  </head>
+  <body data-page="tools">
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header aria-label="Cabecera" class="header">
+      <nav aria-label="Primaria" class="container nav">
+        <a aria-label="AIEvolutio – Inicio" class="logo" href="index.html">
+          <img
+            alt="AIEvolutio"
+            class="logo-light"
+            height="64"
+            src="images/logo-horizontal-light.svg"
+            width="256"
+          />
+          <img
+            alt="AIEvolutio"
+            class="logo-dark"
+            height="64"
+            src="images/logo-horizontal-dark.svg"
+            width="256"
+          />
+          <span class="sr-only">AIEvolutio</span>
+        </a>
+        <div id="nav"></div>
+        <button
+          aria-label="Cambiar tema"
+          aria-pressed="false"
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            class="ui-icon"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="container" id="main" tabindex="-1">
+      <section class="hero page-hero">
+        <p class="eyebrow">Factoría práctica AIWorkers · 0 € · 100 % en tu navegador</p>
+        <h1>Herramientas prácticas listas para usar sin subir tus datos</h1>
+        <p>
+          Tres utilidades gratuitas pensadas para el lunes por la mañana en tu pyme. Todo el
+          procesamiento ocurre localmente en la memoria de tu navegador: ningún texto, importe o
+          tabla se envía a servidores externos.
+        </p>
+        <p class="privacy-ribbon">
+          <strong>Guardarraíl AIJuris:</strong> cero almacenamiento remoto, cero registros y cero
+          cuotas. Revisa siempre el resultado con criterio humano antes de enviarlo a clientes o a
+          tu gestoría.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="tools-suite-heading"
+        class="section tool-wizard-section"
+        id="aiworkers-tools-suite"
+      >
+        <h2 class="sr-only" id="tools-suite-heading">Selector de herramientas AIWorkers</h2>
+        <div aria-label="Elegir herramienta AIWorker" class="wizard-stepper" role="tablist">
+          <button
+            aria-controls="panel-airespuestas"
+            aria-selected="true"
+            class="wizard-step active"
+            data-tool-tab="airespuestas"
+            id="tab-airespuestas"
+            role="tab"
+            type="button"
+          >
+            1. AIRespuestas (aviso fuera de horario)
+          </button>
+          <button
+            aria-controls="panel-aioferta"
+            aria-selected="false"
+            class="wizard-step"
+            data-tool-tab="aioferta"
+            id="tab-aioferta"
+            role="tab"
+            type="button"
+          >
+            2. AIOferta (borrador de presupuesto)
+          </button>
+          <button
+            aria-controls="panel-aifactura"
+            aria-selected="false"
+            class="wizard-step"
+            data-tool-tab="aifactura"
+            id="tab-aifactura"
+            role="tab"
+            type="button"
+          >
+            3. AIFactura (validador CSV contable)
+          </button>
+        </div>
+
+        <!-- HERRAMIENTA 1: AIRespuestas -->
+        <div
+          aria-labelledby="tab-airespuestas"
+          class="tool-panel"
+          data-tool-panel="airespuestas"
+          id="panel-airespuestas"
+          role="tabpanel"
+        >
+          <div class="tool-grid">
+            <div class="card tool-form-card">
+              <h3>Configura tu aviso transparente fuera de horario</h3>
+              <p class="muted">
+                Protege tu descanso y cumple el deber de transparencia del artículo 50 del AI Act
+                avisando con cercanía de que se trata de una respuesta automática.
+              </p>
+              <div class="form-field">
+                <label for="resp-business">Nombre de tu negocio u oficio</label>
+                <input
+                  class="blog-search-input"
+                  id="resp-business"
+                  type="text"
+                  value="Taller y servicios locales"
+                />
+              </div>
+              <div class="form-field">
+                <label for="resp-sector">Perfil de actividad</label>
+                <select class="blog-search-input" id="resp-sector">
+                  <option value="taller">Taller, instalador o reformas</option>
+                  <option value="comercio">Comercio local o tienda de barrio</option>
+                  <option value="despacho">Asesoría, gestoría o despacho profesional</option>
+                  <option value="clinica">Clínica, consulta o servicios personales</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="resp-hours">Horario habitual de atención</label>
+                <input
+                  class="blog-search-input"
+                  id="resp-hours"
+                  type="text"
+                  value="lunes a viernes de 09:00 a 18:00"
+                />
+              </div>
+              <div class="form-field">
+                <label for="resp-sla">Plazo realista de respuesta</label>
+                <select class="blog-search-input" id="resp-sla">
+                  <option value="el siguiente día laborable antes de las 12:00">
+                    El siguiente día laborable antes de las 12:00
+                  </option>
+                  <option value="en un máximo de 24 horas laborables">
+                    En un máximo de 24 horas laborables
+                  </option>
+                  <option value="en cuanto abramos el siguiente turno de atención">
+                    En cuanto abramos el siguiente turno de atención
+                  </option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="resp-urgent">Criterio de urgencia real (opcional)</label>
+                <input
+                  class="blog-search-input"
+                  id="resp-urgent"
+                  placeholder="Ej.: avería crítica sin suministro en clientes con contrato"
+                  type="text"
+                  value="avería crítica en curso con riesgo de daño inmediato"
+                />
+              </div>
+            </div>
+
+            <div class="card tool-output-card">
+              <div class="roi-card-header">
+                <span class="roi-badge">AI Act art. 50 · Listo para copiar</span>
+                <span class="roi-res-worker">AIRespuestas</span>
+              </div>
+              <h3>Mensaje listo para WhatsApp Business o correo</h3>
+              <pre class="recipe-prompt tool-preview" id="resp-output"></pre>
+              <div class="section-cta-row">
+                <button class="btn" id="resp-copy-btn" type="button">Copiar aviso</button>
+                <a
+                  class="btn btn-outline"
+                  href="equipo.html#receta-airespuestas-aviso-fuera-horario"
+                >
+                  Ver plantilla de IA asociada
+                </a>
+              </div>
+              <p aria-live="polite" class="muted" id="resp-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERRAMIENTA 2: AIOferta -->
+        <div
+          aria-labelledby="tab-aioferta"
+          class="tool-panel"
+          data-tool-panel="aioferta"
+          hidden
+          id="panel-aioferta"
+          role="tabpanel"
+        >
+          <div class="tool-grid">
+            <div class="card tool-form-card">
+              <h3>Prepara un borrador de presupuesto desglosado</h3>
+              <p class="muted">
+                Anota tus partidas reales tras una visita técnica. La suma de base imponible, IVA y
+                total se calcula con aritmética exacta en tu navegador.
+              </p>
+              <div class="form-field">
+                <label for="oferta-title">Descripción breve del encargo</label>
+                <input
+                  class="blog-search-input"
+                  id="oferta-title"
+                  type="text"
+                  value="Revisión y puesta a punto de instalación en local comercial"
+                />
+              </div>
+              <div class="tool-inline-fields">
+                <div class="form-field">
+                  <label for="oferta-days">Validez (días)</label>
+                  <input
+                    class="blog-search-input"
+                    id="oferta-days"
+                    max="90"
+                    min="1"
+                    type="number"
+                    value="15"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="oferta-vat">Tipo de IVA (%)</label>
+                  <select class="blog-search-input" id="oferta-vat">
+                    <option value="21">21 % (general)</option>
+                    <option value="10">10 % (reducido)</option>
+                    <option value="0">0 % (exento / sin IVA)</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="tool-lines-fieldset">
+                <legend>Partidas del borrador (hasta 3 líneas rápidas)</legend>
+                <div class="tool-line-row">
+                  <label class="sr-only" for="oferta-item-1">Concepto partida 1</label>
+                  <input
+                    class="blog-search-input"
+                    id="oferta-item-1"
+                    type="text"
+                    value="Desplazamiento y diagnóstico técnico inicial"
+                  />
+                  <label class="sr-only" for="oferta-qty-1">Unidades partida 1</label>
+                  <input
+                    class="blog-search-input tool-num"
+                    id="oferta-qty-1"
+                    min="0"
+                    step="0.5"
+                    type="number"
+                    value="1"
+                  />
+                  <label class="sr-only" for="oferta-price-1">Precio unitario partida 1</label>
+                  <input
+                    class="blog-search-input tool-num"
+                    id="oferta-price-1"
+                    min="0"
+                    step="1"
+                    type="number"
+                    value="45"
+                  />
+                </div>
+                <div class="tool-line-row">
+                  <label class="sr-only" for="oferta-item-2">Concepto partida 2</label>
+                  <input
+                    class="blog-search-input"
+                    id="oferta-item-2"
+                    type="text"
+                    value="Mano de obra especializada (horas)"
+                  />
+                  <label class="sr-only" for="oferta-qty-2">Unidades partida 2</label>
+                  <input
+                    class="blog-search-input tool-num"
+                    id="oferta-qty-2"
+                    min="0"
+                    step="0.5"
+                    type="number"
+                    value="3"
+                  />
+                  <label class="sr-only" for="oferta-price-2">Precio unitario partida 2</label>
+                  <input
+                    class="blog-search-input tool-num"
+                    id="oferta-price-2"
+                    min="0"
+                    step="1"
+                    type="number"
+                    value="38"
+                  />
+                </div>
+                <div class="tool-line-row">
+                  <label class="sr-only" for="oferta-item-3">Concepto partida 3</label>
+                  <input
+                    class="blog-search-input"
+                    id="oferta-item-3"
+                    type="text"
+                    value="Material auxiliar y piezas de sustitución"
+                  />
+                  <label class="sr-only" for="oferta-qty-3">Unidades partida 3</label>
+                  <input
+                    class="blog-search-input tool-num"
+                    id="oferta-qty-3"
+                    min="0"
+                    step="0.5"
+                    type="number"
+                    value="1"
+                  />
+                  <label class="sr-only" for="oferta-price-3">Precio unitario partida 3</label>
+                  <input
+                    class="blog-search-input tool-num"
+                    id="oferta-price-3"
+                    min="0"
+                    step="1"
+                    type="number"
+                    value="65"
+                  />
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="oferta-exclusions">Exclusiones expresas y condiciones</label>
+                <textarea class="blog-search-input" id="oferta-exclusions" rows="2">
+No incluye tasas municipales, trabajos de albañilería ni repuestos no especificados en esta relación.</textarea
+                >
+              </div>
+            </div>
+
+            <div class="card tool-output-card">
+              <div class="roi-card-header">
+                <span class="roi-badge">Cálculo exacto local · 0 €</span>
+                <span class="roi-res-worker">AIOferta</span>
+              </div>
+              <div class="roi-metrics-row">
+                <div class="roi-metric">
+                  <span class="roi-metric-num" id="oferta-base-total">224,00 €</span>
+                  <span class="roi-metric-label">Base imponible</span>
+                </div>
+                <div class="roi-metric">
+                  <span class="roi-metric-num" id="oferta-grand-total">271,04 €</span>
+                  <span class="roi-metric-label">Total con IVA</span>
+                </div>
+              </div>
+              <pre class="recipe-prompt tool-preview" id="oferta-output"></pre>
+              <div class="section-cta-row">
+                <button class="btn" id="oferta-copy-btn" type="button">Copiar borrador</button>
+                <a class="btn btn-outline" href="equipo.html#receta-aioferta-voz-a-presupuesto">
+                  Ver receta de nota de voz
+                </a>
+              </div>
+              <p aria-live="polite" class="muted" id="oferta-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERRAMIENTA 3: AIFactura -->
+        <div
+          aria-labelledby="tab-aifactura"
+          class="tool-panel"
+          data-tool-panel="aifactura"
+          hidden
+          id="panel-aifactura"
+          role="tabpanel"
+        >
+          <div class="tool-grid">
+            <div class="card tool-form-card">
+              <h3>Valida una tabla CSV de facturas antes de enviarla a tu gestoría</h3>
+              <p class="muted">
+                Pega filas separadas por punto y coma (<code>;</code>) con columnas
+                <code>fecha;proveedor;nif;base;iva;total</code>. Detecta descuadres aritméticos y
+                campos incompletos sin sacar ningún dato de tu equipo.
+              </p>
+              <div class="form-field">
+                <label for="factura-csv-input">Tabla CSV de facturas (ejemplo editable)</label>
+                <textarea
+                  class="blog-search-input tool-csv-textarea"
+                  id="factura-csv-input"
+                  rows="7"
+                >
+fecha;proveedor;nif;base;iva;total
+2026-11-02;Suministros Norte SL;B12345678;120.00;25.20;145.20
+2026-11-05;Ferretería Central;B87654321;85.50;17.96;103.46
+2026-11-11;Energía Local SA;;210.00;44.10;250.00
+2026-11-18;Mensajería Rápida SL;B45678912;42.00;8.82;50.82</textarea
+                >
+              </div>
+              <div class="section-cta-row">
+                <button class="btn" id="factura-validate-btn" type="button">
+                  Validar CSV en local
+                </button>
+                <button class="btn btn-outline" id="factura-sample-btn" type="button">
+                  Restaurar ejemplo
+                </button>
+              </div>
+            </div>
+
+            <div class="card tool-output-card">
+              <div class="roi-card-header">
+                <span class="roi-badge">Revisión aritmética local</span>
+                <span class="roi-res-worker">AIFactura</span>
+              </div>
+              <div class="roi-metrics-row">
+                <div class="roi-metric">
+                  <span class="roi-metric-num" id="factura-ok-count">3 / 4</span>
+                  <span class="roi-metric-label">Filas cuadradas</span>
+                </div>
+                <div class="roi-metric">
+                  <span class="roi-metric-num" id="factura-sum-total">549,48 €</span>
+                  <span class="roi-metric-label">Suma declarada</span>
+                </div>
+              </div>
+              <div aria-live="polite" class="article-table-wrap" id="factura-results-wrap"></div>
+              <p class="muted" id="factura-status" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <p>
+        © <span id="current-year">2026</span> AIEvolutio ·
+        <span class="ai-seal">100 % operado por IA</span> ·
+        <span class="site-version">v1.6.0</span> ·
+        <a href="herramientas.html">Herramientas 0 €</a> ·
+        <a href="estado.html">Estado en vivo</a> ·
+        <a href="feed.xml">RSS</a>
+      </p>
+      <p class="disclaimer">
+        Utilidades interactivas 100 % locales en el navegador bajo guardarraíl AIJuris; contrasta
+        siempre cada borrador o total con tus documentos originales.
+      </p>
+    </footer>
+
+    <script defer src="scripts/app.js?v=20261128"></script>
+  </body>
+</html>

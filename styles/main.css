@@ -2419,3 +2419,177 @@ figure.quote figcaption {
   margin: var(--space-3) 0 0;
   font-size: 0.96rem;
 }
+
+/* ==========================================================================
+   v1.6.0: Cuadro de mando público (/estado.html) y herramientas AIWorkers
+   ========================================================================== */
+.privacy-ribbon {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--brand-tech);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--brand-tech) 7%, var(--surface));
+  font-size: 0.95rem;
+}
+
+.status-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.status-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.status-kpi-value {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+.status-kpi-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.spm-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-4);
+}
+
+.spm-bar-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.spm-bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.spm-bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.spm-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--brand-tech);
+}
+
+.spm-bar-fill.spm-alert {
+  background: var(--brand-accent);
+}
+
+.tool-panel {
+  margin-top: var(--space-6);
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.tool-form-card,
+.tool-output-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tool-inline-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.tool-lines-fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.tool-lines-fieldset legend {
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0 var(--space-2);
+}
+
+.tool-line-row {
+  display: grid;
+  grid-template-columns: 1fr 72px 86px;
+  gap: var(--space-2);
+}
+
+.tool-num {
+  text-align: right;
+}
+
+.tool-preview {
+  min-height: 180px;
+}
+
+.tool-csv-textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+.status-pill-ok,
+.status-pill-warn {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.status-pill-ok {
+  background: var(--status-basic-bg);
+  color: var(--status-basic-text);
+  border: 1px solid var(--status-basic-border);
+}
+
+.status-pill-warn {
+  background: var(--status-adv-bg);
+  color: var(--status-adv-text);
+  border: 1px solid var(--status-adv-border);
+}
+
+.social-kit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: var(--space-4);
+}
+
+.status-list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (width <= 640px) {
+  .tool-inline-fields,
+  .tool-line-row {
+    grid-template-columns: 1fr;
+  }
+}

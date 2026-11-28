@@ -48,7 +48,7 @@
           ? "diagnostico"
           : page === "calculadora"
             ? "calculadora"
-            : page === "team"
+            : page === "team" || page === "tools" || page === "status"
               ? "aiworkers"
               : page === "contact"
                 ? "contact"
@@ -1337,6 +1337,415 @@
     });
   }
 
+  function setupAiWorkersTools() {
+    const suite = $("#aiworkers-tools-suite");
+    if (!suite) return;
+
+    const formatEur = (value) =>
+      `${Number(value || 0).toLocaleString("es-ES", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })} €`;
+
+    const parseDecimal = (raw) => {
+      const normalized = String(raw ?? "")
+        .trim()
+        .replaceAll("€", "")
+        .replaceAll(" ", "")
+        .replace(",", ".");
+      const num = Number(normalized);
+      return Number.isFinite(num) ? num : Number.NaN;
+    };
+
+    const tabs = $$("[data-tool-tab]", suite);
+    const panels = $$("[data-tool-panel]", suite);
+    const activateTab = (toolKey) => {
+      tabs.forEach((tab) => {
+        const isTarget = tab.getAttribute("data-tool-tab") === toolKey;
+        tab.classList.toggle("active", isTarget);
+        tab.setAttribute("aria-selected", String(isTarget));
+      });
+      panels.forEach((panel) => {
+        const isTarget = panel.getAttribute("data-tool-panel") === toolKey;
+        panel.hidden = !isTarget;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-tool-tab") || "airespuestas";
+        activateTab(key);
+      });
+    });
+
+    const initialHash = String(window.location.hash || "")
+      .replace(/^#/, "")
+      .replace(/^panel-/, "")
+      .toLowerCase();
+    if (["airespuestas", "aioferta", "aifactura"].includes(initialHash)) {
+      activateTab(initialHash);
+    }
+
+    // 1. AIRespuestas: generador local de aviso fuera de horario conforme a AI Act art. 50
+    const respBusiness = $("#resp-business");
+    const respSector = $("#resp-sector");
+    const respHours = $("#resp-hours");
+    const respSla = $("#resp-sla");
+    const respUrgent = $("#resp-urgent");
+    const respOutput = $("#resp-output");
+    const respCopyBtn = $("#resp-copy-btn");
+    const respStatus = $("#resp-status");
+
+    const sectorHints = {
+      taller: "Indícanos brevemente la dirección aproximada y el tipo de trabajo o avería.",
+      comercio: "Déjanos el producto que buscas o el número de pedido para revisarlo al abrir.",
+      despacho:
+        "Para proteger tu privacidad, evita adjuntar DNI, nóminas o datos bancarios por mensajería.",
+      clinica:
+        "Por privacidad (RGPD), no envíes informes médicos ni datos de salud por este canal.",
+    };
+
+    const updateAiRespuestas = () => {
+      if (!respOutput) return;
+      const business = String(respBusiness?.value || "Nuestro equipo").trim() || "Nuestro equipo";
+      const sectorKey = respSector?.value || "taller";
+      const hours =
+        String(respHours?.value || "lunes a viernes de 09:00 a 18:00").trim() ||
+        "lunes a viernes de 09:00 a 18:00";
+      const sla =
+        String(respSla?.value || "el siguiente día laborable antes de las 12:00").trim() ||
+        "el siguiente día laborable antes de las 12:00";
+      const urgent = String(respUrgent?.value || "").trim();
+
+      const lines = [
+        `Hola, gracias por escribir a ${business}.`,
+        "",
+        `Este es un aviso automático (cumplimiento de transparencia del art. 50 del Reglamento europeo de IA). Nuestro horario habitual de atención es de ${hours}.`,
+        "",
+        `Hemos recibido tu mensaje y una persona de nuestro equipo te responderá ${sla}. ${sectorHints[sectorKey] || sectorHints.taller}`,
+      ];
+      if (urgent) {
+        lines.push(
+          "",
+          `Si se trata de una urgencia real (${urgent}), responde indicando la palabra URGENTE y un teléfono de contacto directo.`,
+        );
+      }
+      lines.push("", `Un saludo cordial,\n${business}`);
+      respOutput.textContent = lines.join("\n");
+    };
+
+    [respBusiness, respSector, respHours, respSla, respUrgent].forEach((field) => {
+      if (field) {
+        field.addEventListener("input", updateAiRespuestas);
+        field.addEventListener("change", updateAiRespuestas);
+      }
+    });
+
+    if (respCopyBtn) {
+      respCopyBtn.addEventListener("click", async () => {
+        const text = respOutput?.textContent || "";
+        if (!text) return;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            await navigator.clipboard.writeText(text);
+          }
+          if (respStatus) {
+            respStatus.textContent =
+              "Aviso copiado al portapapeles. Revísalo antes de activarlo en WhatsApp o correo.";
+          }
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "aiworker_tool_use", {
+              worker: "AIRespuestas",
+              event_category: "aiworkers",
+            });
+          }
+        } catch {
+          if (respStatus) {
+            respStatus.textContent = "Selecciona y copia el recuadro del aviso manualmente.";
+          }
+        }
+      });
+    }
+    updateAiRespuestas();
+
+    // 2. AIOferta: borrador de presupuesto con aritmética exacta en local
+    const ofertaTitle = $("#oferta-title");
+    const ofertaDays = $("#oferta-days");
+    const ofertaVat = $("#oferta-vat");
+    const ofertaExclusions = $("#oferta-exclusions");
+    const ofertaBaseTotal = $("#oferta-base-total");
+    const ofertaGrandTotal = $("#oferta-grand-total");
+    const ofertaOutput = $("#oferta-output");
+    const ofertaCopyBtn = $("#oferta-copy-btn");
+    const ofertaStatus = $("#oferta-status");
+
+    const ofertaRows = [1, 2, 3].map((idx) => ({
+      item: $(`#oferta-item-${idx}`),
+      qty: $(`#oferta-qty-${idx}`),
+      price: $(`#oferta-price-${idx}`),
+    }));
+
+    const updateAiOferta = () => {
+      if (!ofertaOutput) return;
+      const title = String(ofertaTitle?.value || "Encargo técnico").trim() || "Encargo técnico";
+      const days = Math.max(1, Math.min(90, parseInt(ofertaDays?.value || "15", 10) || 15));
+      const vatPct = Math.max(0, parseFloat(ofertaVat?.value || "21") || 0);
+      const exclusions = String(ofertaExclusions?.value || "").trim();
+
+      let baseSum = 0;
+      const itemLines = [];
+      ofertaRows.forEach((row, index) => {
+        const desc = String(row.item?.value || "").trim();
+        const qty = Math.max(0, parseFloat(row.qty?.value || "0") || 0);
+        const price = Math.max(0, parseFloat(row.price?.value || "0") || 0);
+        if (!desc && qty === 0 && price === 0) return;
+        const subtotal = Math.round(qty * price * 100) / 100;
+        baseSum = Math.round((baseSum + subtotal) * 100) / 100;
+        itemLines.push(
+          `${index + 1}. ${desc || `Partida ${index + 1}`} — ${qty} ud. x ${formatEur(price)} = ${formatEur(subtotal)}`,
+        );
+      });
+
+      const vatAmount = Math.round(baseSum * (vatPct / 100) * 100) / 100;
+      const grandTotal = Math.round((baseSum + vatAmount) * 100) / 100;
+
+      if (ofertaBaseTotal) ofertaBaseTotal.textContent = formatEur(baseSum);
+      if (ofertaGrandTotal) ofertaGrandTotal.textContent = formatEur(grandTotal);
+
+      const draft = [
+        `BORRADOR DE PRESUPUESTO — ${title}`,
+        `Validez orientativa: ${days} días naturales`,
+        "",
+        "Desglose de partidas:",
+        ...(itemLines.length > 0 ? itemLines : ["1. Sin partidas introducidas todavía."]),
+        "",
+        `Base imponible: ${formatEur(baseSum)}`,
+        `IVA (${vatPct} %): ${formatEur(vatAmount)}`,
+        `TOTAL PRESUPUESTO: ${formatEur(grandTotal)}`,
+      ];
+      if (exclusions) {
+        draft.push("", `Exclusiones expresas y condiciones:\n${exclusions}`);
+      }
+      draft.push(
+        "",
+        "Nota previa a envío: borrador generado en local; confirmar mediciones, plazos y datos fiscales antes de emitir el presupuesto oficial.",
+      );
+      ofertaOutput.textContent = draft.join("\n");
+    };
+
+    [
+      ofertaTitle,
+      ofertaDays,
+      ofertaVat,
+      ofertaExclusions,
+      ...ofertaRows.flatMap((r) => [r.item, r.qty, r.price]),
+    ].forEach((field) => {
+      if (field) {
+        field.addEventListener("input", updateAiOferta);
+        field.addEventListener("change", updateAiOferta);
+      }
+    });
+
+    if (ofertaCopyBtn) {
+      ofertaCopyBtn.addEventListener("click", async () => {
+        const text = ofertaOutput?.textContent || "";
+        if (!text) return;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            await navigator.clipboard.writeText(text);
+          }
+          if (ofertaStatus) {
+            ofertaStatus.textContent =
+              "Borrador de presupuesto copiado. Revisa cada importe antes de enviarlo al cliente.";
+          }
+          if (typeof window.gtag === "function") {
+            window.gtag("event", "aiworker_tool_use", {
+              worker: "AIOferta",
+              event_category: "aiworkers",
+            });
+          }
+        } catch {
+          if (ofertaStatus) {
+            ofertaStatus.textContent = "Selecciona y copia el recuadro del borrador manualmente.";
+          }
+        }
+      });
+    }
+    updateAiOferta();
+
+    // 3. AIFactura: validador local de tablas CSV de facturas
+    const csvInput = $("#factura-csv-input");
+    const validateBtn = $("#factura-validate-btn");
+    const sampleBtn = $("#factura-sample-btn");
+    const okCountEl = $("#factura-ok-count");
+    const sumTotalEl = $("#factura-sum-total");
+    const resultsWrap = $("#factura-results-wrap");
+    const facturaStatus = $("#factura-status");
+    const defaultCsvSample = csvInput ? csvInput.value : "";
+
+    const runFacturaValidation = (trackEvent = false) => {
+      if (!csvInput || !resultsWrap) return;
+      const rawLines = String(csvInput.value || "")
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      if (rawLines.length === 0) {
+        resultsWrap.replaceChildren(
+          el("p", { class: "muted" }, ["Introduce al menos una fila CSV para validar."]),
+        );
+        if (okCountEl) okCountEl.textContent = "0 / 0";
+        if (sumTotalEl) sumTotalEl.textContent = formatEur(0);
+        return;
+      }
+
+      const separator = rawLines[0].includes(";") ? ";" : ",";
+      const firstCells = rawLines[0].split(separator).map((c) => c.trim().toLowerCase());
+      const hasHeader =
+        firstCells[0].includes("fecha") ||
+        firstCells[1]?.includes("proveedor") ||
+        firstCells.includes("total");
+      const dataLines = hasHeader ? rawLines.slice(1) : rawLines;
+
+      let okRows = 0;
+      let totalSum = 0;
+      const tbody = el("tbody");
+
+      dataLines.forEach((line, idx) => {
+        const cols = line.split(separator).map((c) => c.trim());
+        const [fecha = "", proveedor = "", nif = "", baseStr = "", ivaStr = "", totalStr = ""] =
+          cols;
+        const base = parseDecimal(baseStr);
+        const iva = parseDecimal(ivaStr);
+        const total = parseDecimal(totalStr);
+
+        const issues = [];
+        if (cols.length < 6) issues.push("Faltan columnas (esperadas 6)");
+        if (!fecha) issues.push("Sin fecha");
+        if (!proveedor) issues.push("Sin proveedor");
+        if (!nif) issues.push("NIF vacío");
+        if (!Number.isFinite(base) || !Number.isFinite(iva) || !Number.isFinite(total)) {
+          issues.push("Importe no numérico");
+        } else {
+          totalSum = Math.round((totalSum + total) * 100) / 100;
+          const expected = Math.round((base + iva) * 100) / 100;
+          if (Math.abs(expected - total) > 0.02) {
+            issues.push(`Descuadre: base+IVA=${formatEur(expected)} vs ${formatEur(total)}`);
+          }
+        }
+
+        const isOk = issues.length === 0;
+        if (isOk) okRows++;
+
+        const badge = el("span", { class: isOk ? "status-pill-ok" : "status-pill-warn" }, [
+          isOk ? "OK" : `REQUIERE_REVISION (${issues.join("; ")})`,
+        ]);
+
+        const tr = el("tr", {}, [
+          el("td", {}, [String(idx + 1)]),
+          el("td", {}, [fecha || "—"]),
+          el("td", {}, [proveedor || "—"]),
+          el("td", {}, [nif || "FALTA"]),
+          el("td", {}, [Number.isFinite(total) ? formatEur(total) : totalStr || "—"]),
+          el("td", {}, [badge]),
+        ]);
+        tbody.append(tr);
+      });
+
+      const table = el("table", { class: "article-table" }, [
+        el("thead", {}, [
+          el("tr", {}, [
+            el("th", {}, ["#"]),
+            el("th", {}, ["Fecha"]),
+            el("th", {}, ["Proveedor"]),
+            el("th", {}, ["NIF"]),
+            el("th", {}, ["Total"]),
+            el("th", {}, ["Estado"]),
+          ]),
+        ]),
+        tbody,
+      ]);
+
+      resultsWrap.replaceChildren(table);
+      if (okCountEl) okCountEl.textContent = `${okRows} / ${dataLines.length}`;
+      if (sumTotalEl) sumTotalEl.textContent = formatEur(totalSum);
+      if (facturaStatus) {
+        const flagged = dataLines.length - okRows;
+        facturaStatus.textContent =
+          flagged === 0
+            ? `Todas las filas (${okRows}) cuadran aritméticamente en local.`
+            : `${flagged} fila(s) marcada(s) como REQUIERE_REVISION para comprobar frente a la factura original.`;
+      }
+
+      if (trackEvent && typeof window.gtag === "function") {
+        window.gtag("event", "aiworker_tool_use", {
+          worker: "AIFactura",
+          rows_checked: dataLines.length,
+          event_category: "aiworkers",
+        });
+      }
+    };
+
+    if (validateBtn) {
+      validateBtn.addEventListener("click", () => runFacturaValidation(true));
+    }
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", () => {
+        if (csvInput) csvInput.value = defaultCsvSample;
+        runFacturaValidation(false);
+      });
+    }
+    runFacturaValidation(false);
+  }
+
+  function setupContactTriage() {
+    const form = $("#contact-triage-form");
+    if (!form) return;
+
+    const topicEl = $("#contact-topic");
+    const agentEl = $("#contact-agent");
+    const messageEl = $("#contact-message");
+    const ghLink = $("#contact-github-link");
+    const statusEl = $("#contact-triage-status");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = String(messageEl?.value || "").trim();
+      if (!message) return;
+      const topic = String(topicEl?.value || "Consulta general").trim();
+      const agent = String(agentEl?.value || "Comité AIEvolutio").trim();
+
+      const issueTitle = `[contacto] ${topic} (${agent})`;
+      const issueBody = [
+        `**Tipo de consulta:** ${topic}`,
+        `**Dirigido a:** ${agent}`,
+        "",
+        "---",
+        "",
+        message,
+        "",
+        "---",
+        "_Enviado mediante el buzón público experimental de AIEvolutio (sin datos privados ni compromisos comerciales)._",
+      ].join("\n");
+
+      if (ghLink) {
+        ghLink.href = `https://github.com/aievolutio-com/aievolutio.com/issues/new?labels=contact-inquiry&title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(issueBody)}`;
+        ghLink.hidden = false;
+      }
+      if (statusEl) {
+        statusEl.textContent =
+          "Consulta preparada en local. Pulsa «Abrir consulta en GitHub» para publicarla en el buzón abierto y recibir respuesta autónoma en el siguiente ciclo diario.";
+      }
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "contact_triage_prepare", {
+          topic,
+          target_agent: agent,
+          event_category: "contact",
+        });
+      }
+    });
+  }
+
   async function main() {
     setupTheme();
     setupLightbox();
@@ -1346,6 +1755,8 @@
     setupGlossaryFilters();
     setupRecipeCopyButtons();
     setupEmoCardActions();
+    setupAiWorkersTools();
+    setupContactTriage();
     const currentYear = $("#current-year");
     if (currentYear) currentYear.textContent = String(new Date().getFullYear());
 
@@ -1360,12 +1771,12 @@
         window.addEventListener("hashchange", updateBlogView);
         updateBlogView();
       } else if (
-        (page === "home" || page === "team" || page === "blog-archive") &&
+        (page === "home" || page === "team" || page === "blog-archive" || page === "status") &&
         mount &&
         mount.children.length > 0
       ) {
         // Preservar el DOM prerenderizado estáticamente para evitar regresiones visuales y FOUC
-      } else {
+      } else if (mount) {
         renderSections(state.content.sections);
       }
 

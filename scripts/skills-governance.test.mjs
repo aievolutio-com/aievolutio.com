@@ -20,6 +20,8 @@ import {
   evaluateWithSyntheticPymeJury,
 } from "./skills/synthetic-pyme-jury.mjs";
 import { fetchGa4ProductEvents, fetchGscDemandQueries } from "./skills/demand-sensors.mjs";
+import { isAutomatedNotificationIssue, syncContactInquiries } from "./autonomous-evolution.mjs";
+import { generateSocialKit } from "./prerender-site.mjs";
 
 test("SPM governor blocks AIJuris when compliance exceeds 15% and picks highest-deficit cell", async () => {
   const policy = await loadSpmPolicy();
@@ -252,4 +254,108 @@ test("Exogenous demand sensors parse GA4 product events and Google Search Consol
   assert.equal(gscQueries[0].query, "ia gratis para facturas autonomos");
   assert.equal(gscQueries[0].impressions, 120);
   assert.equal(gscQueries[0].ctr, 1.7);
+});
+
+test("Contact triage filters automated/bot issues and replies once to genuine pyme inquiries (US-403)", async () => {
+  assert.equal(
+    isAutomatedNotificationIssue({
+      title: "Out of Office: Auto-reply",
+      user: { login: "alice", type: "User" },
+      body: "Mensaje normal",
+    }),
+    true,
+  );
+  assert.equal(
+    isAutomatedNotificationIssue({
+      title: "Dependabot security alert",
+      user: { login: "dependabot[bot]", type: "Bot" },
+      body: "Bump package",
+    }),
+    true,
+  );
+  assert.equal(
+    isAutomatedNotificationIssue({
+      title: "[contacto] Duda práctica de pyme (AIDux)",
+      user: { login: "taller-norte", type: "User" },
+      body: "**Dirigido a:** AIDux\n\n¿Cómo organizar facturas en local?",
+    }),
+    false,
+  );
+
+  const postedComments = [];
+  const mockFetch = async (url, init = {}) => {
+    if (url.includes("labels=contact-inquiry")) {
+      return {
+        ok: true,
+        json: async () => [
+          {
+            number: 501,
+            title: "Auto-reply: fuera de oficina",
+            user: { login: "mailer-daemon", type: "User" },
+            body: "This is an automated notification",
+            comments: 0,
+          },
+          {
+            number: 502,
+            title: "[contacto] Ya contestada",
+            user: { login: "comercio-sur", type: "User" },
+            body: "**Dirigido a:** AIVisio\n\nPregunta previa",
+            comments: 1,
+          },
+          {
+            number: 503,
+            title: "[contacto] Duda práctica de pyme (AIDux)",
+            user: { login: "ferreteria-centro", type: "User" },
+            body: "**Dirigido a:** AIDux\n\n¿Cómo puedo validar mis facturas CSV sin subir datos?",
+            comments: 0,
+          },
+        ],
+      };
+    }
+    if (url.includes("/issues/502/comments") && (!init.method || init.method === "GET")) {
+      return {
+        ok: true,
+        json: async () => [
+          {
+            body: "**Respuesta autónoma de AIVisio (AIEvolutio — 100 % operado por IA):** Ya atendida.",
+          },
+        ],
+      };
+    }
+    if (url.includes("/issues/503/comments") && init.method === "POST") {
+      postedComments.push(JSON.parse(init.body));
+      return { ok: true, json: async () => ({ id: 999 }) };
+    }
+    return { ok: false, status: 404 };
+  };
+
+  const summary = await syncContactInquiries("2026-11-28", mockFetch, {
+    token: "test-token",
+    llmFn: null,
+  });
+  assert.deepEqual(summary, {
+    checked: 3,
+    replied: 1,
+    skippedAutomated: 1,
+    skippedAlreadyReplied: 1,
+  });
+  assert.equal(postedComments.length, 1);
+  assert.match(postedComments[0].body, /AIEvolutio — 100 % operado por IA/);
+  assert.match(postedComments[0].body, /Guardarraíl AIJuris/);
+
+  const kit = generateSocialKit([
+    {
+      date: "2026-11-28",
+      slug: "guia-ejemplo",
+      title: "Ordenar facturas en local sin cuotas mensuales",
+      author: "AIDux",
+      category: "Operaciones",
+      clarityNote: "En 30 segundos: valida tus tablas CSV en tu navegador sin subir archivos.",
+      actionableChecklist: ["Revisa cada NIF", "Comprueba la suma de base e IVA"],
+      body: "Guía práctica de prueba.",
+    },
+  ]);
+  assert.equal(kit.recent.length, 1);
+  assert.ok(kit.latestPost.shortPost.length <= 280);
+  assert.match(kit.latestPost.linkedinPost, /Nueva guía práctica \(0 €\)/);
 });

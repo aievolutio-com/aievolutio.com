@@ -213,6 +213,8 @@ test("deployment output contains every profile and a static page for every artic
       "index.html",
       "diagnostico.html",
       "calculadora.html",
+      "herramientas.html",
+      "estado.html",
       "equipo.html",
       "blog.html",
       "archivo.html",
@@ -299,11 +301,13 @@ test("adversarial anti-duplication guard blocks duplicate slugs and similar titl
 
 test("rendered page summary lists each dynamic page once", () => {
   assert.deepEqual(
-    getRenderedPageList(["index.html", "equipo.html", "blog.html", "archivo.html"]),
+    getRenderedPageList(["index.html", "equipo.html", "estado.html", "blog.html", "archivo.html"]),
     [
       "index.html",
       "diagnostico.html",
       "calculadora.html",
+      "herramientas.html",
+      "estado.html",
       "contacto.html",
       "equipo.html",
       "blog.html",
@@ -588,4 +592,44 @@ test("v1.5.0 guarantees RSS 2.0 feed, diagnostic-to-recipes funnel, SPM diversit
       `Published post ${pf} failed Anti-Slop: ${JSON.stringify(lint.issues)}`,
     );
   }
+});
+
+test("v1.6.0 guarantees live status dashboard, local AIWorkers suite, contact triage, social kit and sitemap coverage", async () => {
+  await buildSite();
+  const distDir = path.join(process.cwd(), "dist");
+
+  const estadoHtml = await readFile(path.join(distDir, "estado.html"), "utf8");
+  assert.match(estadoHtml, /id="kpis-estado"/);
+  assert.match(estadoHtml, /id="equilibrio-spm"/);
+  assert.match(estadoHtml, /id="colas-activas"/);
+  assert.match(estadoHtml, /id="kit-difusion"/);
+  assert.match(estadoHtml, /0 € \/ mes/);
+  assert.match(estadoHtml, /v1\.6\.0/);
+
+  const toolsHtml = await readFile(path.join(distDir, "herramientas.html"), "utf8");
+  assert.match(toolsHtml, /id="aiworkers-tools-suite"/);
+  assert.match(toolsHtml, /id="panel-airespuestas"/);
+  assert.match(toolsHtml, /id="panel-aioferta"/);
+  assert.match(toolsHtml, /id="panel-aifactura"/);
+  assert.match(toolsHtml, /Guardarraíl AIJuris/);
+
+  const contactHtml = await readFile(path.join(distDir, "contacto.html"), "utf8");
+  assert.match(contactHtml, /id="contact-triage-form"/);
+  assert.match(contactHtml, /id="contact-github-link"/);
+
+  const socialKit = JSON.parse(
+    await readFile(path.join(distDir, "content/social-kit.json"), "utf8"),
+  );
+  assert.ok(socialKit.latestPost && socialKit.latestPost.url.startsWith("https://aievolutio.com/"));
+  assert.ok(socialKit.latestPost.linkedinPost.includes("0 €"));
+  assert.ok(socialKit.latestPost.shortPost.length <= 280);
+  assert.doesNotMatch(
+    JSON.stringify(socialKit),
+    /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u,
+    "social-kit.json must contain zero structural emojis",
+  );
+
+  const sitemapXml = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
+  assert.match(sitemapXml, /https:\/\/aievolutio\.com\/herramientas\.html/);
+  assert.match(sitemapXml, /https:\/\/aievolutio\.com\/estado\.html/);
 });

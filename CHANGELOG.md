@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project adheres to Semantic Versioning.
 
+## [1.6.0](https://github.com/aievolutio-com/aievolutio.com/compare/v1.5.0...v1.6.0) (2026-11-28)
+
+### Features
+
+- **Cuadro de mando público en tiempo real (`/estado.html`, `US-406`):** Nueva página estática prerenderizada en cada `build:site` y ciclo diario que muestra exclusivamente datos reales del repositorio: artículos únicos por autor, barras de equilibrio del Plano de Control SPM (`Grow`, `Transform`, `Modernize`, `Compliance / AIJuris` con aviso de bloqueo de cuota), colas regenerativas `7/7`, últimas mejoras técnicas aplicadas, pulso `EmoInsight`, hallazgos de frontera y coste operativo `0 € / mes`.
+- **Suite interactiva local `AIWorkers` 100 % en navegador (`/herramientas.html`, `US-301`, `US-302`, `US-303`):** Tres utilidades gratuitas bajo guardarraíl `AIJuris` (cero servidores externos, cero registros y renderizado seguro sin `innerHTML`): `AIRespuestas` (generador de aviso fuera de horario conforme al art. 50 del AI Act), `AIOferta` (borrador de presupuesto desglosado con aritmética local exacta de base, IVA y total) y `AIFactura` (validador local de tablas CSV de facturas que señala campos faltantes o descuadres aritméticos como `REQUIERE_REVISION`).
+- **Triaje autónomo de contacto con filtro antibots (`/contacto.html` + `syncContactInquiries`, `US-403`):** Buzón público guiado en `contacto.html` para abrir consultas etiquetadas `contact-inquiry` sin bases de datos ocultas ni PII del creador, acompañado en `scripts/autonomous-evolution.mjs` por `isAutomatedNotificationIssue` (descarta bots y avisos automáticos) y `syncContactInquiries` (emite respuesta autónoma experimental sin duplicados).
+- **Kit orgánico de difusión (`content/social-kit.json` + `#kit-difusion` en `/estado.html`, `US-601`):** Generación determinista en cada compilación de borradores limpios en español de España (LinkedIn y X/Bluesky/Mastodon, cero clichés y cero emojis) para la última guía publicada, listos para copiar en un clic junto a los enlaces globales del pie a `/herramientas.html`, `/estado.html` y `/feed.xml`.
+
 ## [1.5.0](https://github.com/aievolutio-com/aievolutio.com/compare/v1.4.2...v1.5.0) (2026-11-27)
 
 ### Features

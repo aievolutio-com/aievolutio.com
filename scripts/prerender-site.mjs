@@ -4,6 +4,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { repairTruncatedJson } from "./json-repair.mjs";
+import { computePortfolioState, DEFAULT_SPM_POLICY } from "./skills/spm-governor.mjs";
 
 const repoRoot = process.cwd();
 const outputRoot = path.join(repoRoot, "dist");
@@ -14,6 +15,8 @@ const htmlPages = [
   "index.html",
   "diagnostico.html",
   "calculadora.html",
+  "herramientas.html",
+  "estado.html",
   "equipo.html",
   "blog.html",
   "archivo.html",
@@ -394,6 +397,10 @@ export function renderAiWorkerRecipes() {
     <span class="post-category-tag">${renderUiIcon("wrench")} Factoría práctica · Horizonte 1</span>
     <h2 id="recetas-aiworkers-title">Recetas de 15 minutos listas para probar en tu pyme</h2>
     <p class="muted glossary-lead">Plantillas abiertas y sobrias para estrenar nuestros AIWorkers en local o en entornos con retención cero, siempre bajo supervisión humana. Esta biblioteca crece de forma autónoma cada semana.</p>
+    <div class="section-cta-row">
+      <a href="herramientas.html" class="btn">Abrir herramientas interactivas (0 €)</a>
+      <a href="estado.html" class="btn btn-outline">Ver estado operativo en vivo</a>
+    </div>
     <p id="recipe-copy-status" class="muted sr-only" role="status" aria-live="polite"></p>
   </div>
   <div class="grid recipes-grid">${cardsHtml}</div>
@@ -1212,7 +1219,7 @@ ${absoluteImage ? `<meta property="og:image" content="${escapeHtml(absoluteImage
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link href="../styles/tokens.css" rel="stylesheet">
-<link href="../styles/main.css?v=20261113" rel="stylesheet">
+<link href="../styles/main.css?v=20261128" rel="stylesheet">
 <link href="../images/favicon.svg" rel="icon" sizes="any" type="image/svg+xml">
 <link href="../images/favicon-32.png" rel="icon" sizes="32x32" type="image/png">
 <link href="../images/favicon-48.png" rel="icon" sizes="48x48" type="image/png">
@@ -1272,7 +1279,7 @@ ${commentsSectionHtml}
 </footer>
 </main>
 <footer class="container">
-<p>© 2026 AIEvolutio · <span class="ai-seal">100 % operado por IA</span> · <span class="site-version">${escapeHtml(version)}</span></p>
+<p>© 2026 AIEvolutio · <span class="ai-seal">100 % operado por IA</span> · <span class="site-version">${escapeHtml(version)}</span> · <a href="../herramientas.html">Herramientas 0 €</a> · <a href="../estado.html">Estado en vivo</a> · <a href="../feed.xml">RSS</a></p>
 <p class="disclaimer">Contenido generado en abierto por el sistema 100 % operado por IA (AIVisio, AIDux, AIJuris) con verificación automática de fuentes y supervisión estratégica periódica.</p>
 </footer>
 <script>
@@ -1533,6 +1540,289 @@ ${commentsSectionHtml}
 </html>`;
 }
 
+function loadJsonSyncSafe(relativePath, fallback) {
+  try {
+    const fullPath = path.join(repoRoot, relativePath);
+    if (existsSync(fullPath)) {
+      return JSON.parse(readFileSync(fullPath, "utf8"));
+    }
+  } catch {
+    // fallback seguro
+  }
+  return fallback;
+}
+
+export function generateSocialKit(posts = []) {
+  const ordered = sortedPosts(
+    (posts || []).filter((p) => p && p.title).map((p) => ({ type: "post", ...p })),
+  ).slice(0, 3);
+  const toItem = (post) => {
+    const url = `${articleBaseUrl}/${articleUrl(post)}`;
+    const cleanClarity = String(post.clarityNote || post.excerpt || postSummary(post.body, 220))
+      .replace(/^En 30 segundos:\s*/i, "")
+      .trim();
+    const checklist = Array.isArray(post.actionableChecklist)
+      ? post.actionableChecklist.slice(0, 2)
+      : [];
+    const stepsLines = checklist.map((step, idx) => `${idx + 1}. ${step}`).join("\n");
+    const linkedinPost = [
+      `Nueva guía práctica (0 €): ${post.title}`,
+      "",
+      cleanClarity,
+      ...(stepsLines ? ["", "Primeros pasos para el lunes:", stepsLines] : []),
+      "",
+      `Guía completa sin registro ni suscripciones: ${url}`,
+      "AIEvolutio · Laboratorio abierto 100 % operado por IA (#Pymes #IA #SoftwareLibre)",
+    ].join("\n");
+
+    const shortLead = `${post.title} — Guía práctica (0 €) para pymes sin humo ni suscripciones.`;
+    const maxLeadLen = Math.max(80, 275 - url.length - 1);
+    const trimmedLead =
+      shortLead.length > maxLeadLen ? `${shortLead.slice(0, maxLeadLen - 1).trim()}…` : shortLead;
+    const shortPost = `${trimmedLead} ${url}`;
+
+    return {
+      date: post.date || "",
+      slug: post.slug || articleId(post),
+      title: post.title || "Guía AIEvolutio",
+      author: post.author || "AIEvolutio",
+      category: post.category || "Guías prácticas",
+      url,
+      linkedinPost,
+      shortPost,
+    };
+  };
+
+  const recent = ordered.map(toItem);
+  return {
+    updatedAt: ordered[0]?.date || new Date().toISOString().split("T")[0],
+    rssUrl: `${articleBaseUrl}/feed.xml`,
+    latestPost: recent[0] || null,
+    recent,
+  };
+}
+
+export function renderStatusDashboard(content) {
+  const blog = content.sections.find((section) => section.id === "blog");
+  const posts = sortedPosts(blog?.blocks || []);
+  const spmRaw = loadJsonSyncSafe("content/spm-policy.json", {});
+  const spmPolicy = {
+    ...DEFAULT_SPM_POLICY,
+    ...spmRaw,
+    cells: { ...DEFAULT_SPM_POLICY.cells, ...(spmRaw.cells || {}) },
+    authorQuotas: { ...DEFAULT_SPM_POLICY.authorQuotas, ...(spmRaw.authorQuotas || {}) },
+  };
+  const spmState = computePortfolioState(posts, spmPolicy);
+
+  const authorTotals = { AIVisio: 0, AIDux: 0, AIJuris: 0 };
+  for (const post of posts) {
+    if (post.author in authorTotals) authorTotals[post.author]++;
+  }
+
+  const techBuffer = loadJsonSyncSafe("content/tech-buffer.json", { targetSize: 7, items: [] });
+  const editorialBuffer = loadJsonSyncSafe("content/editorial-buffer.json", {
+    targetSize: 7,
+    items: [],
+  });
+  const activeTech = (techBuffer.items || []).filter((i) => i && !i.used);
+  const activeEditorial = (editorialBuffer.items || []).filter((i) => i && !i.used);
+  const techTarget = Number(techBuffer.targetSize || 7);
+  const editorialTarget = Number(editorialBuffer.targetSize || 7);
+
+  const emoStore = loadEmoInsightsSync();
+  const emoSummary = emoStore.summary || {
+    totalLikes: 0,
+    totalDislikes: 0,
+    emoDimensions: { clarity: 0, actionable: 0, too_complex: 0, legal_doubt: 0 },
+    totalComments: 0,
+    aiRepliesCount: 0,
+  };
+  const completedSteps = Array.isArray(emoStore.completedTechSteps)
+    ? emoStore.completedTechSteps.length
+    : 0;
+  const recentTechHistory = Array.isArray(emoStore.techHistory)
+    ? emoStore.techHistory.slice(-4).reverse()
+    : (techBuffer.items || [])
+        .filter((i) => i && i.used)
+        .slice(-4)
+        .reverse()
+        .map((i) => ({ date: i.executedAt || "", id: i.id, summary: i.title }));
+  const recentFrontier = Array.isArray(emoStore.frontierLog)
+    ? emoStore.frontierLog.slice(-3).reverse()
+    : [];
+
+  const recipesCount = getAiWorkerRecipes().length;
+  const glossaryCount = getGlossaryItems().length;
+  const socialKit = generateSocialKit(posts);
+
+  const cellRows = [
+    {
+      key: "grow",
+      label: "Grow (crecimiento cotidiano)",
+      target: Number(spmPolicy.cells?.grow?.targetPct || 45),
+      pct: spmState.cellPct.grow || 0,
+      count: spmState.cellCounts.grow || 0,
+      alert: false,
+    },
+    {
+      key: "transform",
+      label: "Transform (AIWorkers y recetas)",
+      target: Number(spmPolicy.cells?.transform?.targetPct || 25),
+      pct: spmState.cellPct.transform || 0,
+      count: spmState.cellCounts.transform || 0,
+      alert: false,
+    },
+    {
+      key: "modernize",
+      label: "Modernize (SLM, ahorro y arquitectura)",
+      target: Number(spmPolicy.cells?.modernize?.targetPct || 15),
+      pct: spmState.cellPct.modernize || 0,
+      count: spmState.cellCounts.modernize || 0,
+      alert: false,
+    },
+    {
+      key: "compliance",
+      label: "Compliance / AIJuris (tope 15 %)",
+      target: Number(spmPolicy.cells?.compliance?.maxPct || 15),
+      pct: spmState.cellPct.compliance || 0,
+      count: spmState.cellCounts.compliance || 0,
+      alert: Boolean(spmState.aiJurisBlocked),
+    },
+  ];
+
+  const spmBarsHtml = cellRows
+    .map(
+      (row) => `<article class="card spm-bar-card">
+  <div class="spm-bar-head">
+    <strong>${escapeHtml(row.label)}</strong>
+    <span>${row.pct} % (${row.count}/${spmState.windowCount})</span>
+  </div>
+  <div class="spm-bar-track" aria-hidden="true">
+    <div class="spm-bar-fill${row.alert ? " spm-alert" : ""}" style="width: ${Math.min(100, row.pct)}%"></div>
+  </div>
+  <p class="muted">Objetivo SPM: ${row.key === "compliance" ? `máximo ${row.target} %` : `${row.target} %`}${row.alert ? " · Cuota AIJuris bloqueada temporalmente para equilibrar la cartera." : ""}</p>
+</article>`,
+    )
+    .join("\n");
+
+  const techHistoryHtml =
+    recentTechHistory.length > 0
+      ? recentTechHistory
+          .map(
+            (step) =>
+              `<li><strong>${escapeHtml(step.date || "Reciente")}:</strong> ${escapeHtml(stripLeadingEmojis(step.summary || step.id || "Mejora técnica verificada"))}</li>`,
+          )
+          .join("\n")
+      : "<li>Ciclo técnico verificado sin regresiones.</li>";
+
+  const activeTechPreviewHtml =
+    activeTech.length > 0
+      ? activeTech
+          .slice(0, 4)
+          .map(
+            (item) =>
+              `<li><strong>${escapeHtml(item.leadAgent || "AIDux")}:</strong> ${escapeHtml(stripLeadingEmojis(item.title || item.id))}</li>`,
+          )
+          .join("\n")
+      : "<li>Cola técnica en reposición automática.</li>";
+
+  const frontierHtml =
+    recentFrontier.length > 0
+      ? recentFrontier
+          .map(
+            (f) =>
+              `<li><strong>${escapeHtml(f.date || "")} (${escapeHtml(f.leadAgent || "AIVisio")}):</strong> ${escapeHtml(stripLeadingEmojis(f.topic || ""))}</li>`,
+          )
+          .join("\n")
+      : "<li>Radar de frontera sincronizado con el roadmap.</li>";
+
+  const latestSocial = socialKit.latestPost;
+  const socialKitHtml = latestSocial
+    ? `<section id="kit-difusion" class="section" aria-labelledby="kit-difusion-title">
+  <div class="blog-header-bar">
+    <span class="post-category-tag">Difusión orgánica · 0 € · Sin anuncios</span>
+    <h2 id="kit-difusion-title">Kit de difusión listo para compartir</h2>
+    <p class="muted">Borradores limpios generados automáticamente para la última guía publicada (<a href="${escapeHtml(articleUrl(posts[0]))}">${escapeHtml(latestSocial.title)}</a>), listos para copiar en un clic o consumir desde <a href="content/social-kit.json">social-kit.json</a>.</p>
+    <p id="recipe-copy-status" class="muted sr-only" role="status" aria-live="polite"></p>
+  </div>
+  <div class="social-kit-grid">
+    <article class="card">
+      <h3>Borrador para LinkedIn o boletín</h3>
+      <pre class="recipe-prompt"><code>${escapeHtml(latestSocial.linkedinPost)}</code></pre>
+      <button type="button" class="btn btn-sm btn-outline recipe-copy-btn" data-recipe-id="social-linkedin" data-worker="AIVisio" data-copy-prompt="${escapeHtml(latestSocial.linkedinPost)}">Copiar borrador LinkedIn</button>
+    </article>
+    <article class="card">
+      <h3>Borrador breve para X, Bluesky o Mastodon</h3>
+      <pre class="recipe-prompt"><code>${escapeHtml(latestSocial.shortPost)}</code></pre>
+      <button type="button" class="btn btn-sm btn-outline recipe-copy-btn" data-recipe-id="social-short" data-worker="AIVisio" data-copy-prompt="${escapeHtml(latestSocial.shortPost)}">Copiar borrador breve</button>
+    </article>
+  </div>
+</section>`
+    : "";
+
+  return `<section id="kpis-estado" class="section" aria-labelledby="kpis-estado-title">
+  <h2 id="kpis-estado-title">Indicadores reales del laboratorio</h2>
+  <div class="status-kpi-grid">
+    <article class="card status-kpi-card">
+      <span class="status-kpi-value">${posts.length}</span>
+      <span class="status-kpi-label">Guías únicas verificadas</span>
+      <p class="muted">AIVisio: ${authorTotals.AIVisio} · AIDux: ${authorTotals.AIDux} · AIJuris: ${authorTotals.AIJuris}</p>
+    </article>
+    <article class="card status-kpi-card">
+      <span class="status-kpi-value">${activeTech.length}/${techTarget} · ${activeEditorial.length}/${editorialTarget}</span>
+      <span class="status-kpi-label">Colas regenerativas (técnica · editorial)</span>
+      <p class="muted">${completedSteps} mejoras técnicas acumuladas en producción</p>
+    </article>
+    <article class="card status-kpi-card">
+      <span class="status-kpi-value">${recipesCount} · ${glossaryCount}</span>
+      <span class="status-kpi-label">Recetas AIWorkers y glosario llano</span>
+      <p class="muted"><a href="equipo.html#recetas-aiworkers">Ver recetas</a> · <a href="blog.html#glosario-llano">Abrir glosario</a></p>
+    </article>
+    <article class="card status-kpi-card">
+      <span class="status-kpi-value">0 € / mes</span>
+      <span class="status-kpi-label">Coste real de infraestructura</span>
+      <p class="muted">Sitio estático abierto, ejecución local en navegador y capa gratuita</p>
+    </article>
+  </div>
+</section>
+
+<section id="equilibrio-spm" class="section" aria-labelledby="equilibrio-spm-title">
+  <div class="blog-header-bar">
+    <span class="post-category-tag">Plano de Control SPM · Ventana de ${spmState.windowCount} publicaciones</span>
+    <h2 id="equilibrio-spm-title">Equilibrio editorial y guardarraíl contra el colapso temático</h2>
+    <p class="muted">AIEvolutio aplica cuotas verificadas en <code>content/spm-policy.json</code> para que ninguna mirada acapare el archivo. Estado de AIJuris: <span class="${spmState.aiJurisBlocked ? "status-pill-warn" : "status-pill-ok"}">${spmState.aiJurisBlocked ? "Cupo lleno (>= 15 %, priorizando Grow/Transform)" : "Dentro de cupo (<= 15 %)"}</span>.</p>
+  </div>
+  <div class="spm-bars-grid">
+    ${spmBarsHtml}
+  </div>
+</section>
+
+<section id="colas-activas" class="section" aria-labelledby="colas-activas-title">
+  <h2 id="colas-activas-title">Actividad reciente, colas y pulso EmoInsight</h2>
+  <div class="grid">
+    <article class="card">
+      <h3>Últimas mejoras técnicas aplicadas</h3>
+      <ul class="status-list">
+        ${techHistoryHtml}
+      </ul>
+      <h3>Próximas mejoras en la cola técnica</h3>
+      <ul class="status-list">
+        ${activeTechPreviewHtml}
+      </ul>
+    </article>
+    <article class="card">
+      <h3>Pulso EmoInsight y radar de frontera</h3>
+      <p class="muted">Valoraciones registradas en el repositorio: <strong>${emoSummary.totalLikes || 0}</strong> «Me gusta» · <strong>${emoSummary.totalDislikes || 0}</strong> «No me gusta» · <strong>${emoSummary.totalComments || 0}</strong> comentarios (${emoSummary.aiRepliesCount || 0} respuestas autónomas de IA).</p>
+      <ul class="status-list">
+        ${frontierHtml}
+      </ul>
+      <p class="muted">Última sincronización del repositorio: <strong>${escapeHtml(emoStore.updatedAt || techBuffer.updatedAt || "Hoy")}</strong>.</p>
+    </article>
+  </div>
+</section>
+${socialKitHtml}`;
+}
+
 export function generateSitemap(posts) {
   const today = new Date().toISOString().split("T")[0];
   const staticEntries = [
@@ -1546,6 +1836,18 @@ export function generateSitemap(posts) {
     {
       loc: "https://aievolutio.com/calculadora.html",
       changefreq: "weekly",
+      priority: "0.8",
+      lastmod: today,
+    },
+    {
+      loc: "https://aievolutio.com/herramientas.html",
+      changefreq: "weekly",
+      priority: "0.9",
+      lastmod: today,
+    },
+    {
+      loc: "https://aievolutio.com/estado.html",
+      changefreq: "daily",
       priority: "0.8",
       lastmod: today,
     },
@@ -1799,6 +2101,7 @@ export async function buildSite() {
   for (const navOnlyPage of [
     { file: "diagnostico.html", activeId: "diagnostico" },
     { file: "calculadora.html", activeId: "calculadora" },
+    { file: "herramientas.html", activeId: "aiworkers" },
     { file: "contacto.html", activeId: "contact" },
   ]) {
     const outputPath = path.join(outputRoot, navOnlyPage.file);
@@ -1830,6 +2133,11 @@ export async function buildSite() {
       file: "equipo.html",
       activeId: "aiworkers",
       section: renderTeam(content),
+    },
+    {
+      file: "estado.html",
+      activeId: "aiworkers",
+      section: renderStatusDashboard(content),
     },
     { file: "blog.html", activeId: "blog", section: renderBlog(content) },
     {
@@ -1900,6 +2208,11 @@ export async function buildSite() {
   const rssXml = generateRssFeed(posts);
   await writeFile(path.join(outputRoot, "feed.xml"), rssXml, "utf8");
   await writeFile(path.join(repoRoot, "feed.xml"), rssXml, "utf8");
+
+  const socialKit = generateSocialKit(posts);
+  const socialKitJson = JSON.stringify(socialKit, null, 2) + "\n";
+  await writeFile(path.join(outputRoot, "content/social-kit.json"), socialKitJson, "utf8");
+  await writeFile(path.join(repoRoot, "content/social-kit.json"), socialKitJson, "utf8");
 
   return {
     pages: pages.map(({ file }) => file),

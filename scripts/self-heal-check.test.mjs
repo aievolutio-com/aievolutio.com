@@ -11,6 +11,8 @@ const criticalFiles = [
   "index.html",
   "diagnostico.html",
   "calculadora.html",
+  "herramientas.html",
+  "estado.html",
   "blog.html",
   "equipo.html",
   "contacto.html",
