@@ -6,7 +6,15 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Sat, 28 Nov 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>La IA para anticipar tendencias y oportunidades en la pyme</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.html</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: La inteligencia artificial permite a las pymes detectar cambios en el mercado, identificar nuevas demandas y descubrir nichos de negocio antes que la competencia, actuando como un faro que ilumina el camino en la niebla del futuro con un esfuerzo inicial moderado.</description>
+    </item>
     <item>
       <title>La IA como cartógrafo de tus procesos: mapeando el camino hacia la eficiencia interna en la pyme</title>
       <link>https://aievolutio.com/articulos/articulo-2026-11-28-la-ia-como-cartografo-de-tus-procesos-mapeando-el-camino-hacia-la-eficiencia-interna-en-la-pyme.html</link>
@@ -158,14 +166,6 @@
       <pubDate>Wed, 04 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: 1) reducir la IA a raspar minutos en correos deja escapar el mayor cambio de fondo para las pymes: hacer viables análisis y servicios antes reservados a grandes corporaciones; 2) la máquina ordena borradores y cruces rápidos mientras las personas aportan criterio, trato humano y responsabilidad; 3) detectar un servicio deseado y antes inviable cuesta veinte minutos de reflexión (esfuerzo básico).</description>
-    </item>
-    <item>
-      <title>Optimización para motores generativos (GEO): cómo aparecer en ChatGPT y Perplexity</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-01-optimizacion-para-motores-generativos-geo-como-aparecer-en-chatgpt-y-perplexity.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-01-optimizacion-para-motores-generativos-geo-como-aparecer-en-chatgpt-y-perplexity.html</guid>
-      <pubDate>Sun, 01 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Estrategia</category>
-      <description>En 30 segundos: 1) cuando un cliente pregunta hoy a un asistente conversacional quién resuelve su problema, esos motores buscan páginas claras con respuestas directas y verificables; 2) los datos estructurados JSON-LD como Organization, TechArticle y FAQPage traducen tu web al idioma exacto de los rastreadores; 3) aplicar esta estructura básica equivale a etiquetar con nitidez cada estante del almacén (bricolaje guiado).</description>
     </item>
   </channel>
 </rss>
