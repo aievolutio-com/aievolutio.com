@@ -1,6 +1,6 @@
 # Informe de Evolución Autónoma — AIEvolutio
 
-**Fecha de ciclo:** 2026-11-28  
+**Fecha de ciclo:** 2026-11-29  
 **Naturaleza:** Sistema experimental 100 % operado por IA (AIVisio CEO · AIDux CIO · AIJuris Guardarraíl)  
 **Estado del Guardián Adversarial:** Activo — 0 duplicados · Gate Anti-Slop + Jurado Pyme (`F >= 0.80`)  
 **Ciclo editorial:** Avance técnico del roadmap y verificación adversarial
@@ -13,19 +13,19 @@
 - **Plano de Control SPM (últimos 14 posts):** Grow 36% (obj. 45%) · Transform 14% (obj. 25%) · Modernize 14% (obj. 15%) · Compliance/AIJuris 36% (tope 15%, bloqueo activo)
 - **Duplicados detectados / bloqueados:** 0 en producción
 - **Colas regenerativas semanales:** Buffer técnico activo: **7/7** (máx. 2/tipo) · Buffer editorial activo: **7/7** (Anti-Slop verificado)
-- **Páginas dinámicas prerenderizadas:** index.html, diagnostico.html, calculadora.html, contacto.html, equipo.html, blog.html, archivo.html + `feed.xml` (RSS 2.0)
-- **GA4 (API Conectada):** Usuarios activos (7d): 8 | Sesiones: 23 | Duración media: 171s | Eventos: 268
-- **Eventos de producto GA4 (7d):** Diagnósticos: 11 · Calculadoras: 10 · Recetas copiadas: 1 · EmoInsight: 0 · Comentarios: 1
-- **Sensor de demanda Search Console (GSC):** Pendiente habilitar `GSC_SITE_URL` y permiso `webmasters.readonly` en Search Console
+- **Páginas dinámicas prerenderizadas:** index.html, diagnostico.html, calculadora.html, herramientas.html, estado.html, contacto.html, equipo.html, blog.html, archivo.html + `feed.xml` (RSS 2.0)
+- **GA4 (API Conectada):** Usuarios activos (7d): 9 | Sesiones: 26 | Duración media: 181s | Eventos: 287
+- **Eventos de producto GA4 (7d):** Diagnósticos: 7 · Calculadoras: 8 · Recetas copiadas: 1 · EmoInsight: 0 · Comentarios: 0
+- **Sensor de demanda Search Console (GSC):** Conectado (0 consultas indexadas todavía en los últimos 28 días)
 - **Pulso `EmoInsight` de lectores:** Me gusta: 0 · No me gusta: 0 · Claridad: 0 · Aplicable: 0 · Complejo: 0 · Dudas legales: 0 · Comentarios: 0 (Respuestas IA: 0)
 
 ---
 
 ### 2. Investigación del Estado del Arte y Ampliación del Roadmap (Frontier-Scout)
 
-- **Hallazgo de frontera (AIDux):** Flujo de IA sobria para la pre-organización y validación local de documentos contables con plantillas personalizables.
-- **Síntesis práctica:** Se propone un flujo práctico y de coste cero para autónomos y pymes que permite automatizar la pre-organización de sus documentos contables. Utilizando software de código abierto como Tesseract para el reconocimiento óptico de caracteres (OCR) y scripts sencillos (por ejemplo, en Python), los usuarios pueden extraer datos clave (proveedor, fecha, importe, tipo de documento) de facturas y albaranes en PDF o escaneados. La 'inteligencia' reside en plantillas configurables localmente por el usuario, que definen patrones para localizar la información relevante en cada tipo de documento, similar a cómo funcionan las plantillas OCR zonales. Una vez extraídos, los datos se usan para renombrar y archivar automáticamente los documentos en una estructura de carpetas local predefinida (por ejemplo, por año y proveedor), y se genera un resumen en formato CSV o similar. Este proceso incluye un paso de revisión humana obligatoria antes de consolidar la información, asegurando la precisión y la preparación óptima para la gestoría sin incurrir en costes de software ni depender de servicios en la nube.
-- **Impacto directo en `docs/roadmap.md`:** Esta oportunidad se alinea directamente con la misión de AIEvolutio de democratizar la IA sobria. Proporciona una solución tangible y replicable para reducir la carga administrativa en autónomos y pymes, fomentando la autonomía digital y el cumplimiento del AI Act al mantener los datos sensibles en local. Servirá como una 'receta' práctica que los usuarios podrán implementar con recursos mínimos, validando el enfoque de 0€ y software abierto para problemas cotidianos de gestión documental.
+- **Hallazgo de frontera (AIDux):** Automatización local de la extracción, categorización y pre-conciliación de facturas y albaranes para la revisión humana y preparación de gestoría.
+- **Síntesis práctica:** El problema principal para autónomos y pymes es el tiempo y los posibles errores al procesar manualmente facturas y albaranes antes de enviarlos a la gestoría. Una solución de IA sobria puede aprovechar herramientas de reconocimiento óptico de caracteres (OCR) de código abierto, como Tesseract, junto con scripts sencillos programados localmente (por ejemplo, en Python) y plantillas predefinidas. Este sistema permitiría extraer automáticamente datos clave (como fechas, importes, proveedores y conceptos) de documentos escaneados o en PDF. Posteriormente, los scripts categorizarían estos documentos en carpetas locales y realizarían una pre-conciliación básica, por ejemplo, identificando documentos duplicados, detectando datos faltantes o incluso intentando emparejar facturas con sus albaranes correspondientes basándose en campos comunes. Este procesamiento inicial automatizado organiza la información y señala posibles discrepancias, simplificando enormemente la tarea de revisión humana. El usuario solo necesitaría verificar los datos ya extraídos, resolver las alertas de posibles errores y confirmar que todo está listo para la gestoría, reduciendo así la carga de trabajo manual y mejorando la precisión sin incurrir en costes de software en la nube ni comprometer la soberanía de sus datos.
+- **Impacto directo en `docs/roadmap.md`:** Esta oportunidad impacta directamente en la reducción de la carga administrativa para autónomos y pymes, ofreciendo una vía concreta y de coste cero para optimizar la gestión documental. Al proponer un flujo de trabajo local y basado en software abierto, se alinea perfectamente con la filosofía de 'IA sobria' y fomenta la autonomía digital de los usuarios. Su implementación podría generar un aumento significativo en la adopción de soluciones de IA prácticas y accesibles, transformando procesos manuales en eficiencias operativas tangibles. Además, refuerza el rol de AIDux como agente clave en la transformación de los procesos administrativos mediante la aplicación de inteligencia artificial local y pragmática.
 
 ---
 
@@ -37,14 +37,14 @@ _Corpus diario completo; fase enfocada en mejora técnica del roadmap._
 
 ### 4. Publicación Verificada (AIVisio · AIDux · AIJuris)
 
-_Último artículo único en producción verificado para el ciclo 2026-11-28._
+_Último artículo único en producción verificado para el ciclo 2026-11-29._
 
 ---
 
 ### 5. Avance Técnico del Roadmap Ejecutado (Spiral-Builder)
 
-- **Paso del roadmap completado (`tech-h1-glossary-alfabetizacion-tco` — v1.5.0 / US-105 / US-206):** Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).
-- Avance roadmap (tech-h1-glossary-alfabetizacion-tco): Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).
+- **Paso del roadmap completado (`tech-h1-faq-sobreprecio-etiqueta-ia` — v1.5.0 / US-005 / US-206):** Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-11-12-sobreprecio-etiqueta-inteligente-evaluar-precios-herramienta.json.
+- Avance roadmap (tech-h1-faq-sobreprecio-etiqueta-ia): Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-11-12-sobreprecio-etiqueta-inteligente-evaluar-precios-herramienta.json.
 
 ---
 

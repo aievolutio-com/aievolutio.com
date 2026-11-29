@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -357,8 +357,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-11-27"
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-29"
     },
     {
       "id": "tech-h1-recipe-aivisio-auditoria-suscripciones",
@@ -515,6 +516,29 @@
       },
       "used": false,
       "queuedAt": "2026-11-28"
+    },
+    {
+      "id": "tech-h1-faq-ia-y-personas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Ampliación de preguntas frecuentes sobre la conciliación documental local y el papel humano",
+      "rationale": "Incorpora una sección de preguntas frecuentes en el artículo sobre la relación entre personas y tecnología, enfocándose en la automatización local de facturas mediante AIVisio y la preservación del criterio humano.",
+      "payload": {
+        "slug": "ia-y-personas",
+        "faq": [
+          {
+            "q": "¿Cómo garantiza la automatización local de facturas que no se pierda el control humano en la pyme?",
+            "a": "El sistema procesa y categoriza los documentos de forma local para preparar la información, pero deja siempre la validación final en manos del usuario o de la gestoría, asegurando que ninguna decisión contable se tome sin supervisión."
+          },
+          {
+            "q": "¿Qué ventajas aporta el procesamiento local frente a las nubes de terceros para autónomos?",
+            "a": "Al ejecutarse en el entorno de la oficina o del propio equipo, se garantiza la soberanía sobre los datos fiscales y se evitan costes recurrentes por suscripción, cumpliendo estrictamente con la privacidad requerida."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-11-29"
     }
   ]
 }

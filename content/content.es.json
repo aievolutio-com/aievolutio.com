@@ -455,6 +455,16 @@
             "Bajar a plan básico o usar alternativas locales abiertas donde el suplemento no retorne valor"
           ],
           "seedQuestion": "¿En qué programa habitual de tu negocio te subieron la cuota recientemente por añadir funciones de inteligencia artificial que apenas llegas a utilizar?",
+          "faq": [
+            {
+              "q": "¿Cómo saber si el suplemento de IA de mi programa habitual compensa a mi empresa?",
+              "a": "Divide el importe mensual extra entre el número real de veces que tu equipo utiliza esa función durante dos semanas y comprueba si libera tiempo medible o se resuelve con una plantilla limpia sin cuota."
+            },
+            {
+              "q": "¿Qué debo preguntar al proveedor antes de aceptar una subida de plan por funciones inteligentes?",
+              "a": "Confirma por escrito si puedes mantener tu plan anterior, dónde se procesan los datos, si quedan excluidos de entrenamiento y si podrás exportar tus historiales en formatos abiertos estándar."
+            }
+          ],
           "type": "post"
         },
         {
