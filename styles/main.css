@@ -308,9 +308,10 @@ h3 {
 }
 .card {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-6);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-sm);
 }
 .card .post-cover {
   width: 100%;
@@ -435,6 +436,24 @@ h3 {
 .contact-card {
   max-width: 48rem;
   margin-inline: auto;
+}
+.grid > .contact-card {
+  max-width: none;
+  width: 100%;
+  margin-inline: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.grid > .contact-card h3,
+.grid > .contact-card p {
+  margin: 0;
+}
+#contact-triage-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-2);
 }
 /* ==========================================================================
    Figma-Inspired Editorial System (Blog & Articles)
@@ -592,7 +611,7 @@ h3 {
   width: 100%;
 }
 @media (min-width: 860px) {
-  .featured-post-wrapper {
+  .featured-post-wrapper:has(.post-cover-wrap) {
     display: grid;
     grid-template-columns: 1.1fr 1.3fr;
     align-items: center;
@@ -613,6 +632,10 @@ h3 {
   line-height: 1.25;
   margin: 0 0 var(--space-3);
   letter-spacing: -0.02em;
+  max-width: 48ch;
+}
+.featured-post-content .post-body {
+  max-width: 68ch;
 }
 
 /* Single Article Reading View (Figma-level typography) */
@@ -1787,18 +1810,55 @@ figure.quote figcaption {
 
 .blog-search-input {
   width: 100%;
-  padding: 0.5rem 0.9rem;
-  border-radius: 9999px;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  box-sizing: border-box;
+  transition:
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+
+.blog-search-box .blog-search-input {
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+}
+
+.blog-search-input:hover {
+  border-color: var(--brand-tech);
 }
 
 .blog-search-input:focus-visible {
-  outline: 2px solid var(--brand-tech);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--brand-tech);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-tech) 18%, transparent);
+}
+
+.form-field select.blog-search-input {
+  appearance: none;
+  padding-right: 2.5rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 16px 16px;
+}
+
+:root[data-theme="dark"] .form-field select.blog-search-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+.form-field textarea.blog-search-input {
+  min-height: 112px;
+  padding: 0.75rem 0.9rem;
+  resize: vertical;
+  border-radius: var(--radius-sm);
 }
 
 .article-checklist-box {
@@ -2080,8 +2140,8 @@ figure.quote figcaption {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.65rem 0.9rem;
+  gap: 0.65rem;
+  padding: 0.7rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--bg);
@@ -2091,6 +2151,15 @@ figure.quote figcaption {
   text-align: left;
   cursor: pointer;
   transition: all var(--motion-fast) ease;
+}
+
+.emo-dim-btn .ui-icon {
+  flex-shrink: 0;
+}
+
+.emo-dim-btn > span:not(.emo-badge-count) {
+  flex: 1;
+  line-height: 1.35;
 }
 
 .emo-dim-btn:hover {
@@ -2182,17 +2251,18 @@ figure.quote figcaption {
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .form-field label {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 600;
+  color: var(--brand-primary);
 }
 
 .comment-textarea {
   resize: vertical;
-  min-height: 96px;
+  min-height: 112px;
   font-family: inherit;
 }
 
@@ -2592,4 +2662,9 @@ figure.quote figcaption {
   .tool-line-row {
     grid-template-columns: 1fr;
   }
+}
+
+[hidden],
+.btn[hidden] {
+  display: none;
 }

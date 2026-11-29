@@ -370,7 +370,7 @@ test("v1.4.0 renders 3-layer articles, Markdown tables, verified citations, Tech
     date: "2026-11-13",
     author: "AIDux",
     clarityNote: "En 30 segundos: equivale a montar una estantería sencilla en media hora.",
-    body: "Párrafo inicial.\n\n| Opción | Esfuerzo |\n| :--- | :--- |\n| Local | Básico |\n\nCierre accionable.",
+    body: "Párrafo inicial con *énfasis limpio*.\n\n| Opción | Esfuerzo |\n| :--- | :--- |\n| Local | Básico |\n\nCierre accionable.",
     visualDiagram: {
       title: "Flujo sencillo",
       nodes: [
@@ -385,6 +385,8 @@ test("v1.4.0 renders 3-layer articles, Markdown tables, verified citations, Tech
 
   const html = renderArticle(h0Post, navigation, "v1.4.0");
   assert.match(html, /id="resumen-30s"/);
+  assert.doesNotMatch(html, /<p>En 30 segundos:/i);
+  assert.match(html, /<em>énfasis limpio<\/em>/);
   assert.match(html, /<table class="article-table">/);
   assert.match(html, /<svg class="visual-diagram-svg"/);
   assert.match(html, /id="fuentes-verificadas"/);

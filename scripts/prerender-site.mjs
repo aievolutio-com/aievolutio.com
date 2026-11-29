@@ -277,13 +277,17 @@ function renderPostBody(body) {
 }
 
 function formatInlineText(text) {
-  return text
-    .split(/(\*\*.+?\*\*)/g)
-    .map((part) =>
-      part.startsWith("**") && part.endsWith("**") && part.length > 4
-        ? `<strong>${escapeHtml(part.slice(2, -2))}</strong>`
-        : escapeHtml(part),
-    )
+  return String(text || "")
+    .split(/(\*\*[^*\n]+?\*\*|\*[^*\s][^*\n]*?\*)/g)
+    .map((part) => {
+      if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+        return `<strong>${escapeHtml(part.slice(2, -2))}</strong>`;
+      }
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        return `<em>${escapeHtml(part.slice(1, -1))}</em>`;
+      }
+      return escapeHtml(part);
+    })
     .join("");
 }
 
@@ -878,13 +882,13 @@ export function renderBlog(content, { archive = false } = {}) {
   const blog = content.sections.find((section) => section.id === "blog");
   if (!blog) throw new Error("Falta la sección blog para generar los artículos.");
   const posts = sortedPosts(blog.blocks || []);
-  const visiblePosts = archive ? posts.slice(6) : posts.slice(0, 6);
+  const visiblePosts = archive ? posts.slice(7) : posts.slice(0, 7);
   const title = archive ? "Artículos anteriores" : "Ideas, guías y casos de uso";
   const backLink = archive
     ? '<a href="blog.html" class="archive-back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12L6 8L10 4"/></svg><span>Ver artículos recientes</span></a>'
     : "";
   const archiveLink =
-    !archive && posts.length > 6
+    !archive && posts.length > 7
       ? '<a href="archivo.html" class="btn section-cta">Ver artículos anteriores en el archivo</a>'
       : "";
 
@@ -958,7 +962,12 @@ export function renderArticle(post, navigation, version = "v1.0.0") {
   const image = post.img
     ? `<div class="article-hero-cover"><img src="../${escapeHtml(post.img)}" alt="${escapeHtml(post.alt || `Imagen editorial para ${title}`)}" class="post-cover" loading="lazy"></div>`
     : "";
-  const layer1Summary = post.clarityNote || post.excerpt || postSummary(post.body, 260);
+  const rawLayer1Summary = String(post.clarityNote || post.excerpt || postSummary(post.body, 260))
+    .replace(/^En 30 segundos:\s*/i, "")
+    .trim();
+  const layer1Summary = rawLayer1Summary
+    ? rawLayer1Summary.charAt(0).toUpperCase() + rawLayer1Summary.slice(1)
+    : "";
   const clarityHtml = `<aside id="resumen-30s" class="article-clarity-box" aria-label="Resumen en 30 segundos">
   <h3>${renderUiIcon("bulb")} En 30 segundos</h3>
   <p>${escapeHtml(layer1Summary)}</p>
@@ -982,10 +991,16 @@ export function renderArticle(post, navigation, version = "v1.0.0") {
   </ul>
 </aside>`
       : "";
+  const bodyHasActionableSteps = /pasos accionables para aplicar hoy/i.test(
+    String(post.body || ""),
+  );
+  const checklistHeading = bodyHasActionableSteps
+    ? "Lista rápida de comprobación"
+    : "Pasos accionables para aplicar hoy";
   const checklistHtml =
     Array.isArray(post.actionableChecklist) && post.actionableChecklist.length > 0
-      ? `<aside id="pasos-practicos" class="article-checklist-box" aria-label="Pasos accionables">
-  <h3>Pasos accionables para aplicar hoy</h3>
+      ? `<aside id="pasos-practicos" class="article-checklist-box" aria-label="${escapeHtml(checklistHeading)}">
+  <h3>${escapeHtml(checklistHeading)}</h3>
   <ul class="article-list">
     ${post.actionableChecklist.map((item) => `<li>${escapeHtml(item)}</li>`).join("\n    ")}
   </ul>
@@ -1219,7 +1234,7 @@ ${absoluteImage ? `<meta property="og:image" content="${escapeHtml(absoluteImage
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <link href="../styles/tokens.css" rel="stylesheet">
-<link href="../styles/main.css?v=20261128" rel="stylesheet">
+<link href="../styles/main.css?v=20261129" rel="stylesheet">
 <link href="../images/favicon.svg" rel="icon" sizes="any" type="image/svg+xml">
 <link href="../images/favicon-32.png" rel="icon" sizes="32x32" type="image/png">
 <link href="../images/favicon-48.png" rel="icon" sizes="48x48" type="image/png">

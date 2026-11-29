@@ -243,10 +243,12 @@
 
   function appendInlineFormatted(parent, text) {
     String(text || "")
-      .split(/(\*\*.+?\*\*)/g)
+      .split(/(\*\*[^*\n]+?\*\*|\*[^*\s][^*\n]*?\*)/g)
       .forEach((part) => {
         if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
           parent.append(el("strong", {}, [part.slice(2, -2)]));
+        } else if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+          parent.append(el("em", {}, [part.slice(1, -1)]));
         } else {
           parent.append(part);
         }
@@ -469,9 +471,9 @@
     }
     if (sec.id === "blog") {
       if (page === "blog") {
-        blocks = selectedPost ? [selectedPost] : posts.slice(0, 6);
+        blocks = selectedPost ? [selectedPost] : posts.slice(0, 7);
       } else if (page === "blog-archive") {
-        blocks = posts.slice(6);
+        blocks = posts.slice(7);
       } else {
         blocks = posts.slice(0, 3);
       }
