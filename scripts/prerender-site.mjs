@@ -144,7 +144,19 @@ function postSummary(body, maxLength = 280) {
     .replace(/\s+/g, " ")
     .trim();
   if (text.length <= maxLength) return text;
-  return `${text.slice(0, maxLength).replace(/\s+\S*$/, "")}…`;
+  let clipped = text
+    .slice(0, maxLength)
+    .replace(/\s+\S*$/, "")
+    .trim();
+  clipped = clipped
+    .replace(/[,;:\-–—]+$/, "")
+    .replace(
+      /(?:\s+(?:de|del|en|a|al|y|o|u|e|el|la|los|las|un|una|unos|unas|muy|que|para|por|con|sin|su|sus|tu|tus|se|sobre|entre|hacia|desde|como))+$/i,
+      "",
+    )
+    .replace(/[,;:\-–—]+$/, "")
+    .trim();
+  return `${clipped}…`;
 }
 
 function stripLeadingEmojis(value) {
@@ -539,37 +551,47 @@ export function renderHomeSections(content) {
   return sectionsHtml.join("\n");
 }
 
-function getPostCategoryMeta(post) {
-  const text = `${post.title || ""} ${post.body || ""} ${post.category || ""}`.toLowerCase();
-  const author = (post.author || "").toLowerCase();
+export function getPostCategoryMeta(post) {
+  const normalize = (value) =>
+    String(value || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  const titleAndCat = normalize(`${post.title || ""} ${post.category || ""}`);
+  const category = normalize(post.category || "");
+  const author = normalize(post.author || "");
   if (
     author.includes("juris") ||
-    text.includes("ai act") ||
-    text.includes("legal") ||
-    text.includes("contrato") ||
-    text.includes("rgpd") ||
-    text.includes("guardarrail")
+    category.includes("legal") ||
+    category.includes("guardarrail") ||
+    titleAndCat.includes("ai act") ||
+    titleAndCat.includes("rgpd") ||
+    titleAndCat.includes("clausula") ||
+    titleAndCat.includes("contrato") ||
+    titleAndCat.includes("legal") ||
+    titleAndCat.includes("guardarrail")
   ) {
     return { label: "Guardarraíl ético y legal", filterKey: "legal" };
   }
   if (
     author.includes("visio") ||
-    (post.category || "").toLowerCase() === "estrategia" ||
-    text.includes("singularidad") ||
-    text.includes("volante") ||
-    text.includes("exponencial") ||
-    text.includes("geo") ||
-    text.includes("resiliencia")
+    category === "estrategia" ||
+    titleAndCat.includes("estrateg") ||
+    titleAndCat.includes("singularidad") ||
+    titleAndCat.includes("volante") ||
+    titleAndCat.includes("exponencial") ||
+    titleAndCat.includes("geo") ||
+    titleAndCat.includes("resiliencia")
   ) {
     return { label: "Visión y estrategia", filterKey: "estrategia" };
   }
   if (
-    text.includes("slm") ||
-    text.includes("mcp") ||
-    text.includes("hardware") ||
-    text.includes("local") ||
-    text.includes("modelo") ||
-    text.includes("offline")
+    titleAndCat.includes("slm") ||
+    titleAndCat.includes("mcp") ||
+    titleAndCat.includes("hardware") ||
+    titleAndCat.includes("local") ||
+    titleAndCat.includes("modelo") ||
+    titleAndCat.includes("offline")
   ) {
     return { label: "Tecnología y SLM", filterKey: "tecnologia" };
   }
@@ -836,6 +858,7 @@ function renderPostCard(post, isFeatured = false, summaryLimit = null) {
   </div>`;
 
   if (isFeatured) {
+    const featuredSource = post.excerpt || post.body;
     return `<article class="card post-card">
   <div class="featured-post-wrapper" data-filter-cat="${escapeHtml(filterKey)}" data-effort="${escapeHtml(effort.key)}" data-author="${escapeHtml(post.author || "AIEvolutio")}" data-search="${searchAttr}">
     ${image}
@@ -846,7 +869,7 @@ function renderPostCard(post, isFeatured = false, summaryLimit = null) {
       </div>
       <h3><a href="${escapeHtml(url)}">${escapeHtml(post.title || "Entrada")}</a></h3>
       <p class="muted post-meta">${escapeHtml(metadata)}</p>
-      <div class="post-body">${renderPostBody(postSummary(post.body, summaryLimit || 260))}</div>
+      <div class="post-body">${renderPostBody(postSummary(featuredSource, summaryLimit || 320))}</div>
       <div class="post-card-footer">
         <a href="${escapeHtml(url)}" class="btn btn-sm btn-outline">Leer artículo completo →</a>
         ${emoMiniRow}
@@ -856,9 +879,8 @@ function renderPostCard(post, isFeatured = false, summaryLimit = null) {
 </article>`;
   }
 
-  const cardLimit = summaryLimit || 160;
-  const summarySource =
-    summaryLimit && summaryLimit < 160 && post.excerpt ? post.excerpt : post.body;
+  const cardLimit = summaryLimit || 240;
+  const summarySource = post.excerpt || post.body;
 
   return `<article class="card post-card">
   ${image}

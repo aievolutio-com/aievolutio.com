@@ -6,6 +6,7 @@ import {
   PLAIN_GLOSSARY_ITEMS,
   buildSite,
   getGlossaryItems,
+  getPostCategoryMeta,
   getPostEffortMeta,
   getPostEmoData,
   legacyArticleAliases,
@@ -634,4 +635,24 @@ test("v1.6.0 guarantees live status dashboard, local AIWorkers suite, contact tr
   const sitemapXml = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
   assert.match(sitemapXml, /https:\/\/aievolutio\.com\/herramientas\.html/);
   assert.match(sitemapXml, /https:\/\/aievolutio\.com\/estado\.html/);
+
+  // Clasificación editorial basada en autor/categoría/título (no en menciones pasajeras a RGPD en body)
+  assert.equal(
+    getPostCategoryMeta({
+      author: "AIVisio",
+      category: "Estrategia",
+      title: "Educación y pensamiento crítico en casa",
+      body: "Recuerda respetar el RGPD y los datos legales al probar herramientas.",
+    }).filterKey,
+    "estrategia",
+  );
+  assert.equal(
+    getPostCategoryMeta({
+      author: "AIDux",
+      category: "Operaciones",
+      title: "Desenterrando el oro de tus conversaciones: feedback de clientes",
+      body: "No subas contratos ni datos privados por RGPD.",
+    }).filterKey,
+    "tecnologia",
+  );
 });

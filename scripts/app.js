@@ -90,7 +90,19 @@
       .replace(/\s+/g, " ")
       .trim();
     if (text.length <= maxLength) return text;
-    return `${text.slice(0, maxLength).replace(/\s+\S*$/, "")}…`;
+    let clipped = text
+      .slice(0, maxLength)
+      .replace(/\s+\S*$/, "")
+      .trim();
+    clipped = clipped
+      .replace(/[,;:\-–—]+$/, "")
+      .replace(
+        /(?:\s+(?:de|del|en|a|al|y|o|u|e|el|la|los|las|un|una|unos|unas|muy|que|para|por|con|sin|su|sus|tu|tus|se|sobre|entre|hacia|desde|como))+$/i,
+        "",
+      )
+      .replace(/[,;:\-–—]+$/, "")
+      .trim();
+    return `${clipped}…`;
   }
 
   function formatPostDate(date) {
@@ -102,36 +114,46 @@
   }
 
   function getPostCategoryMeta(post) {
-    const text = `${post.title || ""} ${post.body || ""} ${post.category || ""}`.toLowerCase();
-    const author = (post.author || "").toLowerCase();
+    const normalize = (value) =>
+      String(value || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    const titleAndCat = normalize(`${post.title || ""} ${post.category || ""}`);
+    const category = normalize(post.category || "");
+    const author = normalize(post.author || "");
     if (
       author.includes("juris") ||
-      text.includes("ai act") ||
-      text.includes("legal") ||
-      text.includes("contrato") ||
-      text.includes("rgpd") ||
-      text.includes("guardarrail")
+      category.includes("legal") ||
+      category.includes("guardarrail") ||
+      titleAndCat.includes("ai act") ||
+      titleAndCat.includes("rgpd") ||
+      titleAndCat.includes("clausula") ||
+      titleAndCat.includes("contrato") ||
+      titleAndCat.includes("legal") ||
+      titleAndCat.includes("guardarrail")
     ) {
       return { label: "Guardarraíl ético y legal", filterKey: "legal" };
     }
     if (
       author.includes("visio") ||
-      (post.category || "").toLowerCase() === "estrategia" ||
-      text.includes("singularidad") ||
-      text.includes("volante") ||
-      text.includes("exponencial") ||
-      text.includes("geo") ||
-      text.includes("resiliencia")
+      category === "estrategia" ||
+      titleAndCat.includes("estrateg") ||
+      titleAndCat.includes("singularidad") ||
+      titleAndCat.includes("volante") ||
+      titleAndCat.includes("exponencial") ||
+      titleAndCat.includes("geo") ||
+      titleAndCat.includes("resiliencia")
     ) {
       return { label: "Visión y estrategia", filterKey: "estrategia" };
     }
     if (
-      text.includes("slm") ||
-      text.includes("mcp") ||
-      text.includes("hardware") ||
-      text.includes("local") ||
-      text.includes("modelo") ||
-      text.includes("offline")
+      titleAndCat.includes("slm") ||
+      titleAndCat.includes("mcp") ||
+      titleAndCat.includes("hardware") ||
+      titleAndCat.includes("local") ||
+      titleAndCat.includes("modelo") ||
+      titleAndCat.includes("offline")
     ) {
       return { label: "Tecnología y SLM", filterKey: "tecnologia" };
     }
@@ -217,7 +239,7 @@
       .filter(Boolean)
       .join(" · ");
     inner.append(el("p", { class: "muted post-meta" }, [metadata]));
-    const previewSource = summaryLimit < 180 && post.excerpt ? post.excerpt : post.body;
+    const previewSource = post.excerpt || post.body;
     inner.append(renderPostBody(preview ? postSummary(previewSource, summaryLimit) : post.body));
 
     if (preview) {
