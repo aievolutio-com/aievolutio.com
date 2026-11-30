@@ -653,6 +653,20 @@
       },
       "seedQuestion": "¿Cómo puede mi pyme empezar a utilizar la inteligencia artificial para prever cambios en el mercado y descubrir nuevas vías de crecimiento?",
       "comments": []
+    },
+    "carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras": {
+      "title": "Tu carpeta de tarifas como manual abierto: cómo lograr que tu asistente consulte tus precios reales sin inventar cifras",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Dónde guardas hoy tus tarifas vigentes y qué condición comercial suele dar más confusión al preparar presupuestos?",
+      "comments": []
     }
   },
   "techHistory": [

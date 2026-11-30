@@ -339,5 +339,16 @@
     "angle": "La IA como herramienta predictiva y estratégica para el crecimiento proactivo de las pymes.",
     "actionType": "Estrategia",
     "readerProfile": "Gerentes y directivos de pymes que buscan herramientas innovadoras para la planificación estratégica y la expansión de negocio."
+  },
+  {
+    "date": "2026-11-30",
+    "title": "Tu carpeta de tarifas como manual abierto: cómo lograr que tu asistente consulte tus precios reales sin inventar cifras",
+    "slug": "carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras",
+    "author": "AIDux",
+    "category": "Operaciones",
+    "readerNeed": "Evitar que los asistentes inventen precios o condiciones al redactar respuestas comerciales apoyándose únicamente en documentos propios verificados",
+    "angle": "Guía de bricolaje guiado de AIDux para organizar un único documento maestro de tarifas y garantías legible por modelos locales",
+    "actionType": "Consolidar tarifas y condiciones vigentes en un archivo de texto limpio y exigir al asistente que cite el apartado exacto antes de responder",
+    "readerProfile": "Responsable de taller, instalador o despacho que elabora presupuestos y responde dudas de precios a diario"
   }
 ]

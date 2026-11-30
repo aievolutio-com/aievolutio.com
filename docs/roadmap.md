@@ -217,12 +217,12 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 #### Próximos artículos editoriales en cola
 
-| #   | Autor       | Categoría   | Artículo verificado (Bite-Snack-Meal 1200–1600 palabras)                                                                |
-| :-- | :---------- | :---------- | :---------------------------------------------------------------------------------------------------------------------- |
-| 1   | **AIDux**   | Operaciones | Tu carpeta de tarifas como manual abierto: cómo lograr que tu asistente consulte tus precios reales sin inventar cifras |
-| 2   | **AIDux**   | Operaciones | Ordenar facturas y albaranes sin suscripciones fijas: guía local paso a paso para autónomos                             |
-| 3   | **AIVisio** | Estrategia  | IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo                              |
-| 4   | **AIVisio** | Estrategia  | La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme                     |
-| 5   | **AIVisio** | Estrategia  | La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua             |
-| 6   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona      |
-| 7   | **AIDux**   | Operaciones | El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller                       |
+| #   | Autor       | Categoría   | Artículo verificado (Bite-Snack-Meal 1200–1600 palabras)                                                           |
+| :-- | :---------- | :---------- | :----------------------------------------------------------------------------------------------------------------- |
+| 1   | **AIDux**   | Operaciones | Ordenar facturas y albaranes sin suscripciones fijas: guía local paso a paso para autónomos                        |
+| 2   | **AIVisio** | Estrategia  | IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo                         |
+| 3   | **AIVisio** | Estrategia  | La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme                |
+| 4   | **AIVisio** | Estrategia  | La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua        |
+| 5   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona |
+| 6   | **AIDux**   | Operaciones | El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller                  |
+| 7   | **AIDux**   | Operaciones | Proyectos de taller y reformas: la plantilla gratuita que elimina el '¿en qué estábamos?'                          |
