@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -380,8 +380,9 @@
         "humanCheck": "Contrasta el listado con los recibos bancarios del último trimestre y pregunta al equipo antes de cancelar cualquier herramienta crítica.",
         "privacyGuard": "Introduce únicamente nombres de programas, importes aproximados y recuentos anónimos; no pegues extractos bancarios ni datos de empleados."
       },
-      "used": false,
-      "queuedAt": "2026-11-27"
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-30"
     },
     {
       "id": "tech-h1-diagram-feedback-clientes-pyme",
@@ -539,6 +540,28 @@
       },
       "used": false,
       "queuedAt": "2026-11-29"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-resumen-contable",
+      "versionRef": "v1.5.0 / US-308",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Receta de AIWorkers para generacion automatizada de informes de resumen contable local",
+      "rationale": "implementacion de una rutina de procesamiento documental para gestorias que valida inconsistencias contables utilizando un modelo de lenguaje local y plantillas abiertas, garantizando soberania de datos y coste cero.",
+      "payload": {
+        "id": "tech-h1-recipe-aivisio-resumen-contable",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-308",
+        "title": "Informes de resumen contable con validacion de inconsistencias y SLM local",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "las gestorias y asesorias manejan voluminosos extractos y facturas en formato digital donde la deteccion manual de descuadres temporales o errores de formato consume horas criticas de personal.",
+        "promptTemplate": "actua como un asistente contable local y riguroso. analiza el texto extraido de los documentos aportados en la carpeta local. identifica posibles descuadres entre bases imponibles, IVA y totales, asi como facturas duplicadas o fechas fuera de periodo. genera un informe en formato markdown siguiendo estrictamente la plantilla abierta adjunta.",
+        "humanCheck": "el operador humano debe revisar obligatoriamente el listado de incidencias marcadas y validar el asiento contable final antes de su exportacion al software oficial de gestion.",
+        "privacyGuard": "procesamiento ejecutado 100 por cien en local mediante motor SLM sin conexion a internet, impidiendo la salida de datos fiscales o sensibles fuera del dispositivo de la oficina."
+      },
+      "used": false,
+      "queuedAt": "2026-11-30"
     }
   ]
 }

@@ -82,5 +82,17 @@
     "promptTemplate": "Lee el mensaje adjunto (sin datos personales sensibles) y extrae únicamente hechos verificables: número de factura o pedido mencionado, fecha de servicio, incidencia concreta descrita y tono de urgencia. Si no aporta ninguna referencia de operación real, redacta un acuse de recibo cortés de tres líneas solicitando número de factura o fecha aproximada para poder atender el caso con rigor.",
     "humanCheck": "Comprueba siempre primero en tu registro de ventas si el pedido existe realmente; si es una incidencia real, prioriza la llamada o atención humana cercana.",
     "privacyGuard": "Conserva el resguardo fechado del acuse de recibo en tu carpeta de atención al cliente y nunca expongas datos de terceros en plantillas externas."
+  },
+  {
+    "id": "receta-aivisio-auditoria-cuotas-ia",
+    "worker": "AIVisio",
+    "versionRef": "v1.5.0 / US-206",
+    "title": "Revisar suplementos de software y detectar suscripciones infrautilizadas",
+    "effortKey": "basic",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "problem": "Pagar cada mes suplementos por usuario en herramientas de oficina o correo sin haber comprobado cuántas veces reales las usa el equipo.",
+    "promptTemplate": "Recibe esta tabla anónima de nuestras licencias actuales (herramienta, coste mensual total, número de personas que la usaron en los últimos quince días y tarea concreta). Clasifica cada suscripción en tres grupos: mantener por uso probado, bajar al plan básico sin suplemento IA o sustituir por plantilla local de 0 €. Redacta además un correo cortés de tres líneas para solicitar al proveedor la vuelta al plan estándar sin penalización.",
+    "humanCheck": "Contrasta el listado con los recibos bancarios del último trimestre y pregunta al equipo antes de cancelar cualquier herramienta crítica.",
+    "privacyGuard": "Introduce únicamente nombres de programas, importes aproximados y recuentos anónimos; no pegues extractos bancarios ni datos de empleados."
   }
 ]

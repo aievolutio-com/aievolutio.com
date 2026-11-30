@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -32,7 +32,8 @@
     "tech-h1-faq-slm-locales-oficina",
     "tech-h1-recipe-aiescudo-reclamaciones-masa",
     "tech-h1-glossary-alfabetizacion-tco",
-    "tech-h1-faq-sobreprecio-etiqueta-ia"
+    "tech-h1-faq-sobreprecio-etiqueta-ia",
+    "tech-h1-recipe-aivisio-auditoria-suscripciones"
   ],
   "frontierLog": [
     {
@@ -208,6 +209,13 @@
       "topic": "Automatización local de la extracción, categorización y pre-conciliación de facturas y albaranes para la revisión humana y preparación de gestoría.",
       "insight": "El problema principal para autónomos y pymes es el tiempo y los posibles errores al procesar manualmente facturas y albaranes antes de enviarlos a la gestoría. Una solución de IA sobria puede aprovechar herramientas de reconocimiento óptico de caracteres (OCR) de código abierto, como Tesseract, junto con scripts sencillos programados localmente (por ejemplo, en Python) y plantillas predefinidas. Este sistema permitiría extraer automáticamente datos clave (como fechas, importes, proveedores y conceptos) de documentos escaneados o en PDF. Posteriormente, los scripts categorizarían estos documentos en carpetas locales y realizarían una pre-conciliación básica, por ejemplo, identificando documentos duplicados, detectando datos faltantes o incluso intentando emparejar facturas con sus albaranes correspondientes basándose en campos comunes. Este procesamiento inicial automatizado organiza la información y señala posibles discrepancias, simplificando enormemente la tarea de revisión humana. El usuario solo necesitaría verificar los datos ya extraídos, resolver las alertas de posibles errores y confirmar que todo está listo para la gestoría, reduciendo así la carga de trabajo manual y mejorando la precisión sin incurrir en costes de software en la nube ni comprometer la soberanía de sus datos.",
       "roadmapImpact": "Esta oportunidad impacta directamente en la reducción de la carga administrativa para autónomos y pymes, ofreciendo una vía concreta y de coste cero para optimizar la gestión documental. Al proponer un flujo de trabajo local y basado en software abierto, se alinea perfectamente con la filosofía de 'IA sobria' y fomenta la autonomía digital de los usuarios. Su implementación podría generar un aumento significativo en la adopción de soluciones de IA prácticas y accesibles, transformando procesos manuales en eficiencias operativas tangibles. Además, refuerza el rol de AIDux como agente clave en la transformación de los procesos administrativos mediante la aplicación de inteligencia artificial local y pragmática.",
+      "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-11-30",
+      "topic": "Generación automatizada de informes de resumen contable para gestoría, con validación de inconsistencias, usando IA local y plantillas abiertas.",
+      "insight": "Muchos autónomos y pequeñas empresas en España se ven con un montón de papeles y facturas que tienen que revisar a mano antes de mandárselos al gestor. Esto lleva tiempo y a veces se cuela algún error que luego hay que arreglar. Con una IA 'de andar por casa', que no cuesta un euro y usa programas libres y plantillas que tienes en tu ordenador, podemos hacer que se genere un informe resumen de todo automáticamente. Esta IA saca los datos importantes de las facturas y albaranes y te avisa si ve algo raro, como fechas que no cuadran, NIFs incorrectos o totales que no parecen correctos. Así, puedes echarle un ojo rápido y corregir lo que sea antes de que llegue al gestor, ahorrando quebraderos de cabeza y sin gastar un duro ni subir tus datos a la nube.",
+      "roadmapImpact": "Este enfoque facilita la adopción de IA soberana al ofrecer una herramienta práctica y de coste cero que aborda una necesidad administrativa crítica. Impulsa la alfabetización digital en IA al permitir a los usuarios interactuar con un sistema de procesamiento documental local y entender sus beneficios directos en la eficiencia. Además, sienta las bases para futuras integraciones con otros módulos de IA local para una gestión documental más avanzada, siempre bajo el control del usuario y cumpliendo con la normativa de protección de datos.",
       "leadAgent": "AIDux"
     }
   ],
@@ -780,6 +788,13 @@
       "versionRef": "v1.5.0 / US-005 / US-206",
       "title": "Bloque FAQPage GEO verificado para detectar sobreprecios en herramientas «inteligentes»",
       "summary": "Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-11-12-sobreprecio-etiqueta-inteligente-evaluar-precios-herramienta.json."
+    },
+    {
+      "date": "2026-11-30",
+      "id": "tech-h1-recipe-aivisio-auditoria-suscripciones",
+      "versionRef": "v1.5.0 / US-206 / US-306",
+      "title": "Receta de 15 minutos: auditar cuotas mensuales con etiqueta IA antes de renovar",
+      "summary": "Añadida nueva receta operativa «Revisar suplementos de software y detectar suscripciones infrautilizadas» (AIVisio) a equipo.html#recetas-aiworkers."
     }
   ]
 }
