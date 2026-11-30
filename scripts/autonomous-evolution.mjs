@@ -1980,6 +1980,67 @@ export function validateArticleQuality(article, format = "tactical", policy = AC
   };
 }
 
+function wordDistanceToRange(quality) {
+  if (!quality) return Number.POSITIVE_INFINITY;
+  const words = Number(quality.wordCount || 0);
+  const min = Number(quality.minWords || 1200);
+  const max = Number(quality.maxWords || 1600);
+  if (words < min) return min - words;
+  if (words > max) return words - max;
+  return 0;
+}
+
+function countWords(text) {
+  return String(text || "")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+}
+
+function trimExcessBodySafely(body, targetMaxWords, minWords) {
+  const blocks = String(body || "")
+    .split(/\n{2,}/)
+    .map((b) => b.trim())
+    .filter(Boolean);
+  let totalWords = countWords(blocks.join("\n\n"));
+  if (totalWords <= targetMaxWords) return body;
+
+  const isProtectedBlock = (block, idx) =>
+    idx === 0 ||
+    block.startsWith("### ") ||
+    block.startsWith("|") ||
+    block.includes("\n|") ||
+    /pasos accionables para aplicar hoy/i.test(block) ||
+    /^\d+\.\s+/.test(block) ||
+    /^[-*]\s+/.test(block);
+
+  let guard = 0;
+  while (totalWords > targetMaxWords && guard < 40) {
+    guard++;
+    let bestIdx = -1;
+    let bestWords = 0;
+    for (let i = 0; i < blocks.length; i++) {
+      if (isProtectedBlock(blocks[i], i)) continue;
+      const sentences = blocks[i].match(/[^.!?]+[.!?]+(?:\s+|$)/g);
+      if (!sentences || sentences.length < 2) continue;
+      const wc = countWords(blocks[i]);
+      if (wc > bestWords) {
+        bestWords = wc;
+        bestIdx = i;
+      }
+    }
+    if (bestIdx === -1) break;
+    const sentences = blocks[bestIdx].match(/[^.!?]+[.!?]+(?:\s+|$)/g);
+    const candidateBlock = sentences.slice(0, -1).join("").trim();
+    const removed = bestWords - countWords(candidateBlock);
+    if (removed <= 0 || totalWords - removed < minWords) break;
+    blocks[bestIdx] = candidateBlock;
+    totalWords -= removed;
+  }
+
+  return blocks.join("\n\n");
+}
+
 export async function repairArticleWithLLM(article, format = "tactical", options = {}) {
   const llmFn = options.llmFn || callLLM;
   const maxAttempts = Number(options.maxAttempts ?? 2);
@@ -2005,6 +2066,13 @@ export async function repairArticleWithLLM(article, format = "tactical", options
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const combinedIssues = [...new Set([...quality.issues, ...extraCritiques])];
+    const targetMid = Math.round((quality.minWords + quality.maxWords) / 2);
+    const lengthActionHint =
+      quality.wordCount > quality.maxWords
+        ? `\n- AJUSTE NUMÉRICO DE EXTENSIÓN: el texto actual tiene ${quality.wordCount} palabras (excede el máximo de ${quality.maxWords}). Recorta al menos ${quality.wordCount - targetMid} palabras eliminando repeticiones hasta dejarlo entre ${quality.minWords + 80} y ${quality.maxWords - 120} palabras, conservando todos los encabezados ###, la tabla Markdown y los pasos accionables.`
+        : quality.wordCount < quality.minWords
+          ? `\n- AJUSTE NUMÉRICO DE EXTENSIÓN: el texto actual tiene ${quality.wordCount} palabras (por debajo del mínimo de ${quality.minWords}). Amplía al menos ${targetMid - quality.wordCount} palabras con ejemplos cotidianos de pymes y una plantilla literal copiable hasta dejarlo entre ${quality.minWords + 80} y ${quality.maxWords - 120} palabras.`
+          : "";
     console.log(
       `[Autorreparación Editorial] Intento ${attempt}/${maxAttempts} para "${current.title || "borrador"}": ${combinedIssues.join(" | ")}`,
     );
@@ -2014,8 +2082,9 @@ DEFECTOS DETECTADOS (OBLIGATORIO CORREGIR TODOS):
 ${combinedIssues.map((issue, idx) => `${idx + 1}. ${issue}`).join("\n")}
 
 REGLAS OBLIGATORIAS:
-- Extensión del campo "body": estrictamente entre ${quality.minWords} y ${quality.maxWords} palabras (${format === "pillar" ? "guía pilar semanal" : "artículo táctico diario"}).
+- Extensión del campo "body": estrictamente entre ${quality.minWords} y ${quality.maxWords} palabras (apunta al centro: ${quality.minWords + 80}-${quality.maxWords - 120} palabras; ${format === "pillar" ? "guía pilar semanal" : "artículo táctico diario"}).${lengthActionHint}
 - Apertura concreta: PROHIBIDO empezar con clichés ("En el dinámico ecosistema empresarial...", "En el competitivo panorama...", "La inteligencia artificial ha dejado de ser una promesa futurista..."). Abre el texto con una situación real de lunes por la mañana en un taller, comercio, despacho o familia.
+- Aplicabilidad real de lunes a las 08:00: PROHIBIDO proponer scripts de Python o programación para oficios no técnicos; nombra herramientas visuales concretas y gratuitas (0 €) e incluye una plantilla literal o esquema de columnas listo para copiar y pegar.
 - Legibilidad llana en español de España (índice Fernández Huerta >= ${policy?.antiSlop?.minFernandezHuerta || 56}): frases claras de 15-22 palabras y cero humo corporativo.
 - Prioriza siempre herramientas gratuitas, abiertas o en local (0 €) si mencionas cualquier software comercial.
 - Estructura Bite-Snack-Meal: párrafos breves (3-4 líneas) separados por doble salto de línea real, entre 4 y 7 subencabezados Markdown empezando exactamente por "### " al inicio de línea (uno cada 250-300 palabras).
@@ -2060,9 +2129,13 @@ Responde SOLO con el JSON completo corregido y válido.`;
       body: normalizeMarkdownBody(parsed.body),
     };
     const nextQuality = validateArticleQuality(merged, format, policy);
+    const madeWordProgress =
+      nextQuality.issues.length === quality.issues.length &&
+      wordDistanceToRange(nextQuality) < wordDistanceToRange(quality);
     if (
       nextQuality.issues.length < quality.issues.length ||
       nextQuality.valid ||
+      madeWordProgress ||
       (quality.valid && extraCritiques.length > 0)
     ) {
       current = merged;
@@ -2070,6 +2143,28 @@ Responde SOLO con el JSON completo corregido y válido.`;
       repaired = true;
     }
     if (quality.valid) break;
+  }
+
+  // Salvavidas determinista sin truncar frases: si tras el LLM solo sobra extensión leve, podar frases completas redundantes
+  if (
+    !quality.valid &&
+    extraCritiques.length === 0 &&
+    quality.wordCount > quality.maxWords &&
+    quality.wordCount <= quality.maxWords + 450 &&
+    quality.issues.length === 1
+  ) {
+    const trimmedBody = trimExcessBodySafely(
+      current.body,
+      quality.maxWords - 25,
+      quality.minWords + 40,
+    );
+    const trimmedCandidate = { ...current, body: trimmedBody };
+    const trimmedQuality = validateArticleQuality(trimmedCandidate, format, policy);
+    if (trimmedQuality.valid) {
+      current = trimmedCandidate;
+      quality = trimmedQuality;
+      repaired = true;
+    }
   }
 
   return { article: current, quality, repaired };
@@ -2226,7 +2321,7 @@ export async function ensureEditorialBuffer(telemetry, emoInsights, targetDate, 
 
   let added = 0;
   let attempts = 0;
-  const maxAttempts = (targetSize - active.length) * 3;
+  const maxAttempts = Math.max(6, (targetSize - active.length) * 4);
 
   while (active.length < targetSize && attempts < maxAttempts) {
     attempts++;
@@ -2251,10 +2346,11 @@ Títulos ya publicados o en reserva (PROHIBIDO repetir): ${JSON.stringify(synthe
 Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
 1. Título RAE sentence case (solo mayúscula inicial y siglas como IA, AI Act, RGPD, SLM, MCP, AIEvolutio, AIDux, AIJuris; "pyme"/"pymes" en minúscula). Prohibido usar jerga interna o fórmulas autoinculpatorias («pueden cometer errores»).
 2. Apertura concreta: PROHIBIDO empezar con clichés ("En el dinámico ecosistema empresarial...", "En el competitivo panorama...", "La inteligencia artificial ha dejado de ser una promesa futurista..."). Abre directamente con un problema cotidiano de lunes por la mañana.
-3. clarityNote: resumen en 1 frase empezando por "En 30 segundos:" con 3 ideas clave, analogía cotidiana y nivel de esfuerzo real.
-4. body: 1200-1600 palabras en español llano (frases claras, sin humo corporativo, priorizando herramientas gratuitas o en local de 0 €) siguiendo el patrón Bite-Snack-Meal: entre 5 y 7 subencabezados Markdown \`### \` al inicio de línea (uno cada 250-300 palabras), párrafos breves de 3-4 líneas (40-60 palabras), al menos una tabla comparativa en formato Markdown (| Columna | ... |) y una lista numerada "**Pasos accionables para aplicar hoy:**".
-5. PROHIBICIÓN ABSOLUTA DE ALUCINACIONES: cero porcentajes, ahorros en euros o leyes inventadas. Si citas un dato cuantitativo o normativo real, debe venir de la búsqueda web en vivo; si no, redacta una guía estrictamente conceptual y práctica sin cifras inventadas.
-6. Responde SOLO con JSON válido:
+3. Aplicabilidad de lunes a las 08:00 (criterio del Jurado Pyme): PROHIBIDO pedir scripts de Python, programación o consola a oficios no técnicos. Nombra 2-3 programas visuales concretos y gratuitos (0 €, p. ej. LibreOffice Calc, Google Sheets, WhatsApp Business, Thunderbird, Ollama + Open WebUI o Nextcloud) e incluye al menos una plantilla literal o esquema de columnas listo para copiar y pegar hoy mismo, con nota breve de privacidad RGPD cuando trate datos de clientes.
+4. clarityNote: resumen en 1 frase empezando por "En 30 segundos:" con 3 ideas clave, analogía cotidiana y nivel de esfuerzo real.
+5. body: apunta exactamente a 1300-1480 palabras (horquilla válida 1200-1600, nunca te pases de 1550) en español llano (frases claras, sin humo corporativo, priorizando herramientas gratuitas o en local de 0 €) siguiendo el patrón Bite-Snack-Meal: entre 5 y 6 subencabezados Markdown \`### \` al inicio de línea (uno cada 250-300 palabras), párrafos breves de 3-4 líneas (40-60 palabras), al menos una tabla comparativa en formato Markdown (| Columna | ... |) y una lista numerada "**Pasos accionables para aplicar hoy:**".
+6. PROHIBICIÓN ABSOLUTA DE ALUCINACIONES: cero porcentajes, ahorros en euros o leyes inventadas. Si citas un dato cuantitativo o normativo real, debe venir de la búsqueda web en vivo; si no, redacta una guía estrictamente conceptual y práctica sin cifras inventadas.
+7. Responde SOLO con JSON válido:
 {"title":"...","slug":"...","category":"Estrategia|Operaciones|Legal","effortLevel":"basic|intermediate|advanced","readerNeed":"...","angle":"...","actionType":"...","readerProfile":"...","clarityNote":"...","excerpt":"...","body":"...","actionableChecklist":["...","...","..."],"seedQuestion":"..."}`;
 
     const rawRes = await generatorFn(prompt);
@@ -3774,8 +3870,8 @@ async function runEditorialWriter(telemetry, briefing, targetDate) {
   const articleFormat = isSundayPillarDate(targetDate) ? "pillar" : "tactical";
   const lengthTarget =
     articleFormat === "pillar"
-      ? "1400-1800 palabras (guía pilar semanal Bite-Snack-Meal en profundidad)"
-      : "1200-1600 palabras (artículo táctico diario Bite-Snack-Meal)";
+      ? "apunta a 1500-1680 palabras (horquilla válida 1400-1800, guía pilar semanal Bite-Snack-Meal en profundidad)"
+      : "apunta a 1300-1480 palabras (horquilla válida 1200-1600, nunca te pases de 1550; artículo táctico diario Bite-Snack-Meal)";
   console.log(
     `--- [Comité Editorial: ${author}] Redactando artículo (${articleFormat}) bajo Briefing de AIVisio ---`,
   );
@@ -3804,7 +3900,7 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
 1. Título en sentence case según la RAE (solo primera letra y siglas como IA, AI Act, RGPD, SLM, MCP, AIVisio, AIDux, AIJuris en mayúscula; "pyme"/"pymes" en minúscula). Prohibido usar jerga interna ("volante", "curva exponencial", "máquina biológica"), emojis o fórmulas autoinculpatorias («pueden cometer errores»).
 2. Apertura concreta (Anti-Slop): PROHIBIDO iniciar el artículo con clichés ("En el dinámico ecosistema empresarial...", "En el competitivo panorama...", "La inteligencia artificial ha dejado de ser una promesa futurista..."). Abre el primer párrafo con una escena concreta de lunes por la mañana en un taller, comercio, gestoría o familia.
 3. Capa 1 (clarityNote): empieza exactamente con "En 30 segundos:" explicando la idea con 3 puntos clave, una analogía cotidiana y el nivel de esfuerzo real (estantería sencilla, bricolaje guiado o técnica).
-4. Capa 2 (body): ${lengthTarget}. Español llano y cercano (legibilidad Fernández Huerta >= 56, frases directas sin humo corporativo, priorizando herramientas gratuitas o en local de 0 €). Estructura escaneable Bite-Snack-Meal con subencabezados Markdown \`### \` cada 250-300 palabras, párrafos breves de 3-4 líneas (40-60 palabras), definiciones citables, al menos una tabla comparativa en formato Markdown (| Columna A | Columna B | ...), viñetas claras y cierre "**Pasos accionables para aplicar hoy:**" con 3 pasos numerados.
+4. Capa 2 (body): ${lengthTarget}. Español llano y cercano (legibilidad Fernández Huerta >= 56, frases directas sin humo corporativo, priorizando herramientas gratuitas o en local de 0 €). PROHIBIDO pedir scripts de Python, código o consola a oficios no técnicos: nombra 2-3 herramientas visuales concretas y gratuitas (0 €) e incluye al menos una plantilla literal o esquema de columnas listo para copiar y pegar el lunes a las 08:00 (con aviso práctico RGPD si trata datos de clientes). Estructura escaneable Bite-Snack-Meal con subencabezados Markdown \`### \` cada 250-300 palabras, párrafos breves de 3-4 líneas (40-60 palabras), definiciones citables, al menos una tabla comparativa en formato Markdown (| Columna A | Columna B | ...), viñetas claras y cierre "**Pasos accionables para aplicar hoy:**" con 3 pasos numerados.
 5. PROHIBICIÓN ABSOLUTA DE ALUCINACIONES: queda prohibido inventar porcentajes, ahorros en euros, encuestas, estadísticas o artículos de leyes. Solo cita hechos cuantitativos o normas verificadas con la búsqueda web en vivo; si no hay fuentes verificables para una cifra, publica una guía exclusivamente conceptual y práctica sin estadísticas ni casos simulados.
 6. actionableChecklist: exactamente 3 pasos concretos.
 7. seedQuestion: una pregunta directa al lector para abrir el hilo de comentarios EmoInsight al final del artículo.

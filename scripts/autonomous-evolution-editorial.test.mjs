@@ -383,3 +383,73 @@ test("maintains >= 7 executable technical improvements in tech-buffer.json and i
     await rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test("repairArticleWithLLM preserves partial word-count progress and trims slight overflow without breaking sentences", async () => {
+  const buildSentenceBlock = (sentenceCount) =>
+    Array.from(
+      { length: sentenceCount },
+      (_, idx) => `Esta frase clara número ${idx + 1} ayuda a ordenar el taller con coste cero.`,
+    ).join(" ");
+
+  const buildLongDraft = (sentencesPerSection) =>
+    [
+      `Cada lunes por la mañana en tu taller local conviene revisar pedidos sin coste cero. ${buildSentenceBlock(12)}`,
+      `### Organizar notas de trabajo en local\n\n${buildSentenceBlock(sentencesPerSection)}`,
+      `### Revisar hojas de cálculo gratuitas\n\n${buildSentenceBlock(sentencesPerSection)}`,
+      `### Validar datos antes de enviar al cliente\n\n${buildSentenceBlock(sentencesPerSection)}\n\n| Paso | Herramienta gratuita |\n| :--- | :--- |\n| 1 | LibreOffice Calc |\n| 2 | Revisión humana |`,
+      "**Pasos accionables para aplicar hoy:**\n1. Abre una plantilla limpia.\n2. Anota tus diez tarifas.\n3. Revisa siempre cada importe.",
+    ].join("\n\n");
+
+  // Caso 1: progreso gradual 1900+ -> 1650 -> 1420 (el segundo intento recibe el texto ya recortado, no el original)
+  const veryLongBody = buildLongDraft(45);
+  const mediumLongBody = buildLongDraft(39);
+  const targetBody = buildLongDraft(32);
+
+  const promptsSeen = [];
+  const resGradual = await repairArticleWithLLM(
+    { title: "Hoja de cálculo gratuita para talleres", slug: "hoja-talleres", body: veryLongBody },
+    "tactical",
+    {
+      maxAttempts: 2,
+      llmFn: async (prompt) => {
+        promptsSeen.push(prompt);
+        if (promptsSeen.length === 1) {
+          return JSON.stringify({
+            title: "Hoja de cálculo gratuita para talleres",
+            body: mediumLongBody,
+          });
+        }
+        return JSON.stringify({
+          title: "Hoja de cálculo gratuita para talleres",
+          body: targetBody,
+        });
+      },
+    },
+  );
+  assert.equal(promptsSeen.length, 2);
+  assert.match(promptsSeen[0], /AJUSTE NUMÉRICO DE EXTENSIÓN/);
+  // El segundo prompt debe mencionar un conteo menor que el primero (progreso parcial preservado)
+  const count1 = Number(promptsSeen[0].match(/tiene (\d+) palabras/)?.[1] || 0);
+  const count2 = Number(promptsSeen[1].match(/tiene (\d+) palabras/)?.[1] || 0);
+  assert.ok(count2 > 0 && count2 < count1, `Expected partial trim ${count2} < ${count1}`);
+  assert.equal(resGradual.quality.valid, true);
+
+  // Caso 2: salvavidas determinista por frases completas si tras el LLM solo queda exceso leve (> 1600)
+  const slightOverflowBody = buildLongDraft(39);
+  const resSafeTrim = await repairArticleWithLLM(
+    {
+      title: "Hoja de cálculo gratuita para talleres",
+      slug: "hoja-talleres-trim",
+      body: slightOverflowBody,
+    },
+    "tactical",
+    {
+      maxAttempts: 1,
+      llmFn: async () => null,
+    },
+  );
+  assert.equal(resSafeTrim.quality.valid, true);
+  assert.ok(resSafeTrim.quality.wordCount >= 1200 && resSafeTrim.quality.wordCount <= 1600);
+  assert.match(resSafeTrim.article.body, /### Organizar notas de trabajo en local/);
+  assert.match(resSafeTrim.article.body, /Pasos accionables para aplicar hoy/);
+});
