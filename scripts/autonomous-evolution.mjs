@@ -40,7 +40,11 @@ import {
   resolveCleanGroundingSources,
 } from "./skills/anti-slop-linter.mjs";
 import { evaluateWithSyntheticPymeJury } from "./skills/synthetic-pyme-jury.mjs";
-import { fetchGa4ProductEvents, fetchGscDemandQueries } from "./skills/demand-sensors.mjs";
+import {
+  fetchGa4ProductEvents,
+  fetchGscDemandQueries,
+  fetchGscSiteSummary,
+} from "./skills/demand-sensors.mjs";
 
 const repoRoot = process.cwd();
 const postsDir = path.join(repoRoot, "content/posts");
@@ -3627,6 +3631,7 @@ async function runTelemetryCritic(flags = {}) {
   let ga4Data = null;
   let ga4Events = null;
   let gscQueries = null;
+  let gscSummary = null;
   const propertyId = process.env.GA4_PROPERTY_ID;
   const accessToken = process.env.GA4_ACCESS_TOKEN;
 
@@ -3653,13 +3658,18 @@ async function runTelemetryCritic(flags = {}) {
   const gscToken = process.env.GSC_ACCESS_TOKEN || accessToken || "";
   if (gscSiteUrl && gscToken) {
     gscQueries = await fetchGscDemandQueries(gscSiteUrl, gscToken);
+    gscSummary = await fetchGscSiteSummary(gscSiteUrl, gscToken);
     if (Array.isArray(gscQueries) && gscQueries.length > 0) {
       console.log(
-        `Sensor GSC conectado (${gscSiteUrl}): ${gscQueries.length} consultas reales detectadas.`,
+        `Sensor GSC conectado (${gscSummary?.propertyUrl || gscSiteUrl}): ${gscQueries.length} consultas reales · ${gscSummary?.totalImpressions || 0} impresiones · ${gscSummary?.totalClicks || 0} clics (28d).`,
+      );
+    } else if (gscSummary && gscSummary.totalImpressions > 0) {
+      console.log(
+        `Sensor GSC conectado (${gscSummary.propertyUrl}): ${gscSummary.totalImpressions} impresiones y ${gscSummary.totalClicks} clics en ${gscSummary.topPages.length} página(s) (consultas aún anonimizadas por Google).`,
       );
     } else if (Array.isArray(gscQueries)) {
       console.log(
-        `Sensor GSC conectado (${gscSiteUrl}): 0 consultas indexadas todavía en los últimos 28 días.`,
+        `Sensor GSC conectado (${gscSummary?.propertyUrl || gscSiteUrl}): 0 impresiones consolidadas todavía en los últimos 28 días.`,
       );
     } else {
       console.log(
@@ -3707,6 +3717,7 @@ async function runTelemetryCritic(flags = {}) {
     ga4: ga4Data,
     ga4Events,
     gscQueries,
+    gscSummary,
     editorialLog,
     allExistingTitles,
     allExistingSlugs,
@@ -4270,15 +4281,21 @@ async function runSelfHealer(
   const ga4EventsLine = telemetry.ga4Events
     ? `Diagnósticos: ${telemetry.ga4Events.maturity_diagnosis} · Calculadoras: ${telemetry.ga4Events.roi_calculation} · Recetas copiadas: ${telemetry.ga4Events.recipe_copy} · EmoInsight: ${telemetry.ga4Events.emo_insight_feedback} · Comentarios: ${telemetry.ga4Events.emo_comment_submit}`
     : "Sin eventos de producto registrados en la API en los últimos 7 días";
+  const gscPageStats =
+    telemetry.gscSummary && telemetry.gscSummary.totalImpressions > 0
+      ? `${telemetry.gscSummary.totalImpressions} imp · ${telemetry.gscSummary.totalClicks} clics en ${telemetry.gscSummary.topPages.length} pág. (${telemetry.gscSummary.propertyUrl})`
+      : "";
   const gscLine =
     Array.isArray(telemetry.gscQueries) && telemetry.gscQueries.length > 0
-      ? telemetry.gscQueries
+      ? `${gscPageStats ? `${gscPageStats} — ` : ""}${telemetry.gscQueries
           .slice(0, 4)
           .map((q) => `«${q.query}» (${q.impressions} imp, CTR ${q.ctr}%)`)
-          .join(" · ")
-      : Array.isArray(telemetry.gscQueries)
-        ? "Conectado (0 consultas indexadas todavía en los últimos 28 días)"
-        : "Pendiente habilitar permiso en Search Console y API `searchconsole.googleapis.com`";
+          .join(" · ")}`
+      : gscPageStats
+        ? `Conectado: ${gscPageStats} (consultas aún anonimizadas por bajo volumen)`
+        : Array.isArray(telemetry.gscQueries)
+          ? "Conectado (0 impresiones consolidadas todavía en los últimos 28 días)"
+          : "Pendiente habilitar permiso en Search Console y API `searchconsole.googleapis.com`";
 
   const digestContent = `# Informe de Evolución Autónoma — AIEvolutio
 

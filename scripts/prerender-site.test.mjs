@@ -220,6 +220,7 @@ test("deployment output contains every profile and a static page for every artic
       "blog.html",
       "archivo.html",
       "contacto.html",
+      "404.html",
     ].map((file) => path.join(outputRoot, file)),
     ...(await readdir(path.join(outputRoot, "articulos")))
       .filter((file) => file.endsWith(".html"))
@@ -635,6 +636,28 @@ test("v1.6.0 guarantees live status dashboard, local AIWorkers suite, contact tr
   const sitemapXml = await readFile(path.join(distDir, "sitemap.xml"), "utf8");
   assert.match(sitemapXml, /https:\/\/aievolutio\.com\/herramientas\.html/);
   assert.match(sitemapXml, /https:\/\/aievolutio\.com\/estado\.html/);
+
+  // Todas las páginas raíz indexables deben declarar <link rel="canonical"> explícito y existir 404.html (noindex)
+  for (const [pageFile, expectedCanonical] of [
+    ["index.html", "https://aievolutio.com/"],
+    ["diagnostico.html", "https://aievolutio.com/diagnostico.html"],
+    ["calculadora.html", "https://aievolutio.com/calculadora.html"],
+    ["herramientas.html", "https://aievolutio.com/herramientas.html"],
+    ["estado.html", "https://aievolutio.com/estado.html"],
+    ["equipo.html", "https://aievolutio.com/equipo.html"],
+    ["blog.html", "https://aievolutio.com/blog.html"],
+    ["archivo.html", "https://aievolutio.com/archivo.html"],
+    ["contacto.html", "https://aievolutio.com/contacto.html"],
+  ]) {
+    const pageHtml = await readFile(path.join(distDir, pageFile), "utf8");
+    assert.ok(
+      pageHtml.includes(`href="${expectedCanonical}"`) && pageHtml.includes('rel="canonical"'),
+      `${pageFile} must declare canonical ${expectedCanonical}`,
+    );
+  }
+  const notFoundHtml = await readFile(path.join(distDir, "404.html"), "utf8");
+  assert.match(notFoundHtml, /noindex, follow/);
+  assert.match(notFoundHtml, /href="\/blog\.html"/);
 
   // Clasificación editorial basada en autor/categoría/título (no en menciones pasajeras a RGPD en body)
   assert.equal(

@@ -24,6 +24,7 @@ const htmlPages = [
 ];
 const publicDirectories = ["assets", "content", "images", "styles"];
 const publicFiles = [
+  "404.html",
   "CNAME",
   "_headers",
   "site.webmanifest",
@@ -62,6 +63,26 @@ export const legacyArticleAliases = new Map([
   [
     "articulos/articulo-2026-11-20-agentes-locales-auto-gobernados-autonomia-operativa-para-pymes-con-cumplimiento-dinamico-del-ai-act-y-rgpd.html",
     "articulos/articulo-2026-11-17-plataformas-de-orquestacion-local-para-pymes-autonomia-operativa-y-soberania-de-datos-con-cumplimiento-integrado.html",
+  ],
+  [
+    "articulos/articulo-2026-11-05-modelos-slm-locales-ia-de-alto-rendimiento-en-hardware-modesto-de-oficina.html",
+    "articulos/articulo-2026-10-31-modelos-slm-locales-ia-de-alto-rendimiento-en-hardware-modesto-de-oficina.html",
+  ],
+  [
+    "articulos/articulo-2026-11-04-modelos-slm-locales-ia-de-alto-rendimiento-en-hardware-modesto-de-oficina.html",
+    "articulos/articulo-2026-10-31-modelos-slm-locales-ia-de-alto-rendimiento-en-hardware-modesto-de-oficina.html",
+  ],
+  [
+    "articulos/articulo-2026-11-03-modelos-slm-locales-ia-de-alto-rendimiento-en-hardware-modesto-de-oficina.html",
+    "articulos/articulo-2026-10-31-modelos-slm-locales-ia-de-alto-rendimiento-en-hardware-modesto-de-oficina.html",
+  ],
+  [
+    "articulos/articulo-2026-11-02-gobernanza-del-ai-act-para-despachos-y-pymes-protocolo-basico-sin-friccion.html",
+    "articulos/articulo-2026-10-30-cumplimiento-del-ai-act-europeo-para-pymes-guia-sin-friccion.html",
+  ],
+  [
+    "articulos/articulo-2026-10-31-ai-act-europeo-para-pymes-cumplimiento-en-3-pasos-sin-consultoria.html",
+    "articulos/articulo-2026-10-30-cumplimiento-del-ai-act-europeo-para-pymes-guia-sin-friccion.html",
   ],
   [
     "articulos/articulo-2026-11-04-el-abaratamiento-del-conocimiento-y-la-curva-exponencial-como-llevar-el-volante-de-tu-pyme.html",

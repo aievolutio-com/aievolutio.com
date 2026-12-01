@@ -19,7 +19,11 @@ import {
   computeFitnessScore,
   evaluateWithSyntheticPymeJury,
 } from "./skills/synthetic-pyme-jury.mjs";
-import { fetchGa4ProductEvents, fetchGscDemandQueries } from "./skills/demand-sensors.mjs";
+import {
+  fetchGa4ProductEvents,
+  fetchGscDemandQueries,
+  fetchGscSiteSummary,
+} from "./skills/demand-sensors.mjs";
 import { isAutomatedNotificationIssue, syncContactInquiries } from "./autonomous-evolution.mjs";
 import { generateSocialKit } from "./prerender-site.mjs";
 
@@ -254,6 +258,63 @@ test("Exogenous demand sensors parse GA4 product events and Google Search Consol
   assert.equal(gscQueries[0].query, "ia gratis para facturas autonomos");
   assert.equal(gscQueries[0].impressions, 120);
   assert.equal(gscQueries[0].ctr, 1.7);
+
+  // Fallback automático a sc-domain: cuando https:// devuelve 200 pero con 0 filas
+  const fallbackQueries = await fetchGscDemandQueries(
+    "https://aievolutio.com/",
+    "tok-abc",
+    async (url) => {
+      if (url.includes("sc-domain")) {
+        return {
+          ok: true,
+          json: async () => ({
+            rows: [{ keys: ["aievolutio"], clicks: 3, impressions: 14, ctr: 0.214, position: 2.1 }],
+          }),
+        };
+      }
+      return { ok: true, json: async () => ({ rows: [] }) };
+    },
+    { startDate: "2026-11-01", endDate: "2026-12-01" },
+  );
+  assert.equal(fallbackQueries.length, 1);
+  assert.equal(fallbackQueries[0].query, "aievolutio");
+
+  // Resumen de impresiones/clics por página (incluso cuando las consultas estén anonimizadas)
+  const siteSummary = await fetchGscSiteSummary(
+    "https://aievolutio.com/",
+    "tok-abc",
+    async (url) => {
+      if (url.includes("sc-domain")) {
+        return {
+          ok: true,
+          json: async () => ({
+            rows: [
+              {
+                keys: ["https://aievolutio.com/"],
+                clicks: 2,
+                impressions: 18,
+                ctr: 0.111,
+                position: 5.4,
+              },
+              {
+                keys: ["https://aievolutio.com/blog.html"],
+                clicks: 1,
+                impressions: 9,
+                ctr: 0.111,
+                position: 7.2,
+              },
+            ],
+          }),
+        };
+      }
+      return { ok: true, json: async () => ({ rows: [] }) };
+    },
+    { startDate: "2026-11-01", endDate: "2026-12-01" },
+  );
+  assert.equal(siteSummary.propertyUrl, "sc-domain:aievolutio.com");
+  assert.equal(siteSummary.totalImpressions, 27);
+  assert.equal(siteSummary.totalClicks, 3);
+  assert.equal(siteSummary.topPages.length, 2);
 });
 
 test("Contact triage filters automated/bot issues and replies once to genuine pyme inquiries (US-403)", async () => {
