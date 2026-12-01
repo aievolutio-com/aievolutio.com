@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -33,7 +33,8 @@
     "tech-h1-recipe-aiescudo-reclamaciones-masa",
     "tech-h1-glossary-alfabetizacion-tco",
     "tech-h1-faq-sobreprecio-etiqueta-ia",
-    "tech-h1-recipe-aivisio-auditoria-suscripciones"
+    "tech-h1-recipe-aivisio-auditoria-suscripciones",
+    "tech-h1-diagram-feedback-clientes-pyme"
   ],
   "frontierLog": [
     {
@@ -217,6 +218,13 @@
       "insight": "Muchos autónomos y pequeñas empresas en España se ven con un montón de papeles y facturas que tienen que revisar a mano antes de mandárselos al gestor. Esto lleva tiempo y a veces se cuela algún error que luego hay que arreglar. Con una IA 'de andar por casa', que no cuesta un euro y usa programas libres y plantillas que tienes en tu ordenador, podemos hacer que se genere un informe resumen de todo automáticamente. Esta IA saca los datos importantes de las facturas y albaranes y te avisa si ve algo raro, como fechas que no cuadran, NIFs incorrectos o totales que no parecen correctos. Así, puedes echarle un ojo rápido y corregir lo que sea antes de que llegue al gestor, ahorrando quebraderos de cabeza y sin gastar un duro ni subir tus datos a la nube.",
       "roadmapImpact": "Este enfoque facilita la adopción de IA soberana al ofrecer una herramienta práctica y de coste cero que aborda una necesidad administrativa crítica. Impulsa la alfabetización digital en IA al permitir a los usuarios interactuar con un sistema de procesamiento documental local y entender sus beneficios directos en la eficiencia. Además, sienta las bases para futuras integraciones con otros módulos de IA local para una gestión documental más avanzada, siempre bajo el control del usuario y cumpliendo con la normativa de protección de datos.",
       "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-01",
+      "topic": "Asistente local de preguntas frecuentes para comercios y hostelería con plantillas abiertas",
+      "insight": "Los dueños de la tienda de la esquina, el bar de tapas o la clínica del barrio se hartan de contestar una y otra vez las mismas preguntas: '¿A qué hora cerráis?', '¿Tenéis este producto?', '¿Dónde se aparca?'. Esto les quita tiempo para atender bien a los clientes de verdad o para gestionar el negocio. Con una IA 'de andar por casa', que funciona en su propio ordenador y con sus respuestas de siempre, pueden tener un 'recepcionista' virtual que conteste al instante, sin que les cueste un euro ni sus datos se vayan a la nube.",
+      "roadmapImpact": "Esto abriría la puerta a que cualquier pequeño negocio use la IA de forma sencilla y segura. Podrían mejorar la atención al cliente sin gastar dinero extra ni preocuparse por la privacidad. Así, el tendero o el hostelero se centraría en lo suyo, sabiendo que las preguntas repetitivas ya están cubiertas.",
+      "leadAgent": "AIVisio"
     }
   ],
   "posts": {
@@ -809,6 +817,13 @@
       "versionRef": "v1.5.0 / US-206 / US-306",
       "title": "Receta de 15 minutos: auditar cuotas mensuales con etiqueta IA antes de renovar",
       "summary": "Añadida nueva receta operativa «Revisar suplementos de software y detectar suscripciones infrautilizadas» (AIVisio) a equipo.html#recetas-aiworkers."
+    },
+    {
+      "date": "2026-12-01",
+      "id": "tech-h1-diagram-feedback-clientes-pyme",
+      "versionRef": "v1.5.0 / US-004 / US-005",
+      "title": "Diagrama SVG nativo para convertir reseñas y comentarios de clientes en mejoras",
+      "summary": "Incorporado diagrama SVG nativo «De reseñas y correos sueltos a una mejora semanal real» en 2026-11-25-ia-feedback-clientes-acciones-pyme.json."
     }
   ]
 }

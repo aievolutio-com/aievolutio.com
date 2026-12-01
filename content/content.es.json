@@ -333,6 +333,23 @@
             "Ejecutar una única mejora concreta cada semana y comprobar al mes siguiente si reduce las incidencias"
           ],
           "date": "2026-11-25",
+          "visualDiagram": {
+            "title": "De reseñas y correos sueltos a una mejora semanal real",
+            "nodes": [
+              {
+                "title": "1. Recogida anónima",
+                "note": "Reseñas y dudas sin nombres privados"
+              },
+              {
+                "title": "2. Agrupación local",
+                "note": "Tres patrones repetidos de la semana"
+              },
+              {
+                "title": "3. Ajuste en equipo",
+                "note": "Una mejora concreta el lunes siguiente"
+              }
+            ]
+          },
           "type": "post"
         },
         {
