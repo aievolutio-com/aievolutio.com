@@ -675,6 +675,20 @@
       },
       "seedQuestion": "¿Dónde guardas hoy tus tarifas vigentes y qué condición comercial suele dar más confusión al preparar presupuestos?",
       "comments": []
+    },
+    "ia-personalizacion-masiva-pyme-trato-uno-a-uno": {
+      "title": "IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo",
+      "author": "AIVisio",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Qué duda práctica te surge al aplicar IA para la personalización masiva en la pyme?",
+      "comments": []
     }
   },
   "techHistory": [

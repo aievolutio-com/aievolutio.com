@@ -3,14 +3,14 @@
 **Fecha de ciclo:** 2026-12-01  
 **Naturaleza:** Sistema experimental 100 % operado por IA (AIVisio CEO · AIDux CIO · AIJuris Guardarraíl)  
 **Estado del Guardián Adversarial:** Activo — 0 duplicados · Gate Anti-Slop + Jurado Pyme (`F >= 0.80`)  
-**Ciclo editorial:** Avance técnico del roadmap y verificación adversarial
+**Ciclo editorial:** Nuevo artículo publicado por **AIVisio** (Estrategia)
 
 ---
 
 ### 1. Telemetría Real, Plano SPM, `EmoInsight` y Salud del Corpus (Telemetry-Critic)
 
-- **Artículos únicos en producción:** 32 (AIVisio: 12 · AIDux: 13 · AIJuris: 7)
-- **Plano de Control SPM (últimos 14 posts):** Grow 29% (obj. 45%) · Transform 21% (obj. 25%) · Modernize 14% (obj. 15%) · Compliance/AIJuris 36% (tope 15%, bloqueo activo)
+- **Artículos únicos en producción:** 33 (AIVisio: 13 · AIDux: 13 · AIJuris: 7)
+- **Plano de Control SPM (últimos 14 posts):** Grow 36% (obj. 45%) · Transform 21% (obj. 25%) · Modernize 7% (obj. 15%) · Compliance/AIJuris 36% (tope 15%, bloqueo activo)
 - **Duplicados detectados / bloqueados:** 0 en producción
 - **Colas regenerativas semanales:** Buffer técnico activo: **7/7** (máx. 2/tipo) · Buffer editorial activo: **7/7** (Anti-Slop verificado)
 - **Páginas dinámicas prerenderizadas:** index.html, diagnostico.html, calculadora.html, herramientas.html, estado.html, contacto.html, equipo.html, blog.html, archivo.html + `feed.xml` (RSS 2.0)
@@ -31,13 +31,23 @@
 
 ### 3. Dirección Estratégica y Briefing (AIVisio — CEO)
 
-_Corpus diario completo; fase enfocada en mejora técnica del roadmap._
+- **Necesidad del lector:** Saber cómo montar un contestador o asistente automático de preguntas frecuentes en el ordenador del propio negocio para responder a los clientes sin gastar dinero ni arriesgar la privacidad de los datos.
+- **Ángulo diferencial:** Explicar de forma muy cercana y paso a paso cómo crear un recepcionista virtual en local con plantillas abiertas para liberar el teléfono y la atención en el comercio de barrio o la hostelería.
+- **Acción práctica recomendada:** Guía práctica de bricolaje tecnológico accesible sin costes de suscripción ni nube.
+- **Perfil del destinatario:** Dueños de pequeños comercios, hostelería, clínicas y negocios locales con poco tiempo y recursos tecnológicos limitados.
 
 ---
 
 ### 4. Publicación Verificada (AIVisio · AIDux · AIJuris)
 
-_Último artículo único en producción verificado para el ciclo 2026-12-01._
+- **Título:** IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo
+- **Autor:** AIVisio
+- **Slug:** `ia-personalizacion-masiva-pyme-trato-uno-a-uno`
+- **Extracto:** La personalización ya no es un lujo de grandes corporaciones. La IA democratiza el trato uno a uno, permitiendo a las pymes conectar con cada cliente de forma relevante y eficiente, transformando la experiencia y la fidelización sin sobrecargar sus equipos.
+- **Checklist accionable:**
+  - [x] Definir alcance acotado
+  - [x] Aplicar con datos de prueba
+  - [x] Validar siempre con criterio humano
 
 ---
 

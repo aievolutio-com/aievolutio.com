@@ -6,7 +6,15 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-01-ia-para-la-personalizacion-masiva-en-la-pyme-el-trato-uno-a-uno-sin-multiplicar-tu-equipo.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-01-ia-para-la-personalizacion-masiva-en-la-pyme-el-trato-uno-a-uno-sin-multiplicar-tu-equipo.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: Descubre cómo la IA permite ofrecer experiencias personalizadas a cada cliente, simulando la atención de un experto sin expandir tu plantilla, como un sastre que adapta cada prenda a medida para miles de clientes; requiere una tarde de experimentación con herramientas existentes.</description>
+    </item>
     <item>
       <title>Tu carpeta de tarifas como manual abierto: cómo lograr que tu asistente consulte tus precios reales sin inventar cifras</title>
       <link>https://aievolutio.com/articulos/articulo-2026-11-30-tu-carpeta-de-tarifas-como-manual-abierto-como-lograr-que-tu-asistente-consulte-tus-precios-reales-sin-inventar-cifras.html</link>
@@ -158,14 +166,6 @@
       <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: 1) la IA útil para un comercio, taller o gestoría de barrio no consiste en competir contra gigantes por precio, sino en crear seguimiento cercano y preventivo antes inviable por horas manuales; 2) los clientes valoran resúmenes mensuales llanos, alertas de mantenimiento y diagnósticos previos claros; 3) ensayar una ficha breve con dos clientes de confianza equivale a mejorar el servicio de postventa con un cuaderno ordenado (esfuerzo básico).</description>
-    </item>
-    <item>
-      <title>Protocolo MCP y agentes locales con guardarrail legal: conectar tus carpetas sin ceder tus datos</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-05-protocolo-mcp-y-agentes-locales-con-guardarrail-legal-conectar-tus-carpetas-sin-ceder-tus-datos.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-05-protocolo-mcp-y-agentes-locales-con-guardarrail-legal-conectar-tus-carpetas-sin-ceder-tus-datos.html</guid>
-      <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Operaciones</category>
-      <description>En 30 segundos: 1) el estándar abierto MCP actúa como un puerto USB universal que deja al asistente leer carpetas autorizadas sin copiar y pegar textos todo el día; 2) fijar permisos estrictos de solo lectura sobre carpetas limpias sin datos sensibles impide modificaciones accidentales ni fugas RGPD; 3) aislar ese puente en local equivale a compartir una carpeta concreta de solo lectura en el taller (bricolaje guiado).</description>
     </item>
   </channel>
 </rss>
