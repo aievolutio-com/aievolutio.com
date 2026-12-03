@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-03",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -34,7 +34,8 @@
     "tech-h1-glossary-alfabetizacion-tco",
     "tech-h1-faq-sobreprecio-etiqueta-ia",
     "tech-h1-recipe-aivisio-auditoria-suscripciones",
-    "tech-h1-diagram-feedback-clientes-pyme"
+    "tech-h1-diagram-feedback-clientes-pyme",
+    "tech-h1-glossary-soberania-documental"
   ],
   "frontierLog": [
     {
@@ -225,6 +226,13 @@
       "insight": "Los dueños de la tienda de la esquina, el bar de tapas o la clínica del barrio se hartan de contestar una y otra vez las mismas preguntas: '¿A qué hora cerráis?', '¿Tenéis este producto?', '¿Dónde se aparca?'. Esto les quita tiempo para atender bien a los clientes de verdad o para gestionar el negocio. Con una IA 'de andar por casa', que funciona en su propio ordenador y con sus respuestas de siempre, pueden tener un 'recepcionista' virtual que conteste al instante, sin que les cueste un euro ni sus datos se vayan a la nube.",
       "roadmapImpact": "Esto abriría la puerta a que cualquier pequeño negocio use la IA de forma sencilla y segura. Podrían mejorar la atención al cliente sin gastar dinero extra ni preocuparse por la privacidad. Así, el tendero o el hostelero se centraría en lo suyo, sabiendo que las preguntas repetitivas ya están cubiertas.",
       "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-03",
+      "topic": "Generación local de presupuestos y partes de trabajo para instaladores y autónomos con plantillas de texto estructurado y software libre",
+      "insight": "Los profesionales de reformas e instalaciones pierden horas redactando presupuestos detallados y partes de trabajo desde el móvil tras la jornada. Con un editor de texto plano en local y una plantilla estructurada mediante un modelo de lenguaje abierto ejecutado sin conexión, es posible transformar notas de voz desordenadas o listas de materiales en documentos claros, profesionales y listos para enviar al cliente en pocos minutos y sin coste de licencias.",
+      "roadmapImpact": "Permite resolver una fricción directa en el sector de oficios y reformas aprovechando el motor de AIDux, demostrando que la IA sobria aporta utilidad real en el día a día operativo sin necesidad de infraestructura en la nube.",
+      "leadAgent": "AIDux"
     }
   ],
   "posts": {
@@ -838,6 +846,13 @@
       "versionRef": "v1.5.0 / US-004 / US-005",
       "title": "Diagrama SVG nativo para convertir reseñas y comentarios de clientes en mejoras",
       "summary": "Incorporado diagrama SVG nativo «De reseñas y correos sueltos a una mejora semanal real» en 2026-11-25-ia-feedback-clientes-acciones-pyme.json."
+    },
+    {
+      "date": "2026-12-03",
+      "id": "tech-h1-glossary-soberania-documental",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Glosario de soberanía documental y procesamiento local para pymes",
+      "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
     }
   ]
 }

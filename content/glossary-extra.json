@@ -62,5 +62,13 @@
     "effortLabel": "Hoja de cálculo · 15 min · 0 €",
     "analogy": "Comparar pagar un abono mensual caro de gimnasio al que vas dos tardes frente a pagar una entrada sencilla o entrenar en casa con tu propio material.",
     "mondayUse": "Permite auditar si el recargo mensual «con IA» de tu software habitual compensa el número real de usos semanales de tu plantilla."
+  },
+  {
+    "id": "term-soberania-documental",
+    "term": "Soberanía documental",
+    "effortKey": "basic",
+    "effortLabel": "Definición táctica · 10 min",
+    "analogy": "Guardar las llaves de tu caja fuerte en tu propio llavero en vez de alquilar una taquilla en el extranjero.",
+    "mondayUse": "Garantizar que ningún dato fiscal o albarán de la pyme abandona el disco duro local durante el procesamiento automatizado."
   }
 ]

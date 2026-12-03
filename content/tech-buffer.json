@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-03",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -434,8 +434,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-11-28"
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-03"
     },
     {
       "id": "tech-h1-diagram-ia-copiloto-innovacion",
@@ -593,6 +594,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-01"
+    },
+    {
+      "id": "tech-h1-glossary-presupuesto-local-oficios",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Glosario de generación local de presupuestos y partes de trabajo para autónomos",
+      "rationale": "Incorporamos una definición técnica y operativa sobre la emisión de presupuestos y partes de trabajo mediante software libre y modelos locales, resolviendo una fricción directa en el sector de oficios y reformas con el motor de AIDux sin dependencia de la nube.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-presupuesto-local-oficios",
+            "term": "presupuesto local y parte de trabajo sobrio",
+            "effortKey": "intermediate",
+            "effortLabel": "Estantería sencilla · 25 min · 0 €",
+            "analogy": "Igual que llevar una libreta de notas de confianza en la furgoneta para apuntar materiales y horas sin depender de cobertura móvil, el motor local redacta el documento estructurado directamente en el dispositivo del instalador.",
+            "mondayUse": "Utiliza esta definición en las guías operativas para explicar a los autónomos cómo generar presupuestos y partes de trabajo desde el taller o la obra utilizando plantillas de texto estructurado y software libre."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-03"
     }
   ]
 }
