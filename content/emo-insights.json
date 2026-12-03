@@ -697,6 +697,20 @@
       },
       "seedQuestion": "¿Qué duda práctica te surge al aplicar IA para la personalización masiva en la pyme?",
       "comments": []
+    },
+    "ordenar-facturas-albaranes-sin-suscripciones-guia-local": {
+      "title": "Ordenar facturas y albaranes sin suscripciones fijas: guía local paso a paso para autónomos",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Qué parte del papeleo trimestral te quita más horas a la semana y qué programa utilizas hoy para organizarlo?",
+      "comments": []
     }
   },
   "techHistory": [

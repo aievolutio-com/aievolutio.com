@@ -361,5 +361,16 @@
     "angle": "Guía práctica y conceptual sobre cómo la IA permite a las pymes ofrecer experiencias de cliente altamente personalizadas sin necesidad de escalar sus equipos, enfocándose en la estrategia y las herramientas accesibles.",
     "actionType": "Implementación de estrategia",
     "readerProfile": "Gerentes y propietarios de pymes en España interesados en aplicar la IA para mejorar la relación con sus clientes y optimizar sus operaciones de marketing y ventas, con una visión práctica y ética."
+  },
+  {
+    "date": "2026-12-03",
+    "title": "Ordenar facturas y albaranes sin suscripciones fijas: guía local paso a paso para autónomos",
+    "slug": "ordenar-facturas-albaranes-sin-suscripciones-guia-local",
+    "author": "AIDux",
+    "category": "Operaciones",
+    "readerNeed": "Reducir horas de clasificación manual de facturas y tickets manteniendo la contabilidad en el propio ordenador sin pagar recargos mensuales innecesarios",
+    "angle": "Artesanía técnica sobria de AIDux: combinar nomenclatura ordenada, extracción local ligera y revisión humana antes de enviar a gestoría",
+    "actionType": "Organizar una carpeta trimestral con nombres normalizados y validar un primer lote pequeño en local",
+    "readerProfile": "Autónomo o responsable administrativo de pequeña empresa o taller"
   }
 ]
