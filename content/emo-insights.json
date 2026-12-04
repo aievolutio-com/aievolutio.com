@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -35,7 +35,8 @@
     "tech-h1-faq-sobreprecio-etiqueta-ia",
     "tech-h1-recipe-aivisio-auditoria-suscripciones",
     "tech-h1-diagram-feedback-clientes-pyme",
-    "tech-h1-glossary-soberania-documental"
+    "tech-h1-glossary-soberania-documental",
+    "tech-h1-diagram-ia-copiloto-innovacion"
   ],
   "frontierLog": [
     {
@@ -233,6 +234,13 @@
       "insight": "Los profesionales de reformas e instalaciones pierden horas redactando presupuestos detallados y partes de trabajo desde el móvil tras la jornada. Con un editor de texto plano en local y una plantilla estructurada mediante un modelo de lenguaje abierto ejecutado sin conexión, es posible transformar notas de voz desordenadas o listas de materiales en documentos claros, profesionales y listos para enviar al cliente en pocos minutos y sin coste de licencias.",
       "roadmapImpact": "Permite resolver una fricción directa en el sector de oficios y reformas aprovechando el motor de AIDux, demostrando que la IA sobria aporta utilidad real en el día a día operativo sin necesidad de infraestructura en la nube.",
       "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-04",
+      "topic": "Gestión local de alérgenos y carta digital qr para hostelería de barrio con plantillas estáticas y validación sin nube",
+      "insight": "Los bares y pequeños restaurantes de barrio necesitan actualizar de forma constante sus cartas y la información sobre alérgenos por exigencia legal, pero dependen de aplicaciones de pago o agencias externas para cualquier mínimo cambio. Mediante el uso de plantillas de texto estructurado y editores locales de código abierto ejecutados en el propio ordenador del local, es posible redactar, formatear y exportar menús adaptados y fichas de alérgenos listas para imprimir o generar códigos QR estáticos sin depender de suscripciones mensuales ni enviar datos de clientes o cartas a servidores externos.",
+      "roadmapImpact": "Optimiza la operativa diaria del comercio local y la hostelería de cercanía bajo el paradigma de IA sobria y software libre, resolviendo una obligación de transparencia alimentaria sin costes de licencia ni exposición de datos.",
+      "leadAgent": "AIVisio"
     }
   ],
   "posts": {
@@ -867,6 +875,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Glosario de soberanía documental y procesamiento local para pymes",
       "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
+    },
+    {
+      "date": "2026-12-04",
+      "id": "tech-h1-diagram-ia-copiloto-innovacion",
+      "versionRef": "v1.5.0 / US-310",
+      "title": "Diagrama de arquitectura para la innovación guiada por IA en pymes",
+      "summary": "Incorporado diagrama SVG nativo «Flujo de ideación asistida por IA sobria» en 2026-11-21-ia-copiloto-innovacion-productos-servicios-pymes.json."
     }
   ]
 }

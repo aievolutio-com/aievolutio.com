@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -465,8 +465,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-11-28"
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-04"
     },
     {
       "id": "tech-h1-recipe-aidux-protocolos-oficios",
@@ -616,6 +617,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-03"
+    },
+    {
+      "id": "tech-h1-diagram-alergenos-carta-qr",
+      "versionRef": "v1.5.0 / US-412",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama de arquitectura local para gestión de alérgenos y carta digital qr en hostelería",
+      "rationale": "Incorpora un diagrama técnico específico en el artículo sobre orden y facturas locales para ilustrar el flujo seguro de validación normativa y alérgenos sin dependencia de servidores externos.",
+      "payload": {
+        "slug": "ordenar-facturas-albaranes-sin-suscripciones-guia-local",
+        "visualDiagram": {
+          "title": "Flujo local de validación normativa y carta digital QR",
+          "nodes": [
+            {
+              "title": "Ingesta de escandallos",
+              "note": "Lectura local de albaranes y fichas de ingredientes mediante plantillas estáticas."
+            },
+            {
+              "title": "Validación normativa",
+              "note": "Cotejo cruzado contra el reglamento de transparencia alimentaria sin enviar datos a la nube."
+            },
+            {
+              "title": "Generación QR offline",
+              "note": "Despliegue de la carta digital actualizada directamente en el servidor local del establecimiento."
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-04"
     }
   ]
 }

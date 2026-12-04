@@ -405,6 +405,23 @@
             "Contrastar la ficha directamente con cinco clientes de confianza antes de gastar presupuesto en producción"
           ],
           "date": "2026-11-21",
+          "visualDiagram": {
+            "title": "Flujo de ideación asistida por IA sobria",
+            "nodes": [
+              {
+                "title": "Ingesta de contexto",
+                "note": "Recopilación local de notas de campo y requerimientos del servicio sin exposición externa."
+              },
+              {
+                "title": "Asistencia estructurada",
+                "note": "Uso de plantillas y modelos locales para generar primeras hipótesis de valor."
+              },
+              {
+                "title": "Validación experta",
+                "note": "Criterio humano obligatorio para filtrar y decidir el desarrollo final de la propuesta."
+              }
+            ]
+          },
           "type": "post"
         },
         {
