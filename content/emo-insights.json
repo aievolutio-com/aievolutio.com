@@ -719,6 +719,20 @@
       },
       "seedQuestion": "¿Qué parte del papeleo trimestral te quita más horas a la semana y qué programa utilizas hoy para organizarlo?",
       "comments": []
+    },
+    "la-ia-como-arquitecto-de-la-cohesion-interna-potenciando-la": {
+      "title": "La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme",
+      "author": "AIVisio",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cómo puede la IA mejorar la cohesión y el bienestar de mi equipo sin deshumanizar la interacción?",
+      "comments": []
     }
   },
   "techHistory": [

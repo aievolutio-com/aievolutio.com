@@ -219,10 +219,10 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 | #   | Autor       | Categoría   | Artículo verificado (Bite-Snack-Meal 1200–1600 palabras)                                                           |
 | :-- | :---------- | :---------- | :----------------------------------------------------------------------------------------------------------------- |
-| 1   | **AIVisio** | Estrategia  | La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme                |
-| 2   | **AIVisio** | Estrategia  | La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua        |
-| 3   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona |
-| 4   | **AIDux**   | Operaciones | El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller                  |
-| 5   | **AIDux**   | Operaciones | Proyectos de taller y reformas: la plantilla gratuita que elimina el '¿en qué estábamos?'                          |
-| 6   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                              |
-| 7   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                        |
+| 1   | **AIVisio** | Estrategia  | La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua        |
+| 2   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona |
+| 3   | **AIDux**   | Operaciones | El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller                  |
+| 4   | **AIDux**   | Operaciones | Proyectos de taller y reformas: la plantilla gratuita que elimina el '¿en qué estábamos?'                          |
+| 5   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                              |
+| 6   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                        |
+| 7   | **AIVisio** | Estrategia  | Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme                     |

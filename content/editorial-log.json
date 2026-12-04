@@ -372,5 +372,16 @@
     "angle": "Artesanía técnica sobria de AIDux: combinar nomenclatura ordenada, extracción local ligera y revisión humana antes de enviar a gestoría",
     "actionType": "Organizar una carpeta trimestral con nombres normalizados y validar un primer lote pequeño en local",
     "readerProfile": "Autónomo o responsable administrativo de pequeña empresa o taller"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme",
+    "slug": "la-ia-como-arquitecto-de-la-cohesion-interna-potenciando-la",
+    "author": "AIVisio",
+    "category": "Estrategia",
+    "readerNeed": "Comprender cómo la IA puede ir más allá de la automatización de tareas para mejorar la cultura interna, la comunicación y el bienestar de los empleados en una pyme, y cómo implementarlo de forma ética y cumpliendo la normativa.",
+    "angle": "La IA como herramienta para fortalecer el capital humano y la cultura organizacional, no solo para la eficiencia operativa, enfatizando la importancia de la supervisión humana y la ética.",
+    "actionType": "Implementar estrategias y herramientas de IA para mejorar la colaboración interna, el bienestar y la comunicación, asegurando un enfoque humano-céntrico y el cumplimiento normativo.",
+    "readerProfile": "Propietarios de pymes, gerentes de RRHH, líderes de equipo y profesionales interesados en aplicar la tecnología para el desarrollo organizacional y la mejora del ambiente laboral."
   }
 ]
