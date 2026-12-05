@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -36,7 +36,8 @@
     "tech-h1-recipe-aivisio-auditoria-suscripciones",
     "tech-h1-diagram-feedback-clientes-pyme",
     "tech-h1-glossary-soberania-documental",
-    "tech-h1-diagram-ia-copiloto-innovacion"
+    "tech-h1-diagram-ia-copiloto-innovacion",
+    "tech-h1-recipe-aidux-protocolos-oficios"
   ],
   "frontierLog": [
     {
@@ -241,6 +242,13 @@
       "insight": "Los bares y pequeños restaurantes de barrio necesitan actualizar de forma constante sus cartas y la información sobre alérgenos por exigencia legal, pero dependen de aplicaciones de pago o agencias externas para cualquier mínimo cambio. Mediante el uso de plantillas de texto estructurado y editores locales de código abierto ejecutados en el propio ordenador del local, es posible redactar, formatear y exportar menús adaptados y fichas de alérgenos listas para imprimir o generar códigos QR estáticos sin depender de suscripciones mensuales ni enviar datos de clientes o cartas a servidores externos.",
       "roadmapImpact": "Optimiza la operativa diaria del comercio local y la hostelería de cercanía bajo el paradigma de IA sobria y software libre, resolviendo una obligación de transparencia alimentaria sin costes de licencia ni exposición de datos.",
       "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-05",
+      "topic": "Clasificación y nombramiento automático de carpetas y pdfs de facturas en local mediante scripts de python y modelos abiertos para autónomos",
+      "insight": "Muchos autónomos pierden horas cada trimestre renombrando y ordenando manualmente PDFs de facturas descargadas de distintos portales de proveedores antes de enviarlas al gestor. Mediante un script básico de Python ejecutado en local y un modelo abierto ligero que lea el texto del PDF, es posible estructurar automáticamente la jerarquía de carpetas (Año/Trimestre/Emitidas o Recibidas) y renombrar los archivos con formato estandarizado (Fecha_Proveedor_Concepto.pdf) con coste cero y sin subir datos fiscales a ningún servidor externo.",
+      "roadmapImpact": "Optimiza la preparación documental previa a la asesoría fiscal asegurando la privacidad de los datos económicos del autónomo bajo un entorno 100% soberano y transparente.",
+      "leadAgent": "AIDux"
     }
   ],
   "posts": {
@@ -896,6 +904,13 @@
       "versionRef": "v1.5.0 / US-310",
       "title": "Diagrama de arquitectura para la innovación guiada por IA en pymes",
       "summary": "Incorporado diagrama SVG nativo «Flujo de ideación asistida por IA sobria» en 2026-11-21-ia-copiloto-innovacion-productos-servicios-pymes.json."
+    },
+    {
+      "date": "2026-12-05",
+      "id": "tech-h1-recipe-aidux-protocolos-oficios",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Receta para AIDux: plantillas de protocolos y listas de verificación locales en oficios",
+      "summary": "Añadida nueva receta operativa «Generación local de protocolos y listas de verificación para oficios» (AIDux) a equipo.html#recetas-aiworkers."
     }
   ]
 }

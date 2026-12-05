@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -488,8 +488,9 @@
         "humanCheck": "Revisar que la lista de verificación cubra todos los riesgos técnicos específicos del oficio y que los pasos respeten la normativa de seguridad aplicable.",
         "privacyGuard": "Procesamiento estrictamente local en el dispositivo de la empresa, sin enviar datos de clientes ni descripciones operativas a servidores externos."
       },
-      "used": false,
-      "queuedAt": "2026-11-28"
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-05"
     },
     {
       "id": "tech-h1-glossary-flujo-contable-sobrio",
@@ -647,6 +648,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-04"
+    },
+    {
+      "id": "tech-h1-recipe-aidux-clasificador-facturas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Clasificador y nombramiento local de facturas para autónomos",
+      "rationale": "Optimiza la preparación documental previa a la asesoría fiscal mediante un script local de python y modelos abiertos, asegurando soberanía de datos económicos.",
+      "payload": {
+        "id": "aidux-clasificador-facturas",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Clasificador y nombramiento local de facturas para autónomos",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería intermedia · 30 min · 0 €",
+        "problem": "La acumulación desordenada de archivos pdf de facturas en local complica la entrega mensual al asesor y expone datos financieros si se suben a nubes de terceros.",
+        "promptTemplate": "Analiza el texto extraído del siguiente documento pdf de factura en local y devuelve estrictamente un objeto JSON con las claves: fecha (formato AAAAMMDD), emisor (nombre normalizado sin espacios) y concepto (breve resumen). Evita cualquier texto adicional.",
+        "humanCheck": "Verificar que el nombre final asignado al archivo por el script local coincide con los datos fiscales reales antes de moverlo a la carpeta definitiva de la gestoría.",
+        "privacyGuard": "Ejecución 100% local en la máquina del autónomo utilizando modelos abiertos sin telemetría ni conectividad con servidores externos."
+      },
+      "used": false,
+      "queuedAt": "2026-12-05"
     }
   ]
 }

@@ -94,5 +94,17 @@
     "promptTemplate": "Recibe esta tabla anónima de nuestras licencias actuales (herramienta, coste mensual total, número de personas que la usaron en los últimos quince días y tarea concreta). Clasifica cada suscripción en tres grupos: mantener por uso probado, bajar al plan básico sin suplemento IA o sustituir por plantilla local de 0 €. Redacta además un correo cortés de tres líneas para solicitar al proveedor la vuelta al plan estándar sin penalización.",
     "humanCheck": "Contrasta el listado con los recibos bancarios del último trimestre y pregunta al equipo antes de cancelar cualquier herramienta crítica.",
     "privacyGuard": "Introduce únicamente nombres de programas, importes aproximados y recuentos anónimos; no pegues extractos bancarios ni datos de empleados."
+  },
+  {
+    "id": "aidux-recipe-protocolos-oficios",
+    "worker": "AIDux",
+    "versionRef": "v1.5.0 / US-307",
+    "title": "Generación local de protocolos y listas de verificación para oficios",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 25 min · 0 €",
+    "problem": "Los autónomos y pequeñas empresas de oficios pierden tiempo y calidad por falta de estandarización en los servicios, lo que genera errores por omisión y complica la formación de nuevos empleados.",
+    "promptTemplate": "Actúa como AIDux, asistente experto en diseño de procesos operativos para pymes. Con base en la descripción del servicio de oficio proporcionada por el usuario, redacta un protocolo paso a paso y una lista de verificación detallada para evitar errores comunes, asegurar la calidad percibida y facilitar la incorporación de personal.",
+    "humanCheck": "Revisar que la lista de verificación cubra todos los riesgos técnicos específicos del oficio y que los pasos respeten la normativa de seguridad aplicable.",
+    "privacyGuard": "Procesamiento estrictamente local en el dispositivo de la empresa, sin enviar datos de clientes ni descripciones operativas a servidores externos."
   }
 ]
