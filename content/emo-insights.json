@@ -741,6 +741,20 @@
       },
       "seedQuestion": "¿Cómo puede la IA mejorar la cohesión y el bienestar de mi equipo sin deshumanizar la interacción?",
       "comments": []
+    },
+    "cliente-fiel-recordar-nombres-gustos-negocio-local": {
+      "title": "El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cómo puedo recordar los detalles de las reparaciones y recambios de mis clientes habituales sin depender solo de mi memoria en el taller?",
+      "comments": []
     }
   },
   "techHistory": [

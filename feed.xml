@@ -6,7 +6,15 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Fri, 04 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-05-el-mostrador-de-repuestos-como-recordar-nombres-y-preferencias-sin-perder-la-cabeza-en-el-taller.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-05-el-mostrador-de-repuestos-como-recordar-nombres-y-preferencias-sin-perder-la-cabeza-en-el-taller.html</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: este artículo te enseña a usar herramientas sencillas para recordar qué piezas o reparaciones necesita cada cliente, como tener una memoria extra en el mostrador, con un esfuerzo básico que se nota desde el primer día.</description>
+    </item>
     <item>
       <title>La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-04-la-ia-como-arquitecto-de-la-cohesion-interna-potenciando-la-colaboracion-y-el-bienestar-en-la-pyme.html</link>
@@ -158,14 +166,6 @@
       <pubDate>Sat, 07 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: 1) responder mensajes de trabajo a medianoche crea expectativas imposibles y quema el criterio profesional; 2) combinar un acuerdo claro sobre qué constituye urgencia real con acuses automáticos transparentes cuida al cliente y protege el descanso; 3) ordenar canales y horarios en una tarde equivale a poner un cartel honesto con timbre de emergencias en la puerta (esfuerzo básico, 0 €).</description>
-    </item>
-    <item>
-      <title>Presupuestos técnicos desde notas de voz: de tres días de espera a diez minutos de precisión</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-06-presupuestos-tecnicos-desde-notas-de-voz-de-tres-dias-de-espera-a-diez-minutos-de-precision.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-06-presupuestos-tecnicos-desde-notas-de-voz-de-tres-dias-de-espera-a-diez-minutos-de-precision.html</guid>
-      <pubDate>Fri, 06 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Operaciones</category>
-      <description>En 30 segundos: 1) en oficios e instalaciones muchas ventas se enfrían por tardar días en pasar notas de visita a un documento claro; 2) dictar un guion fijo de dos minutos en caliente y cruzarlo contra tu tabla maestra de precios evita que la IA invente importes; 3) aplicar este método tras cada visita equivale a rellenar una hoja de pedido estándar hablando en voz alta (bricolaje guiado).</description>
     </item>
   </channel>
 </rss>
