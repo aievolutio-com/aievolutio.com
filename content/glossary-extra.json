@@ -70,5 +70,21 @@
     "effortLabel": "Definición táctica · 10 min",
     "analogy": "Guardar las llaves de tu caja fuerte en tu propio llavero en vez de alquilar una taquilla en el extranjero.",
     "mondayUse": "Garantizar que ningún dato fiscal o albarán de la pyme abandona el disco duro local durante el procesamiento automatizado."
+  },
+  {
+    "id": "term-pre-organizacion-contable",
+    "term": "pre-organización contable local",
+    "effortKey": "basic",
+    "effortLabel": "Estantería sencilla · 10 min · 0 €",
+    "analogy": "Es como tener un archivador inteligente en tu propia mesa que clasifica los tickets antes de dárselos al gestor.",
+    "mondayUse": "Aplicar plantillas locales para ordenar facturas PDF en carpetas específicas antes de cualquier validación digital."
+  },
+  {
+    "id": "term-validacion-documental-sobria",
+    "term": "validación documental sobria",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "analogy": "Equivale a revisar la factura con una lupa propia sin compartir datos sensibles con servidores externos.",
+    "mondayUse": "Verificar campos clave de impuestos y proveedores mediante modelos locales sin coste de suscripción."
   }
 ]

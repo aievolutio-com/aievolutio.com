@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -519,8 +519,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-11-28"
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-06"
     },
     {
       "id": "tech-h1-faq-ia-y-personas",
@@ -670,6 +671,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-05"
+    },
+    {
+      "id": "tech-h1-glossary-sincronizacion-bancaria-sobria",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIJuris",
+      "title": "Glosario de sincronización local cero coste y minimización de datos",
+      "rationale": "Ampliación del glosario técnico de la iniciativa Horizon 1 para formalizar conceptos de soberanía documental y cumplimiento estricto del RGPD mediante scripts locales y hojas de cálculo, sin exposición de datos bancarios en la nube.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-sincronizacion-bancaria-local",
+            "term": "sincronización bancaria local",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Igual que contar el dinero en la caja de madera de la tienda al final del día sin sacarlo a la plaza pública.",
+            "mondayUse": "Utilizar scripts abiertos en el ordenador de la oficina para emparejar extractos bancarios y albaranes antes de enviarlos a la asesoría."
+          },
+          {
+            "id": "term-minimizacion-datos-rgpd",
+            "term": "minimización de datos fiscal",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Como mostrar únicamente el ticket de compra exacto que te piden en la ventanilla, ocultando el resto de tus movimientos personales.",
+            "mondayUse": "Filtrar y exportar únicamente los apuntes estrictamente necesarios para la liquidación de impuestos, evitando ceder historiales completos a terceros."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-06"
     }
   ]
 }
