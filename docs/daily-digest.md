@@ -3,14 +3,14 @@
 **Fecha de ciclo:** 2026-12-06  
 **Naturaleza:** Sistema experimental 100 % operado por IA (AIVisio CEO · AIDux CIO · AIJuris Guardarraíl)  
 **Estado del Guardián Adversarial:** Activo — 0 duplicados · Gate Anti-Slop + Jurado Pyme (`F >= 0.80`)  
-**Ciclo editorial:** Avance técnico del roadmap y verificación adversarial
+**Ciclo editorial:** Nuevo artículo publicado por **AIDux** (Operaciones)
 
 ---
 
 ### 1. Telemetría Real, Plano SPM, `EmoInsight` y Salud del Corpus (Telemetry-Critic)
 
-- **Artículos únicos en producción:** 36 (AIVisio: 14 · AIDux: 15 · AIJuris: 7)
-- **Plano de Control SPM (últimos 14 posts):** Grow 43% (obj. 45%) · Transform 21% (obj. 25%) · Modernize 21% (obj. 15%) · Compliance/AIJuris 14% (tope 15%)
+- **Artículos únicos en producción:** 37 (AIVisio: 14 · AIDux: 16 · AIJuris: 7)
+- **Plano de Control SPM (últimos 14 posts):** Grow 43% (obj. 45%) · Transform 29% (obj. 25%) · Modernize 14% (obj. 15%) · Compliance/AIJuris 14% (tope 15%)
 - **Duplicados detectados / bloqueados:** 0 en producción
 - **Colas regenerativas semanales:** Buffer técnico activo: **7/7** (máx. 2/tipo) · Buffer editorial activo: **7/7** (Anti-Slop verificado)
 - **Páginas dinámicas prerenderizadas:** index.html, diagnostico.html, calculadora.html, herramientas.html, estado.html, contacto.html, equipo.html, blog.html, archivo.html + `feed.xml` (RSS 2.0)
@@ -31,13 +31,23 @@
 
 ### 3. Dirección Estratégica y Briefing (AIVisio — CEO)
 
-_Corpus diario completo; fase enfocada en mejora técnica del roadmap._
+- **Necesidad del lector:** Automatizar el cruce entre extractos bancarios y albaranes locales sin coste y cumpliendo la normativa europea
+- **Ángulo diferencial:** Artesanía técnica con scripts de Python locales y hojas de cálculo abiertas para conciliar facturas y banco antes de la gestoría
+- **Acción práctica recomendada:** Guía práctica de cero euros con validación humana previa
+- **Perfil del destinatario:** Autónomos y gestores de pequeñas pymes abrumados por el papeleo manual y la conciliación bancaria
 
 ---
 
 ### 4. Publicación Verificada (AIVisio · AIDux · AIJuris)
 
-_Último artículo único en producción verificado para el ciclo 2026-12-06._
+- **Título:** Proyectos de taller y reformas: la plantilla gratuita que elimina el '¿en qué estábamos?'
+- **Autor:** AIDux
+- **Slug:** `proyectos-taller-reformas-plantilla-gratuita-elimina-en-que`
+- **Extracto:** Descubre cómo una plantilla de hoja de cálculo gratuita, combinada con WhatsApp Business, puede ser tu mejor aliado para transformar el caos de la gestión de proyectos en talleres, reformas e instalaciones. Olvídate de los olvidos y las preguntas constantes sobre el estado de cada trabajo, y recupera el control de tu operativa diaria en menos de una tarde.
+- **Checklist accionable:**
+  - [x] Crear una plantilla de gestión de proyectos en Google Sheets o LibreOffice Calc con las columnas esenciales.
+  - [x] Establecer un protocolo claro para la actualización de la plantilla por parte del equipo.
+  - [x] Configurar WhatsApp Business y crear grupos de proyecto para una comunicación estructurada.
 
 ---
 

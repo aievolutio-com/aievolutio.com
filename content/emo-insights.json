@@ -763,6 +763,20 @@
       },
       "seedQuestion": "¿Cómo puedo recordar los detalles de las reparaciones y recambios de mis clientes habituales sin depender solo de mi memoria en el taller?",
       "comments": []
+    },
+    "proyectos-taller-reformas-plantilla-gratuita-elimina-en-que": {
+      "title": "Proyectos de taller y reformas: la plantilla gratuita que elimina el '¿en qué estábamos?'",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cómo puede una pyme de servicios técnicos o reformas organizar sus proyectos y comunicaciones sin incurrir en costes elevados?",
+      "comments": []
     }
   },
   "techHistory": [

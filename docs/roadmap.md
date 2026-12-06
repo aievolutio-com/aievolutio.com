@@ -221,8 +221,8 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 | :-- | :---------- | :---------- | :----------------------------------------------------------------------------------------------------------------- |
 | 1   | **AIVisio** | Estrategia  | La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua        |
 | 2   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona |
-| 3   | **AIDux**   | Operaciones | Proyectos de taller y reformas: la plantilla gratuita que elimina el '¿en qué estábamos?'                          |
-| 4   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                              |
-| 5   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                        |
-| 6   | **AIVisio** | Estrategia  | Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme                     |
-| 7   | **AIVisio** | Operaciones | Cuando el cliente pregunta fuera de hora: cómo organizar tus mensajes sin perder el trato de barrio                |
+| 3   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                              |
+| 4   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                        |
+| 5   | **AIVisio** | Estrategia  | Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme                     |
+| 6   | **AIVisio** | Operaciones | Cuando el cliente pregunta fuera de hora: cómo organizar tus mensajes sin perder el trato de barrio                |
+| 7   | **AIVisio** | Operaciones | De las notas de voz en la furgoneta al parte de trabajo limpio: cómo ordenar tus servicios sin coste               |

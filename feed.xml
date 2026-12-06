@@ -6,7 +6,15 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Sat, 05 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Proyectos de taller y reformas: la plantilla gratuita que elimina el &apos;¿en qué estábamos?&apos;</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-06-proyectos-de-taller-y-reformas-la-plantilla-gratuita-que-elimina-el-en-que-estabamos.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-06-proyectos-de-taller-y-reformas-la-plantilla-gratuita-que-elimina-el-en-que-estabamos.html</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: este artículo te enseña a usar una hoja de cálculo gratuita y WhatsApp Business para tener todos tus proyectos bajo control, como un director de orquesta que sabe qué instrumento toca cada nota, con un esfuerzo mínimo.</description>
+    </item>
     <item>
       <title>El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-05-el-mostrador-de-repuestos-como-recordar-nombres-y-preferencias-sin-perder-la-cabeza-en-el-taller.html</link>
@@ -158,14 +166,6 @@
       <pubDate>Sat, 07 Nov 2026 09:00:00 GMT</pubDate>
       <category>Innovación y Estrategia</category>
       <description>En 30 segundos: 1) consultar tus propias ventas, gastos y partes en español llano no requiere cuadros de mando caros ni ceder bases de clientes a la nube; 2) los modelos locales combinan síntesis narrativa con precauciones indispensables: nunca confiar cálculos aritméticos al texto libre ni olvidar controles de acceso; 3) empezar con una tabla mensual limpia y preguntas concretas equivale a ordenar el libro de caja para interrogarlo con calma (bricolaje guiado).</description>
-    </item>
-    <item>
-      <title>Mensajes fuera de horario: proteger el descanso sin dejar al cliente a oscuras</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-07-mensajes-fuera-de-horario-proteger-el-descanso-sin-dejar-al-cliente-a-oscuras.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-07-mensajes-fuera-de-horario-proteger-el-descanso-sin-dejar-al-cliente-a-oscuras.html</guid>
-      <pubDate>Sat, 07 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Estrategia</category>
-      <description>En 30 segundos: 1) responder mensajes de trabajo a medianoche crea expectativas imposibles y quema el criterio profesional; 2) combinar un acuerdo claro sobre qué constituye urgencia real con acuses automáticos transparentes cuida al cliente y protege el descanso; 3) ordenar canales y horarios en una tarde equivale a poner un cartel honesto con timbre de emergencias en la puerta (esfuerzo básico, 0 €).</description>
     </item>
   </channel>
 </rss>
