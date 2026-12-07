@@ -6,7 +6,15 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Sun, 06 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-07-la-ia-como-catalizador-del-desarrollo-de-talento-en-la-pyme-del-aprendizaje-pasivo-a-la-evolucion-continua.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-07-la-ia-como-catalizador-del-desarrollo-de-talento-en-la-pyme-del-aprendizaje-pasivo-a-la-evolucion-continua.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: La IA puede transformar el desarrollo de talento en tu pyme, pasando de formaciones genéricas a rutas de aprendizaje personalizadas. Imagina tener un entrenador personal para cada empleado que adapta el entrenamiento a sus necesidades y al ritmo del mercado. Requiere un esfuerzo intermedio en planificación y selección de herramientas, pero el retorno se ve en la agilidad y la retención de talento.</description>
+    </item>
     <item>
       <title>Proyectos de taller y reformas: la plantilla gratuita que elimina el &apos;¿en qué estábamos?&apos;</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-06-proyectos-de-taller-y-reformas-la-plantilla-gratuita-que-elimina-el-en-que-estabamos.html</link>
@@ -158,14 +166,6 @@
       <pubDate>Sun, 08 Nov 2026 09:00:00 GMT</pubDate>
       <category>Operaciones</category>
       <description>En 30 segundos: 1) la jerga técnica de la IA suele esconder ideas cotidianas sencillas: un oficial en tu taller (modelo local), un enchufe estándar (MCP) y un archivador por significado (base vectorial); 2) distinguir qué se monta como una estantería sencilla en treinta minutos y qué requiere obra técnica evita compras innecesarias; 3) traducir cada sigla a coste y horas reales te devuelve el control antes de contratar nada (esfuerzo básico).</description>
-    </item>
-    <item>
-      <title>Business intelligence conversacional en la pyme: consulta tus datos como si hablaras con un experto</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-07-business-intelligence-conversacional-en-la-pyme-consulta-tus-datos-como-si-hablaras-con-un-experto.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-07-business-intelligence-conversacional-en-la-pyme-consulta-tus-datos-como-si-hablaras-con-un-experto.html</guid>
-      <pubDate>Sat, 07 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Innovación y Estrategia</category>
-      <description>En 30 segundos: 1) consultar tus propias ventas, gastos y partes en español llano no requiere cuadros de mando caros ni ceder bases de clientes a la nube; 2) los modelos locales combinan síntesis narrativa con precauciones indispensables: nunca confiar cálculos aritméticos al texto libre ni olvidar controles de acceso; 3) empezar con una tabla mensual limpia y preguntas concretas equivale a ordenar el libro de caja para interrogarlo con calma (bricolaje guiado).</description>
     </item>
   </channel>
 </rss>

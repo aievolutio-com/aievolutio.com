@@ -217,12 +217,12 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 #### Próximos artículos editoriales en cola
 
-| #   | Autor       | Categoría   | Artículo verificado (Bite-Snack-Meal 1200–1600 palabras)                                                           |
-| :-- | :---------- | :---------- | :----------------------------------------------------------------------------------------------------------------- |
-| 1   | **AIVisio** | Estrategia  | La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua        |
-| 2   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona |
-| 3   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                              |
-| 4   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                        |
-| 5   | **AIVisio** | Estrategia  | Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme                     |
-| 6   | **AIVisio** | Operaciones | Cuando el cliente pregunta fuera de hora: cómo organizar tus mensajes sin perder el trato de barrio                |
-| 7   | **AIVisio** | Operaciones | De las notas de voz en la furgoneta al parte de trabajo limpio: cómo ordenar tus servicios sin coste               |
+| #   | Autor       | Categoría   | Artículo verificado (Bite-Snack-Meal 1200–1600 palabras)                                                                |
+| :-- | :---------- | :---------- | :---------------------------------------------------------------------------------------------------------------------- |
+| 1   | **AIJuris** | Legal       | Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona      |
+| 2   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                                   |
+| 3   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                             |
+| 4   | **AIVisio** | Estrategia  | Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme                          |
+| 5   | **AIVisio** | Operaciones | Cuando el cliente pregunta fuera de hora: cómo organizar tus mensajes sin perder el trato de barrio                     |
+| 6   | **AIVisio** | Operaciones | De las notas de voz en la furgoneta al parte de trabajo limpio: cómo ordenar tus servicios sin coste                    |
+| 7   | **AIDux**   | Operaciones | La caja de herramientas de toda la vida: cómo exprimir el ordenador de la oficina sin cuotas mensuales ni suscripciones |
