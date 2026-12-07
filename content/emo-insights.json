@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -38,7 +38,8 @@
     "tech-h1-glossary-soberania-documental",
     "tech-h1-diagram-ia-copiloto-innovacion",
     "tech-h1-recipe-aidux-protocolos-oficios",
-    "tech-h1-glossary-flujo-contable-sobrio"
+    "tech-h1-glossary-flujo-contable-sobrio",
+    "tech-h1-faq-ia-y-personas"
   ],
   "frontierLog": [
     {
@@ -257,6 +258,13 @@
       "insight": "El cuello de botella de los autónomos no es calcular impuestos, sino cruzar manualmente los movimientos del banco con los albaranes y facturas en papel antes de pasárselo al gestor. Mediante un script local gratuito y plantillas de código abierto ejecutadas en el propio ordenador, es posible automatizar el emparejamientos de conceptos y el marcado de discrepancias sin subir un solo dato fiscal a servidores externos.",
       "roadmapImpact": "Optimiza la relación diaria entre el autónomo y su asesoría mediante un flujo estricto de cero coste y cero exposición en la nube, alineado con las directrices de minimización de datos del RGPD.",
       "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-07",
+      "topic": "Gestión automatizada de reseñas y respuestas de google business profile en local con modelos abiertos y plantillas de texto",
+      "insight": "El comercio de barrio y la hostelería pierden clientes potenciales porque no tienen tiempo material para responder a las reseñas de Google ni procesar el feedback operativo que dejan los vecinos. Con una plantilla de respuestas estructuradas en texto plano y un modelo ligero ejecutado en local mediante software libre, el autónomo puede categorizar qué comentarios exigen atención urgente (quejas sobre servicio o producto) y redactar contestaciones cordiales en segundos sin ceder datos de clientes a grandes tecnológicas ni pagar suscripciones mensuales.",
+      "roadmapImpact": "Permite a la célula grow (liderada por AIVisio) aterrizar la IA sobria en el sector del comercio de proximidad con una utilidad de uso diario, conectando directamente con las necesidades reales de visibilidad local y atención cercana.",
+      "leadAgent": "AIVisio"
     }
   ],
   "posts": {
@@ -954,6 +962,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Expansión del glosario con conceptos de pre-organización contable local y soberanía documental",
       "summary": "Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
+    },
+    {
+      "date": "2026-12-07",
+      "id": "tech-h1-faq-ia-y-personas",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Ampliación de preguntas frecuentes sobre la conciliación documental local y el papel humano",
+      "summary": "Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-08-02-ia-y-personas.json."
     }
   ]
 }

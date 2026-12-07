@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -543,8 +543,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-11-29"
+      "used": true,
+      "queuedAt": "2026-11-29",
+      "executedAt": "2026-12-07"
     },
     {
       "id": "tech-h1-recipe-aivisio-resumen-contable",
@@ -701,6 +702,29 @@
       },
       "used": false,
       "queuedAt": "2026-12-06"
+    },
+    {
+      "id": "tech-h1-faq-riesgos-aiworkers",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Ampliación de preguntas frecuentes sobre riesgos y ventajas de los AIWorkers",
+      "rationale": "Incorporar una sección de preguntas frecuentes en el artículo sobre riesgos y ventajas de los aiworkers para dotar de mayor claridad a las pymes sobre el control operativo y la supervisión humana necesaria.",
+      "payload": {
+        "slug": "riesgos-y-ventajas-de-los-aiworkers-en-las-organizaciones",
+        "faq": [
+          {
+            "q": "¿Qué ocurre si un aiworker comete un error en una tarea rutinaria de atención al cliente?",
+            "a": "Los aiworkers están configurados bajo un modelo de supervisión estricta donde cualquier respuesta ambigua o sensible se deriva automáticamente a una bandeja de revisión humana antes de ser publicada o enviada al cliente."
+          },
+          {
+            "q": "¿Cómo se evita la dependencia excesiva de la organización hacia estos asistentes automatizados?",
+            "a": "La automatización se diseña como un soporte operativo para liberar tiempo en tareas repetitivas, manteniendo siempre los procedimientos documentados y accesibles para que el equipo humano mantenga el control y la capacidad de gestión autónoma."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-07"
     }
   ]
 }

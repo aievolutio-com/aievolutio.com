@@ -40,5 +40,15 @@
     "Acotar la primera prueba a un borrador interno sin envío automático externo",
     "Medir a los siete días si desciende la carga mental manteniendo intacta la cercanía humana"
   ],
-  "seedQuestion": "¿Qué tarea repetitiva te roba hoy más energía humana en tu jornada y qué espacio de trato cercano querrías proteger siempre?"
+  "seedQuestion": "¿Qué tarea repetitiva te roba hoy más energía humana en tu jornada y qué espacio de trato cercano querrías proteger siempre?",
+  "faq": [
+    {
+      "q": "¿Cómo garantiza la automatización local de facturas que no se pierda el control humano en la pyme?",
+      "a": "El sistema procesa y categoriza los documentos de forma local para preparar la información, pero deja siempre la validación final en manos del usuario o de la gestoría, asegurando que ninguna decisión contable se tome sin supervisión."
+    },
+    {
+      "q": "¿Qué ventajas aporta el procesamiento local frente a las nubes de terceros para autónomos?",
+      "a": "Al ejecutarse en el entorno de la oficina o del propio equipo, se garantiza la soberanía sobre los datos fiscales y se evitan costes recurrentes por suscripción, cumpliendo estrictamente con la privacidad requerida."
+    }
+  ]
 }
