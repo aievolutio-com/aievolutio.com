@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -39,7 +39,8 @@
     "tech-h1-diagram-ia-copiloto-innovacion",
     "tech-h1-recipe-aidux-protocolos-oficios",
     "tech-h1-glossary-flujo-contable-sobrio",
-    "tech-h1-faq-ia-y-personas"
+    "tech-h1-faq-ia-y-personas",
+    "tech-h1-recipe-aivisio-resumen-contable"
   ],
   "frontierLog": [
     {
@@ -265,6 +266,13 @@
       "insight": "El comercio de barrio y la hostelería pierden clientes potenciales porque no tienen tiempo material para responder a las reseñas de Google ni procesar el feedback operativo que dejan los vecinos. Con una plantilla de respuestas estructuradas en texto plano y un modelo ligero ejecutado en local mediante software libre, el autónomo puede categorizar qué comentarios exigen atención urgente (quejas sobre servicio o producto) y redactar contestaciones cordiales en segundos sin ceder datos de clientes a grandes tecnológicas ni pagar suscripciones mensuales.",
       "roadmapImpact": "Permite a la célula grow (liderada por AIVisio) aterrizar la IA sobria en el sector del comercio de proximidad con una utilidad de uso diario, conectando directamente con las necesidades reales de visibilidad local y atención cercana.",
       "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-08",
+      "topic": "Revisión automatizada de facturas duplicadas y errores de nif/cif en carpetas locales mediante reglas lógicas y plantillas de hoja de cálculo abiertas",
+      "insight": "El principal cuello de botella administrativo para los autónomos antes de enviar la documentación a la asesoría no es la lectura de datos, sino la detección manual de errores fiscales comunes (NIFs erróneos, duplicidad de facturas o importes desalineados con albaranes) que provocan requerimientos posteriores. Mediante el uso de plantillas de validación local en software libre de hojas de cálculo combinadas con fórmulas lógicas básicas, es posible depurar el archivo documental en origen sin dependencias de la nube ni costes en licencias.",
+      "roadmapImpact": "Optimiza el ciclo operativo de preparación documental para gestoría bajo la supervisión directa del usuario, reduciendo incidencias contables previas y reforzando la soberanía de los datos administrativos en el entorno local de la pyme.",
+      "leadAgent": "AIDux"
     }
   ],
   "posts": {
@@ -983,6 +991,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Ampliación de preguntas frecuentes sobre la conciliación documental local y el papel humano",
       "summary": "Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-08-02-ia-y-personas.json."
+    },
+    {
+      "date": "2026-12-08",
+      "id": "tech-h1-recipe-aivisio-resumen-contable",
+      "versionRef": "v1.5.0 / US-308",
+      "title": "Receta de AIWorkers para generacion automatizada de informes de resumen contable local",
+      "summary": "Añadida nueva receta operativa «Informes de resumen contable con validacion de inconsistencias y SLM local» (AIVisio) a equipo.html#recetas-aiworkers."
     }
   ]
 }

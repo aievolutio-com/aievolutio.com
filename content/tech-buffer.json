@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-08",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -566,8 +566,9 @@
         "humanCheck": "el operador humano debe revisar obligatoriamente el listado de incidencias marcadas y validar el asiento contable final antes de su exportacion al software oficial de gestion.",
         "privacyGuard": "procesamiento ejecutado 100 por cien en local mediante motor SLM sin conexion a internet, impidiendo la salida de datos fiscales o sensibles fuera del dispositivo de la oficina."
       },
-      "used": false,
-      "queuedAt": "2026-11-30"
+      "used": true,
+      "queuedAt": "2026-11-30",
+      "executedAt": "2026-12-08"
     },
     {
       "id": "tech-h1-diagram-cartografo-procesos",
@@ -725,6 +726,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-07"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-revision-facturas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Receta AIVisio para revisión local de facturas y validación de nif",
+      "rationale": "Implementa una mejora técnica ejecutable basada en el hallazgo de frontera sobre revisión automatizada de facturas duplicadas y errores de nif o cif en carpetas locales, optimizando el ciclo operativo para gestoría bajo supervisión del usuario y soberanía absoluta de los datos.",
+      "payload": {
+        "id": "tech-h1-recipe-aivisio-revision-facturas",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Auditoría local de facturas y validación de nif sin salir del disco duro",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "Las pymes acumulan carpetas locales de facturas donde los errores de tipeo en los nif o las duplicidades imprevistas de albaranes y cobros retrasan el ciclo contable y generan incidencias con la gestoría externa.",
+        "promptTemplate": "Actúa como AIVisio, el asistente visual y documental especializado en entornos locales de pymes. Analiza la carpeta local seleccionada de facturas y genera una tabla en formato de hoja de cálculo abierta que liste: 1) Nombre del archivo, 2) NIF/CIF detectado, 3) Formato y validez sintáctica del identificador fiscal, 4) Posibles duplicidades por importe y emisor. No envíes ningún dato fuera del entorno local.",
+        "humanCheck": "El usuario revisa la tabla generada en la hoja de cálculo abierta y valida los avisos de nif incorrecto o duplicados antes de exportar el paquete definitivo para su gestoría.",
+        "privacyGuard": "Procesamiento estrictamente local sobre los archivos de la carpeta designada, sin conectores externos ni transferencia de datos fiscales a servicios en la nube."
+      },
+      "used": false,
+      "queuedAt": "2026-12-08"
     }
   ]
 }
