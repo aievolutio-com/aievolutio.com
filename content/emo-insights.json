@@ -807,6 +807,20 @@
       },
       "seedQuestion": "¿Qué duda práctica te surge al aplicar \"La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua\"?",
       "comments": []
+    },
+    "caza-de-errores-en-origen-limpieza-facturas-albaranes-locale": {
+      "title": "Caza de errores en origen: cómo limpiar tus facturas y albaranes locales antes de enviarlos al gestor sin coste",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cuánto tiempo estimas que pierdes al mes respondiendo a requerimientos de tu asesoría por pequeños errores en facturas que podrías haber detectado en origen?",
+      "comments": []
     }
   },
   "techHistory": [

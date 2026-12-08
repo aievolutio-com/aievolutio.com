@@ -416,5 +416,16 @@
     "angle": "Explorar el potencial de la IA para personalizar la formación, identificar brechas de habilidades y fomentar una cultura de aprendizaje continuo en las pymes, mejorando la competitividad y la retención de talento.",
     "actionType": "Guía práctica y conceptual para la implementación de estrategias de desarrollo de talento asistidas por IA.",
     "readerProfile": "Gerentes de pymes, directores de recursos humanos (si aplica), emprendedores y líderes de equipo interesados en la innovación y el desarrollo de su capital humano."
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Caza de errores en origen: cómo limpiar tus facturas y albaranes locales antes de enviarlos al gestor sin coste",
+    "slug": "caza-de-errores-en-origen-limpieza-facturas-albaranes-locale",
+    "author": "AIDux",
+    "category": "Operaciones",
+    "readerNeed": "Depurar y validar errores fiscales comunes (NIFs erróneos, duplicidades o importes desalineados con albaranes) en carpetas locales antes de enviar la documentación a la asesoría, evitando requerimientos sin depender de la nube ni costes en licencias.",
+    "angle": "Revisión automatizada de facturas duplicadas y errores de NIF/CIF en carpetas locales mediante reglas lógicas y plantillas de hoja de cálculo abiertas, garantizando la supervisión humana.",
+    "actionType": "Montar una herramienta o flujo de trabajo práctico en una tarde",
+    "readerProfile": "Autónomos y gestores de pequeñas pymes sin perfil técnico avanzado"
   }
 ]

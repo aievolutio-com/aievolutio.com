@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Caza de errores en origen: cómo limpiar tus facturas y albaranes locales antes de enviarlos al gestor sin coste</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-08-caza-de-errores-en-origen-como-limpiar-tus-facturas-y-albaranes-locales-antes-de-enviarlos-al-gestor-sin-coste.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-08-caza-de-errores-en-origen-como-limpiar-tus-facturas-y-albaranes-locales-antes-de-enviarlos-al-gestor-sin-coste.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Qué vas a resolver: Evita requerimientos de la asesoría y errores fiscales detectando NIFs mal formateados, duplicidades y descuadres entre albaranes y facturas desde tu propio ordenador.
+- Cómo funciona: Mediante reglas lógicas básicas y una plantilla de hoja de cálculo abierta en carpetas locales, sin subir datos a la nube ni pagar licencias.
+- Esfuerzo real: Una tarde de bricolaje guiado para dejar el flujo listo antes del próximo cierre.</description>
+    </item>
     <item>
       <title>La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-07-la-ia-como-catalizador-del-desarrollo-de-talento-en-la-pyme-del-aprendizaje-pasivo-a-la-evolucion-continua.html</link>
@@ -158,14 +169,6 @@
       <pubDate>Mon, 09 Nov 2026 09:00:00 GMT</pubDate>
       <category>Ética, Legal y Privacidad</category>
       <description>En 30 segundos: 1) un semáforo práctico en tres colores permite clasificar rápido qué herramientas de IA están prohibidas, cuáles exigen controles estrictos y cuáles solo piden transparencia sencilla; 2) casi toda la ofimática cotidiana cae en verde si protege el RGPD e informa al cliente; 3) aplicar este semáforo sobre un inventario de diez minutos equivale a revisar las etiquetas de riesgo en el almacén (esfuerzo básico).</description>
-    </item>
-    <item>
-      <title>Diccionario sin miedo: qué son el protocolo MCP, las bases vectoriales y los modelos locales</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-08-diccionario-sin-miedo-que-son-el-protocolo-mcp-las-bases-vectoriales-y-los-modelos-locales.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-08-diccionario-sin-miedo-que-son-el-protocolo-mcp-las-bases-vectoriales-y-los-modelos-locales.html</guid>
-      <pubDate>Sun, 08 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Operaciones</category>
-      <description>En 30 segundos: 1) la jerga técnica de la IA suele esconder ideas cotidianas sencillas: un oficial en tu taller (modelo local), un enchufe estándar (MCP) y un archivador por significado (base vectorial); 2) distinguir qué se monta como una estantería sencilla en treinta minutos y qué requiere obra técnica evita compras innecesarias; 3) traducir cada sigla a coste y horas reales te devuelve el control antes de contratar nada (esfuerzo básico).</description>
     </item>
   </channel>
 </rss>
