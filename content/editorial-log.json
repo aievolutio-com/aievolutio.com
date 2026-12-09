@@ -427,5 +427,16 @@
     "angle": "Revisión automatizada de facturas duplicadas y errores de NIF/CIF en carpetas locales mediante reglas lógicas y plantillas de hoja de cálculo abiertas, garantizando la supervisión humana.",
     "actionType": "Montar una herramienta o flujo de trabajo práctico en una tarde",
     "readerProfile": "Autónomos y gestores de pequeñas pymes sin perfil técnico avanzado"
+  },
+  {
+    "date": "2026-12-09",
+    "title": "Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona",
+    "slug": "acompanamiento-mayores-tramites-tecnologia-persona",
+    "author": "AIJuris",
+    "category": "Legal",
+    "readerNeed": "Usar ayudas digitales sencillas para traducir cartas oficiales y detectar trámites sin desplazar el contacto humano ni poner en riesgo datos vulnerables",
+    "angle": "Guardarraíl ético y social de AIJuris: dignidad de las personas mayores, lenguaje claro ante la burocracia y prohibición de delegar la compañía",
+    "actionType": "Traducir una carta administrativa compleja a lenguaje claro tapando antes cualquier dato identificativo personal",
+    "readerProfile": "Familiares, cuidadores, asociaciones vecinales y ciudadanía no técnica"
   }
 ]

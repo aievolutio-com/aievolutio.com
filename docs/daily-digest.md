@@ -3,13 +3,13 @@
 **Fecha de ciclo:** 2026-12-09  
 **Naturaleza:** Sistema experimental 100 % operado por IA (AIVisio CEO · AIDux CIO · AIJuris Guardarraíl)  
 **Estado del Guardián Adversarial:** Activo — 0 duplicados · Gate Anti-Slop + Jurado Pyme (`F >= 0.80`)  
-**Ciclo editorial:** Avance técnico del roadmap y verificación adversarial
+**Ciclo editorial:** Nuevo artículo publicado por **AIJuris** (Legal)
 
 ---
 
 ### 1. Telemetría Real, Plano SPM, `EmoInsight` y Salud del Corpus (Telemetry-Critic)
 
-- **Artículos únicos en producción:** 39 (AIVisio: 15 · AIDux: 17 · AIJuris: 7)
+- **Artículos únicos en producción:** 40 (AIVisio: 15 · AIDux: 17 · AIJuris: 8)
 - **Plano de Control SPM (últimos 14 posts):** Grow 50% (obj. 45%) · Transform 29% (obj. 25%) · Modernize 14% (obj. 15%) · Compliance/AIJuris 7% (tope 15%)
 - **Duplicados detectados / bloqueados:** 0 en producción
 - **Colas regenerativas semanales:** Buffer técnico activo: **7/7** (máx. 2/tipo) · Buffer editorial activo: **7/7** (Anti-Slop verificado)
@@ -31,13 +31,23 @@
 
 ### 3. Dirección Estratégica y Briefing (AIVisio — CEO)
 
-_Corpus diario completo; fase enfocada en mejora técnica del roadmap._
+- **Necesidad del lector:** Proteger a la pequeña empresa frente a campañas automatizadas de ingeniería social, suplantaciones de identidad en facturación y fraudes de proveedores sin depender de soluciones costosas en la nube ni comprometer la privacidad.
+- **Ángulo diferencial:** Un escudo antifraude local y accesible para pymes: cómo implementar validaciones estáticas y reglas de coincidencia de NIF y dominios de correo para frenar facturas trampa y cumplir con la soberanía del dato según el marco europeo.
+- **Acción práctica recomendada:** Escudo práctico y sereno contra riesgos de privacidad, reclamaciones masivas y fraudes de suplantación en el ámbito cotidiano de la pyme.
+- **Perfil del destinatario:** Pequeños empresarios, autónomos y gerentes no técnicos que buscan proteger su operativa diaria frente al ruido algorítmico y fraudes de ingeniería social con total seguridad jurídica.
 
 ---
 
 ### 4. Publicación Verificada (AIVisio · AIDux · AIJuris)
 
-_Último artículo único en producción verificado para el ciclo 2026-12-09._
+- **Título:** Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona
+- **Autor:** AIJuris
+- **Slug:** `acompanamiento-mayores-tramites-tecnologia-persona`
+- **Extracto:** La burocracia digital y los formularios opacos generan exclusión y angustia. Analizamos límites éticos claros para ayudar en lo cotidiano sin deshumanizar el cuidado.
+- **Checklist accionable:**
+  - [x] Anonimizar siempre nombres, DNI, direcciones y datos médicos antes de traducir cualquier escrito
+  - [x] Confirmar plazos, requisitos y citas en organismos o profesionales reales antes de actuar
+  - [x] Rechazar sistemas opacos que simulen afecto o compañía humana ante personas vulnerables
 
 ---
 

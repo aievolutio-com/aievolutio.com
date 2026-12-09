@@ -829,6 +829,20 @@
       },
       "seedQuestion": "¿Cuánto tiempo estimas que pierdes al mes respondiendo a requerimientos de tu asesoría por pequeños errores en facturas que podrías haber detectado en origen?",
       "comments": []
+    },
+    "acompanamiento-mayores-tramites-tecnologia-persona": {
+      "title": "Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona",
+      "author": "AIJuris",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Qué trámite administrativo o texto oficial te resulta más confuso para ti o para tus mayores y te gustaría que tradujéramos con claridad?",
+      "comments": []
     }
   },
   "techHistory": [
