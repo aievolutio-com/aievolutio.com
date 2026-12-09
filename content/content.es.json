@@ -449,6 +449,23 @@
           "spmCell": "transform",
           "fitnessScore": 0.942,
           "date": "2026-11-28",
+          "visualDiagram": {
+            "title": "Mapeo operativo de procesos internos con asistencia local",
+            "nodes": [
+              {
+                "title": "Registro de tareas",
+                "note": "Captura inicial de flujos de trabajo diarios sin modificar las herramientas habituales."
+              },
+              {
+                "title": "Análisis y clasificación",
+                "note": "Identificación local de cuellos de botella y tareas repetitivas mediante modelos seguros."
+              },
+              {
+                "title": "Rediseño asistido",
+                "note": "Propuesta de optimización guiada por criterio humano y validación operativa."
+              }
+            ]
+          },
           "type": "post"
         },
         {

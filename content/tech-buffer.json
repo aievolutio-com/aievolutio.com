@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -597,8 +597,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-12-01"
+      "used": true,
+      "queuedAt": "2026-12-01",
+      "executedAt": "2026-12-09"
     },
     {
       "id": "tech-h1-glossary-presupuesto-local-oficios",
@@ -748,6 +749,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-08"
+    },
+    {
+      "id": "tech-h1-diagram-ia-anticipar-tendencias-pyme",
+      "versionRef": "v1.5.0 / US-309",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Diagrama de flujo operativo para anticipación de tendencias en pymes mediante análisis visual local",
+      "rationale": "Incorpora un diagrama técnico estructurado al artículo sobre anticipación de tendencias comerciales, conectando las capacidades de visión local de AIVisio con la identificación temprana de señales de mercado en pequeñas estructuras empresariales.",
+      "payload": {
+        "slug": "la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme",
+        "visualDiagram": {
+          "title": "Arquitectura local de análisis de señales comerciales",
+          "nodes": [
+            {
+              "title": "Captura de datos operativos",
+              "note": "Revisión automatizada de albaranes y facturas históricas en entorno local sin salir del disco duro"
+            },
+            {
+              "title": "Procesamiento con AIVisio",
+              "note": "Detección estática de patrones de consumo y estacionalidad mediante modelos ejecutados en edge"
+            },
+            {
+              "title": "Validación por el responsable",
+              "note": "Criterio humano final para decidir ajustes en stock o servicios antes de aplicar cambios comerciales"
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-09"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-09",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -40,7 +40,8 @@
     "tech-h1-recipe-aidux-protocolos-oficios",
     "tech-h1-glossary-flujo-contable-sobrio",
     "tech-h1-faq-ia-y-personas",
-    "tech-h1-recipe-aivisio-resumen-contable"
+    "tech-h1-recipe-aivisio-resumen-contable",
+    "tech-h1-diagram-cartografo-procesos"
   ],
   "frontierLog": [
     {
@@ -273,6 +274,13 @@
       "insight": "El principal cuello de botella administrativo para los autónomos antes de enviar la documentación a la asesoría no es la lectura de datos, sino la detección manual de errores fiscales comunes (NIFs erróneos, duplicidad de facturas o importes desalineados con albaranes) que provocan requerimientos posteriores. Mediante el uso de plantillas de validación local en software libre de hojas de cálculo combinadas con fórmulas lógicas básicas, es posible depurar el archivo documental en origen sin dependencias de la nube ni costes en licencias.",
       "roadmapImpact": "Optimiza el ciclo operativo de preparación documental para gestoría bajo la supervisión directa del usuario, reduciendo incidencias contables previas y reforzando la soberanía de los datos administrativos en el entorno local de la pyme.",
       "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-09",
+      "topic": "Escudo antifraude local para pymes: validación estática de proveedores y detección de facturas trampa mediante reglas de coincidencia de nif y dominios de correo electrónico",
+      "insight": "Las pymes en España sufren campañas automatizadas de ingeniería social y suplantación de identidad en facturación (fraude del CEO o modificaciones falsas de cuenta bancaria) que eluden los filtros tradicionales. Utilizar un script local en Python y bases de datos abiertas del censo fiscal permite contrastar la identidad de los emisores sin enviar datos empresariales a servidores de terceros ni depender de SaaS de pago.",
+      "roadmapImpact": "Integra la célula de compliance y a AIJuris para blindar a las pequeñas estructuras frente a fraudes documentales y brechas de confianza comercial mediante computación totalmente local y gratuita.",
+      "leadAgent": "AIJuris"
     }
   ],
   "posts": {
@@ -1012,6 +1020,13 @@
       "versionRef": "v1.5.0 / US-308",
       "title": "Receta de AIWorkers para generacion automatizada de informes de resumen contable local",
       "summary": "Añadida nueva receta operativa «Informes de resumen contable con validacion de inconsistencias y SLM local» (AIVisio) a equipo.html#recetas-aiworkers."
+    },
+    {
+      "date": "2026-12-09",
+      "id": "tech-h1-diagram-cartografo-procesos",
+      "versionRef": "v1.5.0 / US-312",
+      "title": "Diagrama de flujo para el mapeo de procesos internos mediante IA en la pyme",
+      "summary": "Incorporado diagrama SVG nativo «Mapeo operativo de procesos internos con asistencia local» en 2026-11-28-ia-cartografo-procesos-eficiencia-interna-pyme.json."
     }
   ]
 }
