@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -620,8 +620,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-03"
+      "used": true,
+      "queuedAt": "2026-12-03",
+      "executedAt": "2026-12-10"
     },
     {
       "id": "tech-h1-diagram-alergenos-carta-qr",
@@ -779,6 +780,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-09"
+    },
+    {
+      "id": "tech-h1-glossary-bloque-geo-ahorro-real",
+      "versionRef": "v1.5.0 / US-401",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Ampliación de glosario llano sobre bloques GEO y ahorro real en oficios",
+      "rationale": "Incorporación de definiciones prácticas orientadas a pymes sin costes de infraestructura, utilizando lenguaje llano y sin tecnicismos para explicar la soberanía local y los bloques de geolocalización.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-bloque-geo-local",
+            "term": "bloque geo",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "como tener un mapa desplegado en el mostrador que solo consultan los operarios del barrio, sin salir a internet.",
+            "mondayUse": "filtrar las solicitudes de clientes según su código postal para asignar el oficio más cercano sin depender de nubes externas."
+          },
+          {
+            "id": "term-ahorro-real-cero-coste",
+            "term": "ahorro real",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "como aprovechar el papel sobrante de un albarán para hacer cuentas, en lugar de comprar una libreta nueva.",
+            "mondayUse": "revisar las herramientas que ya tenemos instaladas en los ordenadores de la oficina antes de contratar suscripciones de pago."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-10"
     }
   ]
 }

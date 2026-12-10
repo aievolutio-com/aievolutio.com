@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09",
+  "updatedAt": "2026-12-10",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -41,7 +41,8 @@
     "tech-h1-glossary-flujo-contable-sobrio",
     "tech-h1-faq-ia-y-personas",
     "tech-h1-recipe-aivisio-resumen-contable",
-    "tech-h1-diagram-cartografo-procesos"
+    "tech-h1-diagram-cartografo-procesos",
+    "tech-h1-glossary-presupuesto-local-oficios"
   ],
   "frontierLog": [
     {
@@ -1041,6 +1042,13 @@
       "versionRef": "v1.5.0 / US-312",
       "title": "Diagrama de flujo para el mapeo de procesos internos mediante IA en la pyme",
       "summary": "Incorporado diagrama SVG nativo «Mapeo operativo de procesos internos con asistencia local» en 2026-11-28-ia-cartografo-procesos-eficiencia-interna-pyme.json."
+    },
+    {
+      "date": "2026-12-10",
+      "id": "tech-h1-glossary-presupuesto-local-oficios",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Glosario de generación local de presupuestos y partes de trabajo para autónomos",
+      "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
     }
   ]
 }

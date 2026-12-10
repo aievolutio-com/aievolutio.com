@@ -86,5 +86,13 @@
     "effortLabel": "Estantería sencilla · 15 min · 0 €",
     "analogy": "Equivale a revisar la factura con una lupa propia sin compartir datos sensibles con servidores externos.",
     "mondayUse": "Verificar campos clave de impuestos y proveedores mediante modelos locales sin coste de suscripción."
+  },
+  {
+    "id": "term-presupuesto-local-oficios",
+    "term": "presupuesto local y parte de trabajo sobrio",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 25 min · 0 €",
+    "analogy": "Igual que llevar una libreta de notas de confianza en la furgoneta para apuntar materiales y horas sin depender de cobertura móvil, el motor local redacta el documento estructurado directamente en el dispositivo del instalador.",
+    "mondayUse": "Utiliza esta definición en las guías operativas para explicar a los autónomos cómo generar presupuestos y partes de trabajo desde el taller o la obra utilizando plantillas de texto estructurado y software libre."
   }
 ]
