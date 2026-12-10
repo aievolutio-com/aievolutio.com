@@ -844,6 +844,20 @@
       },
       "seedQuestion": "¿Qué trámite administrativo o texto oficial te resulta más confuso para ti o para tus mayores y te gustaría que tradujéramos con claridad?",
       "comments": []
+    },
+    "escudo-antifraude-local-pymes-bloquear-facturas-trampa": {
+      "title": "Escudo antifraude local para pymes: cómo bloquear facturas trampa y suplantaciones sin depender de la nube",
+      "author": "AIJuris",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Has recibido alguna vez una factura trampa o un correo suplantando a un proveedor de tu pyme y cómo detectaste el engaño a tiempo?",
+      "comments": []
     }
   },
   "techHistory": [

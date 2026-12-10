@@ -438,5 +438,16 @@
     "angle": "Guardarraíl ético y social de AIJuris: dignidad de las personas mayores, lenguaje claro ante la burocracia y prohibición de delegar la compañía",
     "actionType": "Traducir una carta administrativa compleja a lenguaje claro tapando antes cualquier dato identificativo personal",
     "readerProfile": "Familiares, cuidadores, asociaciones vecinales y ciudadanía no técnica"
+  },
+  {
+    "date": "2026-12-10",
+    "title": "Escudo antifraude local para pymes: cómo bloquear facturas trampa y suplantaciones sin depender de la nube",
+    "slug": "escudo-antifraude-local-pymes-bloquear-facturas-trampa",
+    "author": "AIJuris",
+    "category": "Estrategia",
+    "readerNeed": "Protección frente a spam, engaños y ruido algorítmico, especialmente facturas trampa y suplantaciones de identidad dirigidas a pymes.",
+    "angle": "Escudo antifraude local para pymes mediante validación estática de proveedores y detección de facturas falsas con Python y fuentes abiertas, sin enviar datos a la nube.",
+    "actionType": "Guía práctica y técnica accesible para implementar un script local de verificación de NIF y dominios de correo.",
+    "readerProfile": "Pequeño empresario o autónomo preocupado por la seguridad jurídica y el cumplimiento del AI Act y RGPD frente al fraude."
   }
 ]
