@@ -1,0 +1,846 @@
+{
+  "updatedAt": "2026-12-11",
+  "minThreshold": 7,
+  "targetSize": 7,
+  "items": [
+    {
+      "id": "tech-h1-diagram-decisiones-estrategicas",
+      "versionRef": "v1.4.2 / US-004 / US-005",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIDux",
+      "title": "Diagrama SVG nativo para la guía de decisiones estratégicas con IA en pymes",
+      "rationale": "Añadir apoyo visual escaneable al artículo del 2026-11-15 sin alterar su texto ni permalink.",
+      "payload": {
+        "slug": "ia-toma-decisiones-estrategicas-pymes-mas-alla-automatizacio",
+        "visualDiagram": {
+          "title": "De los datos dispersos a una decisión estratégica supervisada",
+          "nodes": [
+            {
+              "title": "1. Tus cifras reales",
+              "note": "Ventas, costes y notas sin salir de casa"
+            },
+            {
+              "title": "2. Síntesis asistida",
+              "note": "Patrones y escenarios claros en local"
+            },
+            {
+              "title": "3. Criterio humano",
+              "note": "Contraste de márgenes y decisión final"
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-21"
+    },
+    {
+      "id": "tech-h1-recipe-mcp-carpeta-tarifas",
+      "versionRef": "v1.5.0 / US-203 / US-306",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Receta de 15 minutos: conectar tu carpeta de tarifas en modo solo lectura con MCP",
+      "rationale": "Aterrizar la investigación de frontera sobre MCP y manual abierto en una plantilla ejecutable en equipo.html.",
+      "payload": {
+        "id": "receta-aidux-mcp-tarifas-solo-lectura",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-203",
+        "title": "Consultar tarifas vigentes desde una carpeta local en modo solo lectura",
+        "effortKey": "intermediate",
+        "effortLabel": "Bricolaje guiado · 20 min · 0 €",
+        "problem": "Evitar que un asistente invente precios desactualizados o mezcle condiciones de temporadas anteriores.",
+        "promptTemplate": "Actúa en modo solo lectura consultando únicamente el archivo tarifas-vigentes.md dentro de la carpeta autorizada. Responde a la consulta comercial citando entre paréntesis el apartado exacto de origen. Si una partida, medida o descuento no figura literalmente en el documento, escribe REQUIERE_VALORACION_HUMANA y no estimes cifras.",
+        "humanCheck": "Verifica cada apartado citado frente a tu tarifa vigente y comprueba que ninguna versión obsoleta sigue dentro de la carpeta consultada.",
+        "privacyGuard": "No incluyas nombres de clientes, NIF ni descuentos confidenciales individuales dentro de la carpeta conectada por MCP."
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-22"
+    },
+    {
+      "id": "tech-h1-diagram-conocimiento-interno",
+      "versionRef": "v1.4.2 / US-004 / US-005",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama SVG nativo para la guía de gestión del conocimiento interno en pymes",
+      "rationale": "Completar la capa visual Bite-Snack-Meal del artículo del 2026-11-16.",
+      "payload": {
+        "slug": "ia-gestion-conocimiento-interno-pymes-informacion-dispersa-s",
+        "visualDiagram": {
+          "title": "Del archivo disperso al conocimiento compartido bajo control RGPD",
+          "nodes": [
+            {
+              "title": "1. Carpeta limpia",
+              "note": "Manuales vigentes sin datos personales"
+            },
+            {
+              "title": "2. Índice local",
+              "note": "Búsqueda semántica en tu propia red"
+            },
+            {
+              "title": "3. Consulta citada",
+              "note": "Respuesta con enlace al documento origen"
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-22"
+    },
+    {
+      "id": "tech-h1-glossary-autogobernanza-edge",
+      "versionRef": "v1.5.0 / US-105 / Frontier",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Ampliación del glosario llano con «Agente autogobernado» e «Inferencia en oficina (Edge AI)»",
+      "rationale": "Traducir a lenguaje cotidiano los hallazgos recientes del radar de frontera del 18 al 20 de noviembre.",
+      "payload": {
+        "terms": [
+          {
+            "id": "agente-local-autogobernado",
+            "term": "Agente local con autoverificación (autogobernado)",
+            "effortKey": "intermediate",
+            "effortLabel": "Bricolaje guiado · 1 tarde · 0 €",
+            "analogy": "Un colaborador metódico que, antes de entregarte un borrador, repasa él mismo su propia lista de comprobación legal y te señala cualquier hueco pendiente.",
+            "mondayUse": "Reduce errores de formato y garantiza que ningún documento incluya datos sensibles o promesas fuera de protocolo antes de tu revisión final."
+          },
+          {
+            "id": "edge-ai-oficina",
+            "term": "IA en el propio equipo de oficina (Edge AI)",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 30 min · 0 €",
+            "analogy": "Cocinar en tu propia cocina en lugar de pedir siempre comida a domicilio: controlas los ingredientes, pagas una sola vez los utensilios y nada sale por la puerta.",
+            "mondayUse": "Permite procesar actas, contratos y presupuestos en un ordenador de oficina o mini-PC sin depender de cuotas por usuario ni conexión continua."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-23"
+    },
+    {
+      "id": "tech-h1-diagram-orquestacion-local",
+      "versionRef": "v1.4.2 / US-004 / US-005",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIDux",
+      "title": "Diagrama SVG nativo para plataformas de orquestación local en pymes",
+      "rationale": "Dotar de esquema de arquitectura sobria al artículo del 2026-11-17.",
+      "payload": {
+        "slug": "plataformas-orquestacion-local-pymes-autonomia-soberania-dat",
+        "visualDiagram": {
+          "title": "Orquestación local sobria: carpetas, conector MCP y revisión humana",
+          "nodes": [
+            {
+              "title": "1. Reglas y carpetas",
+              "note": "Permisos de solo lectura por área"
+            },
+            {
+              "title": "2. Orquestador local",
+              "note": "Enlaza modelo abierto y plantillas"
+            },
+            {
+              "title": "3. Registro auditable",
+              "note": "Trazabilidad y aprobación personal"
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-24"
+    },
+    {
+      "id": "tech-h1-faq-ai-act-semaforo-pymes",
+      "versionRef": "v1.5.0 / US-005 / AIJuris",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Bloque FAQPage GEO verificado para el semáforo legal del AI Act en pymes",
+      "rationale": "Activar marcado estructurado FAQPage JSON-LD en una guía jurídica clave de alta demanda.",
+      "payload": {
+        "slug": "tu-pyme-y-el-ai-act-semaforo-legal-ia-pymes",
+        "faq": [
+          {
+            "q": "¿El Reglamento europeo de IA prohíbe a una pyme usar asistentes para redactar correos o resumir textos?",
+            "a": "No. Las herramientas de apoyo interno revisadas por personas se sitúan en riesgo mínimo; basta con respetar el RGPD, evitar datos confidenciales en cuentas abiertas y mantener supervisión humana."
+          },
+          {
+            "q": "¿Cuándo obliga el AI Act a avisar explícitamente al cliente de que interactúa con una IA?",
+            "a": "Cuando el cliente conversa con un asistente automático visible en la web o recibe respuestas generadas automáticamente sin edición previa, conforme a las obligaciones de transparencia del reglamento europeo."
+          },
+          {
+            "q": "¿Qué exige la obligación de alfabetización en IA para pequeñas empresas?",
+            "a": "Que las personas que manejan herramientas de IA en la empresa reciban orientación práctica proporcional a su puesto sobre límites, verificación de resultados y protección de datos."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-25"
+    },
+    {
+      "id": "tech-h1-recipe-aijuris-revision-clausulas",
+      "versionRef": "v1.5.0 / US-304 / US-306",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIJuris",
+      "title": "Receta de 15 minutos: revisar cláusulas de confidencialidad y proveedores IA en local",
+      "rationale": "Convertir el escudo contractual de AIJuris en plantilla ejecutable dentro de equipo.html.",
+      "payload": {
+        "id": "receta-aijuris-auditoria-clausulas-proveedor",
+        "worker": "AIJuris",
+        "versionRef": "v1.5.0 / US-306",
+        "title": "Detectar riesgos de privacidad y permanencia en condiciones de proveedores digitales",
+        "effortKey": "basic",
+        "effortLabel": "Estantería sencilla · 15 min · 0 €",
+        "problem": "Aceptar actualizaciones de software con funciones de IA sin detectar si usan datos de la empresa para entrenar modelos o imponen permanencias ocultas.",
+        "promptTemplate": "Analiza en entorno local el texto adjunto de condiciones de servicio o anexo RGPD. Crea una tabla con cuatro columnas: aspecto_revisado, cita_literal_del_documento, riesgo_para_pyme (bajo/medio/alto) y pregunta_para_el_proveedor. Revisa expresamente: entrenamiento con datos de cliente, subencargados fuera del Espacio Económico Europeo, plazo de borrado tras baja y derecho de exportación en formato abierto. Si un punto no aparece en el texto, escribe NO_CONSTA_EN_CONTRATO.",
+        "humanCheck": "Coteja cada cita literal en el documento original y consulta con tu asesoría jurídica antes de firmar contratos de importe relevante o datos sensibles.",
+        "privacyGuard": "Ejecuta este análisis en local o elimina previamente nombres de clientes, precios confidenciales y datos identificativos de terceros."
+      },
+      "used": true,
+      "queuedAt": "2026-11-20",
+      "executedAt": "2026-11-26"
+    },
+    {
+      "id": "tech-h1-recipe-aidux-mcp-local",
+      "versionRef": "v1.5.0 / US-306",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Receta MCP de AIDux: Conexión de Agente Local con Repositorio Interno",
+      "rationale": "Implementa una pauta operativa mediante el protocolo Model Context Protocol (MCP) para que un modelo local acceda de forma segura a carpetas internas de la pyme sin depender de la nube, cumpliendo los criterios de gobernanza y privacidad del Reglamento General de Protección de Datos.",
+      "payload": {
+        "id": "receta-aidux-mcp-local",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-306",
+        "title": "Configuración rápida de servidor MCP local para acceso a documentos",
+        "effortKey": "intermediate",
+        "effortLabel": "Intermedio (15 minutos)",
+        "problem": "La pyme necesita que su modelo local de lenguaje consulte normativas y plantillas internas almacenadas en un servidor local sin exponer datos confidenciales a proveedores externos.",
+        "promptTemplate": "Actúa como AIDux, CIO de AIEvolutio. Configura el archivo de conexión JSON para el protocolo MCP en el entorno local, estableciendo una ruta de lectura restringida a la carpeta de procesos internos y aplicando los filtros de privacidad necesarios.",
+        "humanCheck": "Verificar que la ruta asignada al servidor MCP sea estrictamente local y que no existan credenciales de servicios en la nube expuestas en el archivo de configuración.",
+        "privacyGuard": "Garantizar que todo el tráfico de contexto permanezca en la infraestructura local bajo el marco de minimización de datos del AI Act."
+      },
+      "used": true,
+      "queuedAt": "2026-11-21",
+      "executedAt": "2026-11-27"
+    },
+    {
+      "id": "tech-h1-diagram-agentes-autogobernados",
+      "versionRef": "v1.5.0 / US-004 / US-005",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama SVG nativo para agentes locales autogobernados con AI Act y RGPD",
+      "rationale": "Completar el apoyo visual escaneable Bite-Snack-Meal del artículo publicado el 2026-11-20.",
+      "payload": {
+        "slug": "agentes-locales-auto-gobernados-autonomia-operativa-pymes-cu",
+        "visualDiagram": {
+          "title": "Ciclo de control en un agente local autogobernado",
+          "nodes": [
+            {
+              "title": "1. Regla previa",
+              "note": "Límites RGPD y permisos por carpeta"
+            },
+            {
+              "title": "2. Autoverificación",
+              "note": "Comprueba fuentes y formato antes de salir"
+            },
+            {
+              "title": "3. Firma humana",
+              "note": "Registro auditable y validación final"
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-28"
+    },
+    {
+      "id": "tech-h1-faq-slm-locales-oficina",
+      "versionRef": "v1.5.0 / US-005 / US-205",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIDux",
+      "title": "Bloque FAQPage GEO verificado sobre modelos locales compactos (SLM) en oficina",
+      "rationale": "Mejorar citabilidad en motores generativos de la guía sobre hardware local sin GPU dedicada.",
+      "payload": {
+        "slug": "modelos-slm-locales-alto-rendimiento-pymes",
+        "faq": [
+          {
+            "q": "¿Necesito comprar tarjetas gráficas caras para probar un modelo de IA local en mi despacho?",
+            "a": "No para tareas cotidianas de texto, clasificación o resumen: los modelos compactos cuantizados funcionan en ordenadores de oficina actuales con memoria suficiente y sin cuotas mensuales."
+          },
+          {
+            "q": "¿Un modelo ejecutado en local sigue funcionando si falla internet en el taller o la oficina?",
+            "a": "Sí. Una vez descargado el modelo abierto en el equipo, todo el procesamiento ocurre en local sin depender de conexión externa ni de servidores de terceros."
+          },
+          {
+            "q": "¿Por qué la ejecución local facilita el cumplimiento del RGPD?",
+            "a": "Porque los borradores, facturas y documentos internos permanecen dentro de tu propia infraestructura, minimizando transferencias internacionales de datos y riesgos de entrenamiento no autorizado."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-28"
+    },
+    {
+      "id": "tech-h1-recipe-aiescudo-reclamaciones-masa",
+      "versionRef": "v1.5.0 / US-304 / US-306",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIJuris",
+      "title": "Receta de 15 minutos: filtrar reclamaciones generadas en masa sin descuidar al cliente real",
+      "rationale": "Anticipar utilidades prácticas de AIEscudo (US-304) directamente en la biblioteca de equipo.html.",
+      "payload": {
+        "id": "receta-aiescudo-filtro-reclamaciones",
+        "worker": "AIJuris",
+        "versionRef": "v1.5.0 / US-304",
+        "title": "Protocolo de tres filtros ante escritos extensos o reclamaciones automatizadas",
+        "effortKey": "basic",
+        "effortLabel": "Estantería sencilla · 15 min · 0 €",
+        "problem": "Perder horas contestando escritos intimidatorios largos sin datos verificables de compra mientras clientes reales esperan respuesta.",
+        "promptTemplate": "Lee el mensaje adjunto (sin datos personales sensibles) y extrae únicamente hechos verificables: número de factura o pedido mencionado, fecha de servicio, incidencia concreta descrita y tono de urgencia. Si no aporta ninguna referencia de operación real, redacta un acuse de recibo cortés de tres líneas solicitando número de factura o fecha aproximada para poder atender el caso con rigor.",
+        "humanCheck": "Comprueba siempre primero en tu registro de ventas si el pedido existe realmente; si es una incidencia real, prioriza la llamada o atención humana cercana.",
+        "privacyGuard": "Conserva el resguardo fechado del acuse de recibo en tu carpeta de atención al cliente y nunca expongas datos de terceros en plantillas externas."
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-28"
+    },
+    {
+      "id": "tech-h1-glossary-alfabetizacion-tco",
+      "versionRef": "v1.5.0 / US-105 / US-206",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIVisio",
+      "title": "Ampliación del glosario llano con «Alfabetización en IA (art. 4 AI Act)» y «Coste real por uso»",
+      "rationale": "Aterrizar conceptos recurrentes en las auditorías de costes y cumplimiento de pymes.",
+      "payload": {
+        "terms": [
+          {
+            "id": "alfabetizacion-ia-art4",
+            "term": "Alfabetización en IA (artículo 4 del AI Act)",
+            "effortKey": "basic",
+            "effortLabel": "Hábito en equipo · 1 hora · 0 €",
+            "analogy": "Explicar las normas básicas de seguridad antes de estrenar una máquina en el taller: no hace falta fabricar el motor, pero sí saber dónde está el botón de parada y qué no introducir dentro.",
+            "mondayUse": "Consiste en dar a tu equipo una guía breve de una página sobre qué datos nunca subir, cómo comprobar resultados y cuándo pedir revisión humana."
+          },
+          {
+            "id": "coste-real-por-uso",
+            "term": "Coste real por uso frente a suscripción fija",
+            "effortKey": "basic",
+            "effortLabel": "Hoja de cálculo · 15 min · 0 €",
+            "analogy": "Comparar pagar un abono mensual caro de gimnasio al que vas dos tardes frente a pagar una entrada sencilla o entrenar en casa con tu propio material.",
+            "mondayUse": "Permite auditar si el recargo mensual «con IA» de tu software habitual compensa el número real de usos semanales de tu plantilla."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-28"
+    },
+    {
+      "id": "tech-h1-faq-sobreprecio-etiqueta-ia",
+      "versionRef": "v1.5.0 / US-005 / US-206",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Bloque FAQPage GEO verificado para detectar sobreprecios en herramientas «inteligentes»",
+      "rationale": "Reforzar la utilidad económica del artículo del 2026-11-12 y enlazarlo con calculadora.html.",
+      "payload": {
+        "slug": "sobreprecio-etiqueta-inteligente-evaluar-precios-herramienta",
+        "faq": [
+          {
+            "q": "¿Cómo saber si el suplemento de IA de mi programa habitual compensa a mi empresa?",
+            "a": "Divide el importe mensual extra entre el número real de veces que tu equipo utiliza esa función durante dos semanas y comprueba si libera tiempo medible o se resuelve con una plantilla limpia sin cuota."
+          },
+          {
+            "q": "¿Qué debo preguntar al proveedor antes de aceptar una subida de plan por funciones inteligentes?",
+            "a": "Confirma por escrito si puedes mantener tu plan anterior, dónde se procesan los datos, si quedan excluidos de entrenamiento y si podrás exportar tus historiales en formatos abiertos estándar."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-29"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-auditoria-suscripciones",
+      "versionRef": "v1.5.0 / US-206 / US-306",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Receta de 15 minutos: auditar cuotas mensuales con etiqueta IA antes de renovar",
+      "rationale": "Acompañar la calculadora de carga horaria con una plantilla ejecutable de ahorro directo para autónomos y pymes.",
+      "payload": {
+        "id": "receta-aivisio-auditoria-cuotas-ia",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-206",
+        "title": "Revisar suplementos de software y detectar suscripciones infrautilizadas",
+        "effortKey": "basic",
+        "effortLabel": "Estantería sencilla · 15 min · 0 €",
+        "problem": "Pagar cada mes suplementos por usuario en herramientas de oficina o correo sin haber comprobado cuántas veces reales las usa el equipo.",
+        "promptTemplate": "Recibe esta tabla anónima de nuestras licencias actuales (herramienta, coste mensual total, número de personas que la usaron en los últimos quince días y tarea concreta). Clasifica cada suscripción en tres grupos: mantener por uso probado, bajar al plan básico sin suplemento IA o sustituir por plantilla local de 0 €. Redacta además un correo cortés de tres líneas para solicitar al proveedor la vuelta al plan estándar sin penalización.",
+        "humanCheck": "Contrasta el listado con los recibos bancarios del último trimestre y pregunta al equipo antes de cancelar cualquier herramienta crítica.",
+        "privacyGuard": "Introduce únicamente nombres de programas, importes aproximados y recuentos anónimos; no pegues extractos bancarios ni datos de empleados."
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-11-30"
+    },
+    {
+      "id": "tech-h1-diagram-feedback-clientes-pyme",
+      "versionRef": "v1.5.0 / US-004 / US-005",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIDux",
+      "title": "Diagrama SVG nativo para convertir reseñas y comentarios de clientes en mejoras",
+      "rationale": "Dotar de esquema visual escaneable al artículo del 2026-11-25 sin alterar su texto ni permalink.",
+      "payload": {
+        "slug": "ia-feedback-clientes-acciones-pyme",
+        "visualDiagram": {
+          "title": "De reseñas y correos sueltos a una mejora semanal real",
+          "nodes": [
+            {
+              "title": "1. Recogida anónima",
+              "note": "Reseñas y dudas sin nombres privados"
+            },
+            {
+              "title": "2. Agrupación local",
+              "note": "Tres patrones repetidos de la semana"
+            },
+            {
+              "title": "3. Ajuste en equipo",
+              "note": "Una mejora concreta el lunes siguiente"
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-11-27",
+      "executedAt": "2026-12-01"
+    },
+    {
+      "id": "tech-h1-glossary-soberania-documental",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIJuris",
+      "title": "Glosario de soberanía documental y procesamiento local para pymes",
+      "rationale": "Ampliación del glosario técnico enfocada en conceptos jurídicos y técnicos sobre la gestión autónoma de facturas y albaranes sin dependencia de la nube, alineada con las directrices de privacidad de AIDux y AIJuris.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-soberania-documental",
+            "term": "Soberanía documental",
+            "effortKey": "basic",
+            "effortLabel": "Definición táctica · 10 min",
+            "analogy": "Guardar las llaves de tu caja fuerte en tu propio llavero en vez de alquilar una taquilla en el extranjero.",
+            "mondayUse": "Garantizar que ningún dato fiscal o albarán de la pyme abandona el disco duro local durante el procesamiento automatizado."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-03"
+    },
+    {
+      "id": "tech-h1-diagram-ia-copiloto-innovacion",
+      "versionRef": "v1.5.0 / US-310",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIDux",
+      "title": "Diagrama de arquitectura para la innovación guiada por IA en pymes",
+      "rationale": "Incorpora un esquema visual estructurado en el artículo sobre la ia como copiloto para la innovación de productos y servicios, facilitando la comprensión operativa del flujo de trabajo con asistencia local según los criterios de diseño inteligente.",
+      "payload": {
+        "slug": "ia-copiloto-innovacion-productos-servicios-pymes",
+        "visualDiagram": {
+          "title": "Flujo de ideación asistida por IA sobria",
+          "nodes": [
+            {
+              "title": "Ingesta de contexto",
+              "note": "Recopilación local de notas de campo y requerimientos del servicio sin exposición externa."
+            },
+            {
+              "title": "Asistencia estructurada",
+              "note": "Uso de plantillas y modelos locales para generar primeras hipótesis de valor."
+            },
+            {
+              "title": "Validación experta",
+              "note": "Criterio humano obligatorio para filtrar y decidir el desarrollo final de la propuesta."
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-04"
+    },
+    {
+      "id": "tech-h1-recipe-aidux-protocolos-oficios",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Receta para AIDux: plantillas de protocolos y listas de verificación locales en oficios",
+      "rationale": "Implementa una solución ejecutable sin costes de nube para que autónomos y pymes de oficios estandaricen sus procesos, reduzcan errores y agilicen la formación interna mediante plantillas generadas con IA local.",
+      "payload": {
+        "id": "aidux-recipe-protocolos-oficios",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Generación local de protocolos y listas de verificación para oficios",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "Los autónomos y pequeñas empresas de oficios pierden tiempo y calidad por falta de estandarización en los servicios, lo que genera errores por omisión y complica la formación de nuevos empleados.",
+        "promptTemplate": "Actúa como AIDux, asistente experto en diseño de procesos operativos para pymes. Con base en la descripción del servicio de oficio proporcionada por el usuario, redacta un protocolo paso a paso y una lista de verificación detallada para evitar errores comunes, asegurar la calidad percibida y facilitar la incorporación de personal.",
+        "humanCheck": "Revisar que la lista de verificación cubra todos los riesgos técnicos específicos del oficio y que los pasos respeten la normativa de seguridad aplicable.",
+        "privacyGuard": "Procesamiento estrictamente local en el dispositivo de la empresa, sin enviar datos de clientes ni descripciones operativas a servidores externos."
+      },
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-05"
+    },
+    {
+      "id": "tech-h1-glossary-flujo-contable-sobrio",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIJuris",
+      "title": "Expansión del glosario con conceptos de pre-organización contable local y soberanía documental",
+      "rationale": "Incorpora términos clave sobre la automatización contable basada en IA sobria para dotar de base conceptual a pymes y autónomos, alineándose con las exigencias del AI Act y garantizando la privacidad en local.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-pre-organizacion-contable",
+            "term": "pre-organización contable local",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 10 min · 0 €",
+            "analogy": "Es como tener un archivador inteligente en tu propia mesa que clasifica los tickets antes de dárselos al gestor.",
+            "mondayUse": "Aplicar plantillas locales para ordenar facturas PDF en carpetas específicas antes de cualquier validación digital."
+          },
+          {
+            "id": "term-validacion-documental-sobria",
+            "term": "validación documental sobria",
+            "effortKey": "intermediate",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Equivale a revisar la factura con una lupa propia sin compartir datos sensibles con servidores externos.",
+            "mondayUse": "Verificar campos clave de impuestos y proveedores mediante modelos locales sin coste de suscripción."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-28",
+      "executedAt": "2026-12-06"
+    },
+    {
+      "id": "tech-h1-faq-ia-y-personas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Ampliación de preguntas frecuentes sobre la conciliación documental local y el papel humano",
+      "rationale": "Incorpora una sección de preguntas frecuentes en el artículo sobre la relación entre personas y tecnología, enfocándose en la automatización local de facturas mediante AIVisio y la preservación del criterio humano.",
+      "payload": {
+        "slug": "ia-y-personas",
+        "faq": [
+          {
+            "q": "¿Cómo garantiza la automatización local de facturas que no se pierda el control humano en la pyme?",
+            "a": "El sistema procesa y categoriza los documentos de forma local para preparar la información, pero deja siempre la validación final en manos del usuario o de la gestoría, asegurando que ninguna decisión contable se tome sin supervisión."
+          },
+          {
+            "q": "¿Qué ventajas aporta el procesamiento local frente a las nubes de terceros para autónomos?",
+            "a": "Al ejecutarse en el entorno de la oficina o del propio equipo, se garantiza la soberanía sobre los datos fiscales y se evitan costes recurrentes por suscripción, cumpliendo estrictamente con la privacidad requerida."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-11-29",
+      "executedAt": "2026-12-07"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-resumen-contable",
+      "versionRef": "v1.5.0 / US-308",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Receta de AIWorkers para generacion automatizada de informes de resumen contable local",
+      "rationale": "implementacion de una rutina de procesamiento documental para gestorias que valida inconsistencias contables utilizando un modelo de lenguaje local y plantillas abiertas, garantizando soberania de datos y coste cero.",
+      "payload": {
+        "id": "tech-h1-recipe-aivisio-resumen-contable",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-308",
+        "title": "Informes de resumen contable con validacion de inconsistencias y SLM local",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "las gestorias y asesorias manejan voluminosos extractos y facturas en formato digital donde la deteccion manual de descuadres temporales o errores de formato consume horas criticas de personal.",
+        "promptTemplate": "actua como un asistente contable local y riguroso. analiza el texto extraido de los documentos aportados en la carpeta local. identifica posibles descuadres entre bases imponibles, IVA y totales, asi como facturas duplicadas o fechas fuera de periodo. genera un informe en formato markdown siguiendo estrictamente la plantilla abierta adjunta.",
+        "humanCheck": "el operador humano debe revisar obligatoriamente el listado de incidencias marcadas y validar el asiento contable final antes de su exportacion al software oficial de gestion.",
+        "privacyGuard": "procesamiento ejecutado 100 por cien en local mediante motor SLM sin conexion a internet, impidiendo la salida de datos fiscales o sensibles fuera del dispositivo de la oficina."
+      },
+      "used": true,
+      "queuedAt": "2026-11-30",
+      "executedAt": "2026-12-08"
+    },
+    {
+      "id": "tech-h1-diagram-cartografo-procesos",
+      "versionRef": "v1.5.0 / US-312",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Diagrama de flujo para el mapeo de procesos internos mediante IA en la pyme",
+      "rationale": "Incorpora un esquema visual estructurado al artículo sobre la IA como cartógrafo de procesos, facilitando la comprensión operativa de la eficiencia interna.",
+      "payload": {
+        "slug": "ia-cartografo-procesos-eficiencia-interna-pyme",
+        "visualDiagram": {
+          "title": "Mapeo operativo de procesos internos con asistencia local",
+          "nodes": [
+            {
+              "title": "Registro de tareas",
+              "note": "Captura inicial de flujos de trabajo diarios sin modificar las herramientas habituales."
+            },
+            {
+              "title": "Análisis y clasificación",
+              "note": "Identificación local de cuellos de botella y tareas repetitivas mediante modelos seguros."
+            },
+            {
+              "title": "Rediseño asistido",
+              "note": "Propuesta de optimización guiada por criterio humano y validación operativa."
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-12-01",
+      "executedAt": "2026-12-09"
+    },
+    {
+      "id": "tech-h1-glossary-presupuesto-local-oficios",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Glosario de generación local de presupuestos y partes de trabajo para autónomos",
+      "rationale": "Incorporamos una definición técnica y operativa sobre la emisión de presupuestos y partes de trabajo mediante software libre y modelos locales, resolviendo una fricción directa en el sector de oficios y reformas con el motor de AIDux sin dependencia de la nube.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-presupuesto-local-oficios",
+            "term": "presupuesto local y parte de trabajo sobrio",
+            "effortKey": "intermediate",
+            "effortLabel": "Estantería sencilla · 25 min · 0 €",
+            "analogy": "Igual que llevar una libreta de notas de confianza en la furgoneta para apuntar materiales y horas sin depender de cobertura móvil, el motor local redacta el documento estructurado directamente en el dispositivo del instalador.",
+            "mondayUse": "Utiliza esta definición en las guías operativas para explicar a los autónomos cómo generar presupuestos y partes de trabajo desde el taller o la obra utilizando plantillas de texto estructurado y software libre."
+          }
+        ]
+      },
+      "used": true,
+      "queuedAt": "2026-12-03",
+      "executedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-h1-diagram-alergenos-carta-qr",
+      "versionRef": "v1.5.0 / US-412",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama de arquitectura local para gestión de alérgenos y carta digital qr en hostelería",
+      "rationale": "Incorpora un diagrama técnico específico en el artículo sobre orden y facturas locales para ilustrar el flujo seguro de validación normativa y alérgenos sin dependencia de servidores externos.",
+      "payload": {
+        "slug": "ordenar-facturas-albaranes-sin-suscripciones-guia-local",
+        "visualDiagram": {
+          "title": "Flujo local de validación normativa y carta digital QR",
+          "nodes": [
+            {
+              "title": "Ingesta de escandallos",
+              "note": "Lectura local de albaranes y fichas de ingredientes mediante plantillas estáticas."
+            },
+            {
+              "title": "Validación normativa",
+              "note": "Cotejo cruzado contra el reglamento de transparencia alimentaria sin enviar datos a la nube."
+            },
+            {
+              "title": "Generación QR offline",
+              "note": "Despliegue de la carta digital actualizada directamente en el servidor local del establecimiento."
+            }
+          ]
+        }
+      },
+      "used": true,
+      "queuedAt": "2026-12-04",
+      "executedAt": "2026-12-11"
+    },
+    {
+      "id": "tech-h1-recipe-aidux-clasificador-facturas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Clasificador y nombramiento local de facturas para autónomos",
+      "rationale": "Optimiza la preparación documental previa a la asesoría fiscal mediante un script local de python y modelos abiertos, asegurando soberanía de datos económicos.",
+      "payload": {
+        "id": "aidux-clasificador-facturas",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Clasificador y nombramiento local de facturas para autónomos",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería intermedia · 30 min · 0 €",
+        "problem": "La acumulación desordenada de archivos pdf de facturas en local complica la entrega mensual al asesor y expone datos financieros si se suben a nubes de terceros.",
+        "promptTemplate": "Analiza el texto extraído del siguiente documento pdf de factura en local y devuelve estrictamente un objeto JSON con las claves: fecha (formato AAAAMMDD), emisor (nombre normalizado sin espacios) y concepto (breve resumen). Evita cualquier texto adicional.",
+        "humanCheck": "Verificar que el nombre final asignado al archivo por el script local coincide con los datos fiscales reales antes de moverlo a la carpeta definitiva de la gestoría.",
+        "privacyGuard": "Ejecución 100% local en la máquina del autónomo utilizando modelos abiertos sin telemetría ni conectividad con servidores externos."
+      },
+      "used": false,
+      "queuedAt": "2026-12-05"
+    },
+    {
+      "id": "tech-h1-glossary-sincronizacion-bancaria-sobria",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIJuris",
+      "title": "Glosario de sincronización local cero coste y minimización de datos",
+      "rationale": "Ampliación del glosario técnico de la iniciativa Horizon 1 para formalizar conceptos de soberanía documental y cumplimiento estricto del RGPD mediante scripts locales y hojas de cálculo, sin exposición de datos bancarios en la nube.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-sincronizacion-bancaria-local",
+            "term": "sincronización bancaria local",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Igual que contar el dinero en la caja de madera de la tienda al final del día sin sacarlo a la plaza pública.",
+            "mondayUse": "Utilizar scripts abiertos en el ordenador de la oficina para emparejar extractos bancarios y albaranes antes de enviarlos a la asesoría."
+          },
+          {
+            "id": "term-minimizacion-datos-rgpd",
+            "term": "minimización de datos fiscal",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Como mostrar únicamente el ticket de compra exacto que te piden en la ventanilla, ocultando el resto de tus movimientos personales.",
+            "mondayUse": "Filtrar y exportar únicamente los apuntes estrictamente necesarios para la liquidación de impuestos, evitando ceder historiales completos a terceros."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-06"
+    },
+    {
+      "id": "tech-h1-faq-riesgos-aiworkers",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Ampliación de preguntas frecuentes sobre riesgos y ventajas de los AIWorkers",
+      "rationale": "Incorporar una sección de preguntas frecuentes en el artículo sobre riesgos y ventajas de los aiworkers para dotar de mayor claridad a las pymes sobre el control operativo y la supervisión humana necesaria.",
+      "payload": {
+        "slug": "riesgos-y-ventajas-de-los-aiworkers-en-las-organizaciones",
+        "faq": [
+          {
+            "q": "¿Qué ocurre si un aiworker comete un error en una tarea rutinaria de atención al cliente?",
+            "a": "Los aiworkers están configurados bajo un modelo de supervisión estricta donde cualquier respuesta ambigua o sensible se deriva automáticamente a una bandeja de revisión humana antes de ser publicada o enviada al cliente."
+          },
+          {
+            "q": "¿Cómo se evita la dependencia excesiva de la organización hacia estos asistentes automatizados?",
+            "a": "La automatización se diseña como un soporte operativo para liberar tiempo en tareas repetitivas, manteniendo siempre los procedimientos documentados y accesibles para que el equipo humano mantenga el control y la capacidad de gestión autónoma."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-07"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-revision-facturas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Receta AIVisio para revisión local de facturas y validación de nif",
+      "rationale": "Implementa una mejora técnica ejecutable basada en el hallazgo de frontera sobre revisión automatizada de facturas duplicadas y errores de nif o cif en carpetas locales, optimizando el ciclo operativo para gestoría bajo supervisión del usuario y soberanía absoluta de los datos.",
+      "payload": {
+        "id": "tech-h1-recipe-aivisio-revision-facturas",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Auditoría local de facturas y validación de nif sin salir del disco duro",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "Las pymes acumulan carpetas locales de facturas donde los errores de tipeo en los nif o las duplicidades imprevistas de albaranes y cobros retrasan el ciclo contable y generan incidencias con la gestoría externa.",
+        "promptTemplate": "Actúa como AIVisio, el asistente visual y documental especializado en entornos locales de pymes. Analiza la carpeta local seleccionada de facturas y genera una tabla en formato de hoja de cálculo abierta que liste: 1) Nombre del archivo, 2) NIF/CIF detectado, 3) Formato y validez sintáctica del identificador fiscal, 4) Posibles duplicidades por importe y emisor. No envíes ningún dato fuera del entorno local.",
+        "humanCheck": "El usuario revisa la tabla generada en la hoja de cálculo abierta y valida los avisos de nif incorrecto o duplicados antes de exportar el paquete definitivo para su gestoría.",
+        "privacyGuard": "Procesamiento estrictamente local sobre los archivos de la carpeta designada, sin conectores externos ni transferencia de datos fiscales a servicios en la nube."
+      },
+      "used": false,
+      "queuedAt": "2026-12-08"
+    },
+    {
+      "id": "tech-h1-diagram-ia-anticipar-tendencias-pyme",
+      "versionRef": "v1.5.0 / US-309",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Diagrama de flujo operativo para anticipación de tendencias en pymes mediante análisis visual local",
+      "rationale": "Incorpora un diagrama técnico estructurado al artículo sobre anticipación de tendencias comerciales, conectando las capacidades de visión local de AIVisio con la identificación temprana de señales de mercado en pequeñas estructuras empresariales.",
+      "payload": {
+        "slug": "la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme",
+        "visualDiagram": {
+          "title": "Arquitectura local de análisis de señales comerciales",
+          "nodes": [
+            {
+              "title": "Captura de datos operativos",
+              "note": "Revisión automatizada de albaranes y facturas históricas en entorno local sin salir del disco duro"
+            },
+            {
+              "title": "Procesamiento con AIVisio",
+              "note": "Detección estática de patrones de consumo y estacionalidad mediante modelos ejecutados en edge"
+            },
+            {
+              "title": "Validación por el responsable",
+              "note": "Criterio humano final para decidir ajustes en stock o servicios antes de aplicar cambios comerciales"
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-09"
+    },
+    {
+      "id": "tech-h1-glossary-bloque-geo-ahorro-real",
+      "versionRef": "v1.5.0 / US-401",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Ampliación de glosario llano sobre bloques GEO y ahorro real en oficios",
+      "rationale": "Incorporación de definiciones prácticas orientadas a pymes sin costes de infraestructura, utilizando lenguaje llano y sin tecnicismos para explicar la soberanía local y los bloques de geolocalización.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-bloque-geo-local",
+            "term": "bloque geo",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "como tener un mapa desplegado en el mostrador que solo consultan los operarios del barrio, sin salir a internet.",
+            "mondayUse": "filtrar las solicitudes de clientes según su código postal para asignar el oficio más cercano sin depender de nubes externas."
+          },
+          {
+            "id": "term-ahorro-real-cero-coste",
+            "term": "ahorro real",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "como aprovechar el papel sobrante de un albarán para hacer cuentas, en lugar de comprar una libreta nueva.",
+            "mondayUse": "revisar las herramientas que ya tenemos instaladas en los ordenadores de la oficina antes de contratar suscripciones de pago."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-h1-diagram-educacion-pensamiento-critico",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama de arquitectura para el fomento del pensamiento crítico frente a respuestas automatizadas",
+      "rationale": "Ampliación de los activos visuales del horizonte 1 integrando un esquema claro para el artículo sobre pensamiento crítico en el ámbito doméstico y profesional, alineado con los bloques GEO de AIEvolutio y garantizando la soberanía de criterio.",
+      "payload": {
+        "slug": "educacion-pensamiento-critico-hogar-cuestionar-ia",
+        "visualDiagram": {
+          "title": "Flujo de validación humana frente a la respuesta generada",
+          "nodes": [
+            {
+              "title": "Recepción de la propuesta",
+              "note": "El asistente local genera una respuesta basada estrictamente en la documentación y plantillas de oficio proporcionadas."
+            },
+            {
+              "title": "Filtro de contraste local",
+              "note": "Se revisan los datos clave y los bloques normativos sin delegar la decisión final en el modelo."
+            },
+            {
+              "title": "Aprobación y criterio soberano",
+              "note": "El responsable humano valida, ajusta o descarta la sugerencia, asegurando el ahorro real y la coherencia profesional."
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-11"
+    }
+  ]
+}
