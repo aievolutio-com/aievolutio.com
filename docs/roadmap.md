@@ -184,22 +184,22 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 ### 5.2. Mejoras técnicas del roadmap ejecutadas autónomamente (Commit #1 diario)
 
-| Fecha      | ID de paso técnico                               | Referencia del roadmap   | Mejora verificable aplicada en producción                                                                                                                      |
-| :--------- | :----------------------------------------------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-11-30 | `tech-h1-recipe-aivisio-auditoria-suscripciones` | v1.5.0 / US-206 / US-306 | Añadida nueva receta operativa «Revisar suplementos de software y detectar suscripciones infrautilizadas» (AIVisio) a equipo.html#recetas-aiworkers.           |
-| 2026-12-01 | `tech-h1-diagram-feedback-clientes-pyme`         | v1.5.0 / US-004 / US-005 | Incorporado diagrama SVG nativo «De reseñas y correos sueltos a una mejora semanal real» en 2026-11-25-ia-feedback-clientes-acciones-pyme.json.                |
-| 2026-12-03 | `tech-h1-glossary-soberania-documental`          | v1.5.0 / US-307          | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                        |
-| 2026-12-04 | `tech-h1-diagram-ia-copiloto-innovacion`         | v1.5.0 / US-310          | Incorporado diagrama SVG nativo «Flujo de ideación asistida por IA sobria» en 2026-11-21-ia-copiloto-innovacion-productos-servicios-pymes.json.                |
-| 2026-12-05 | `tech-h1-recipe-aidux-protocolos-oficios`        | v1.5.0 / US-307          | Añadida nueva receta operativa «Generación local de protocolos y listas de verificación para oficios» (AIDux) a equipo.html#recetas-aiworkers.                 |
-| 2026-12-06 | `tech-h1-glossary-flujo-contable-sobrio`         | v1.5.0 / US-307          | Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                        |
-| 2026-12-07 | `tech-h1-faq-ia-y-personas`                      | v1.5.0 / US-307          | Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-08-02-ia-y-personas.json.                                                                  |
-| 2026-12-08 | `tech-h1-recipe-aivisio-resumen-contable`        | v1.5.0 / US-308          | Añadida nueva receta operativa «Informes de resumen contable con validacion de inconsistencias y SLM local» (AIVisio) a equipo.html#recetas-aiworkers.         |
-| 2026-12-09 | `tech-h1-diagram-cartografo-procesos`            | v1.5.0 / US-312          | Incorporado diagrama SVG nativo «Mapeo operativo de procesos internos con asistencia local» en 2026-11-28-ia-cartografo-procesos-eficiencia-interna-pyme.json. |
-| 2026-12-10 | `tech-h1-glossary-presupuesto-local-oficios`     | v1.5.0 / US-307          | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                        |
+| Fecha      | ID de paso técnico                           | Referencia del roadmap   | Mejora verificable aplicada en producción                                                                                                                            |
+| :--------- | :------------------------------------------- | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-01 | `tech-h1-diagram-feedback-clientes-pyme`     | v1.5.0 / US-004 / US-005 | Incorporado diagrama SVG nativo «De reseñas y correos sueltos a una mejora semanal real» en 2026-11-25-ia-feedback-clientes-acciones-pyme.json.                      |
+| 2026-12-03 | `tech-h1-glossary-soberania-documental`      | v1.5.0 / US-307          | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                              |
+| 2026-12-04 | `tech-h1-diagram-ia-copiloto-innovacion`     | v1.5.0 / US-310          | Incorporado diagrama SVG nativo «Flujo de ideación asistida por IA sobria» en 2026-11-21-ia-copiloto-innovacion-productos-servicios-pymes.json.                      |
+| 2026-12-05 | `tech-h1-recipe-aidux-protocolos-oficios`    | v1.5.0 / US-307          | Añadida nueva receta operativa «Generación local de protocolos y listas de verificación para oficios» (AIDux) a equipo.html#recetas-aiworkers.                       |
+| 2026-12-06 | `tech-h1-glossary-flujo-contable-sobrio`     | v1.5.0 / US-307          | Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                              |
+| 2026-12-07 | `tech-h1-faq-ia-y-personas`                  | v1.5.0 / US-307          | Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-08-02-ia-y-personas.json.                                                                        |
+| 2026-12-08 | `tech-h1-recipe-aivisio-resumen-contable`    | v1.5.0 / US-308          | Añadida nueva receta operativa «Informes de resumen contable con validacion de inconsistencias y SLM local» (AIVisio) a equipo.html#recetas-aiworkers.               |
+| 2026-12-09 | `tech-h1-diagram-cartografo-procesos`        | v1.5.0 / US-312          | Incorporado diagrama SVG nativo «Mapeo operativo de procesos internos con asistencia local» en 2026-11-28-ia-cartografo-procesos-eficiencia-interna-pyme.json.       |
+| 2026-12-10 | `tech-h1-glossary-presupuesto-local-oficios` | v1.5.0 / US-307          | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                              |
+| 2026-12-11 | `tech-h1-diagram-alergenos-carta-qr`         | v1.5.0 / US-412          | Incorporado diagrama SVG nativo «Flujo local de validación normativa y carta digital QR» en 2026-12-03-ordenar-facturas-albaranes-sin-suscripciones-guia-local.json. |
 
 ### 5.3. Colas regenerativas activas y gobierno SPM para revisión semanal (objetivo >= 7 técnico y >= 7 editorial)
 
-- **Equilibrio SPM (últimos 14 artículos):** Grow **50%** (obj. 45%) · Transform **29%** (obj. 25%) · Modernize **14%** (obj. 15%) · Compliance/AIJuris **7%** (tope 15%).
+- **Equilibrio SPM (últimos 14 artículos):** Grow **43%** (obj. 45%) · Transform **29%** (obj. 25%) · Modernize **14%** (obj. 15%) · Compliance/AIJuris **14%** (tope 15%).
 - **Cola técnica activa (`content/tech-buffer.json`):** **7/7** mejoras ejecutables listas (máx. 2 del mismo tipo, reposición inmediata).
 - **Cola editorial activa (`content/editorial-buffer.json`):** **7/7** artículos verificados listos (Anti-Slop + Jurado Pyme `F >= 0.80`, reposición inmediata).
 
@@ -207,13 +207,13 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 | #   | ID                                                | Referencia      | Agente      | Mejora técnica preparada                                                                            |
 | :-- | :------------------------------------------------ | :-------------- | :---------- | :-------------------------------------------------------------------------------------------------- |
-| 1   | `tech-h1-diagram-alergenos-carta-qr`              | v1.5.0 / US-412 | **AIJuris** | Diagrama de arquitectura local para gestión de alérgenos y carta digital qr en hostelería           |
-| 2   | `tech-h1-recipe-aidux-clasificador-facturas`      | v1.5.0 / US-307 | **AIDux**   | Clasificador y nombramiento local de facturas para autónomos                                        |
-| 3   | `tech-h1-glossary-sincronizacion-bancaria-sobria` | v1.5.0 / US-307 | **AIJuris** | Glosario de sincronización local cero coste y minimización de datos                                 |
-| 4   | `tech-h1-faq-riesgos-aiworkers`                   | v1.5.0 / US-307 | **AIVisio** | Ampliación de preguntas frecuentes sobre riesgos y ventajas de los AIWorkers                        |
-| 5   | `tech-h1-recipe-aivisio-revision-facturas`        | v1.5.0 / US-307 | **AIVisio** | Receta AIVisio para revisión local de facturas y validación de nif                                  |
-| 6   | `tech-h1-diagram-ia-anticipar-tendencias-pyme`    | v1.5.0 / US-309 | **AIVisio** | Diagrama de flujo operativo para anticipación de tendencias en pymes mediante análisis visual local |
-| 7   | `tech-h1-glossary-bloque-geo-ahorro-real`         | v1.5.0 / US-401 | **AIDux**   | Ampliación de glosario llano sobre bloques GEO y ahorro real en oficios                             |
+| 1   | `tech-h1-recipe-aidux-clasificador-facturas`      | v1.5.0 / US-307 | **AIDux**   | Clasificador y nombramiento local de facturas para autónomos                                        |
+| 2   | `tech-h1-glossary-sincronizacion-bancaria-sobria` | v1.5.0 / US-307 | **AIJuris** | Glosario de sincronización local cero coste y minimización de datos                                 |
+| 3   | `tech-h1-faq-riesgos-aiworkers`                   | v1.5.0 / US-307 | **AIVisio** | Ampliación de preguntas frecuentes sobre riesgos y ventajas de los AIWorkers                        |
+| 4   | `tech-h1-recipe-aivisio-revision-facturas`        | v1.5.0 / US-307 | **AIVisio** | Receta AIVisio para revisión local de facturas y validación de nif                                  |
+| 5   | `tech-h1-diagram-ia-anticipar-tendencias-pyme`    | v1.5.0 / US-309 | **AIVisio** | Diagrama de flujo operativo para anticipación de tendencias en pymes mediante análisis visual local |
+| 6   | `tech-h1-glossary-bloque-geo-ahorro-real`         | v1.5.0 / US-401 | **AIDux**   | Ampliación de glosario llano sobre bloques GEO y ahorro real en oficios                             |
+| 7   | `tech-h1-diagram-educacion-pensamiento-critico`   | v1.5.0 / US-307 | **AIJuris** | Diagrama de arquitectura para el fomento del pensamiento crítico frente a respuestas automatizadas  |
 
 #### Próximos artículos editoriales en cola
 

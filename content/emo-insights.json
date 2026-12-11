@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -42,7 +42,8 @@
     "tech-h1-faq-ia-y-personas",
     "tech-h1-recipe-aivisio-resumen-contable",
     "tech-h1-diagram-cartografo-procesos",
-    "tech-h1-glossary-presupuesto-local-oficios"
+    "tech-h1-glossary-presupuesto-local-oficios",
+    "tech-h1-diagram-alergenos-carta-qr"
   ],
   "frontierLog": [
     {
@@ -1063,6 +1064,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Glosario de generación local de presupuestos y partes de trabajo para autónomos",
       "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
+    },
+    {
+      "date": "2026-12-11",
+      "id": "tech-h1-diagram-alergenos-carta-qr",
+      "versionRef": "v1.5.0 / US-412",
+      "title": "Diagrama de arquitectura local para gestión de alérgenos y carta digital qr en hostelería",
+      "summary": "Incorporado diagrama SVG nativo «Flujo local de validación normativa y carta digital QR» en 2026-12-03-ordenar-facturas-albaranes-sin-suscripciones-guia-local.json."
     }
   ]
 }

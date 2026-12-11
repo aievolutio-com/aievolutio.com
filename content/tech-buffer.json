@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -651,8 +651,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-12-04"
+      "used": true,
+      "queuedAt": "2026-12-04",
+      "executedAt": "2026-12-11"
     },
     {
       "id": "tech-h1-recipe-aidux-clasificador-facturas",
@@ -810,6 +811,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-10"
+    },
+    {
+      "id": "tech-h1-diagram-educacion-pensamiento-critico",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama de arquitectura para el fomento del pensamiento crítico frente a respuestas automatizadas",
+      "rationale": "Ampliación de los activos visuales del horizonte 1 integrando un esquema claro para el artículo sobre pensamiento crítico en el ámbito doméstico y profesional, alineado con los bloques GEO de AIEvolutio y garantizando la soberanía de criterio.",
+      "payload": {
+        "slug": "educacion-pensamiento-critico-hogar-cuestionar-ia",
+        "visualDiagram": {
+          "title": "Flujo de validación humana frente a la respuesta generada",
+          "nodes": [
+            {
+              "title": "Recepción de la propuesta",
+              "note": "El asistente local genera una respuesta basada estrictamente en la documentación y plantillas de oficio proporcionadas."
+            },
+            {
+              "title": "Filtro de contraste local",
+              "note": "Se revisan los datos clave y los bloques normativos sin delegar la decisión final en el modelo."
+            },
+            {
+              "title": "Aprobación y criterio soberano",
+              "note": "El responsable humano valida, ajusta o descarta la sugerencia, asegurando el ahorro real y la coherencia profesional."
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-11"
     }
   ]
 }

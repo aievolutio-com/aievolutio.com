@@ -408,6 +408,23 @@
           "spmCell": "modernize",
           "fitnessScore": 0.942,
           "date": "2026-12-03",
+          "visualDiagram": {
+            "title": "Flujo local de validación normativa y carta digital QR",
+            "nodes": [
+              {
+                "title": "Ingesta de escandallos",
+                "note": "Lectura local de albaranes y fichas de ingredientes mediante plantillas estáticas."
+              },
+              {
+                "title": "Validación normativa",
+                "note": "Cotejo cruzado contra el reglamento de transparencia alimentaria sin enviar datos a la nube."
+              },
+              {
+                "title": "Generación QR offline",
+                "note": "Despliegue de la carta digital actualizada directamente en el servidor local del establecimiento."
+              }
+            ]
+          },
           "type": "post"
         },
         {
