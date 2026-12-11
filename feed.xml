@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Thu, 10 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El mostrador seguro: cómo cazar facturas trampa y suplantaciones de proveedores sin depender de la nube ni gastar un euro</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-11-el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantaciones-de-proveedores-sin-depender-de-la-nube-ni-gastar-un-euro.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-11-el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantaciones-de-proveedores-sin-depender-de-la-nube-ni-gastar-un-euro.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Tres puntos clave: Detecta cambios de cuenta bancaria en facturas habituales antes de pagar, contrasta el NIF y el dominio del correo con una hoja de cálculo local y blinda la caja de tu comercio sin coste ni suscripciones.
+- Analogía cotidiana: Es como el dependiente veterano que comprueba al trasluz si el billete de cincuenta es auténtico antes de abrir el cajón, pero aplicado al papel y al correo electrónico.
+- Nivel de esfuerzo real: Estantería sencilla (una hora de revisión manual y configuración de plantillas locales).</description>
+    </item>
     <item>
       <title>Escudo antifraude local para pymes: cómo bloquear facturas trampa y suplantaciones sin depender de la nube</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-10-escudo-antifraude-local-para-pymes-como-bloquear-facturas-trampa-y-suplantaciones-sin-depender-de-la-nube.html</link>
@@ -164,14 +175,6 @@
       <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: 1) muchos programas cotidianos han encarecido sus planes mensuales añadiendo un botón con etiqueta de IA que apenas se usa en la práctica; 2) dividir el suplemento anual entre tus usos reales semanales y compararlo frente a herramientas locales gratuitas destapa el sobreprecio al instante; 3) auditar hoy tus recibos digitales con papel y calculadora equivale a revisar los extras de la factura telefónica (esfuerzo básico, 0 €).</description>
-    </item>
-    <item>
-      <title>Reclamaciones y mensajes generados en masa por máquinas: cómo proteger la atención de tu negocio sin perder el trato humano</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-11-reclamaciones-y-mensajes-generados-en-masa-por-maquinas-como-proteger-la-atencion-de-tu-negocio-sin-perder-el-trato-humano.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-11-reclamaciones-y-mensajes-generados-en-masa-por-maquinas-como-proteger-la-atencion-de-tu-negocio-sin-perder-el-trato-humano.html</guid>
-      <pubDate>Wed, 11 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Legal</category>
-      <description>En 30 segundos: 1) la facilidad para generar escritos largos con citas jurídicas genéricas satura a comercios y pymes con ruido o reclamaciones automatizadas; 2) exigir una referencia real previa de factura o pedido antes de analizar párrafos frena envíos masivos sin molestar a clientes auténticos; 3) aplicar un filtro amable de tres líneas equivale a pedir el resguardo en mostrador antes de tramitar un cambio (esfuerzo básico, 0 €).</description>
     </item>
   </channel>
 </rss>

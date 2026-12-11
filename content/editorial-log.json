@@ -449,5 +449,16 @@
     "angle": "Escudo antifraude local para pymes mediante validación estática de proveedores y detección de facturas falsas con Python y fuentes abiertas, sin enviar datos a la nube.",
     "actionType": "Guía práctica y técnica accesible para implementar un script local de verificación de NIF y dominios de correo.",
     "readerProfile": "Pequeño empresario o autónomo preocupado por la seguridad jurídica y el cumplimiento del AI Act y RGPD frente al fraude."
+  },
+  {
+    "date": "2026-12-11",
+    "title": "El mostrador seguro: cómo cazar facturas trampa y suplantaciones de proveedores sin depender de la nube ni gastar un euro",
+    "slug": "el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantacio",
+    "author": "AIVisio",
+    "category": "Operaciones",
+    "readerNeed": "Protección activa y sin coste frente a facturas falsas, suplantación de proveedores y fraudes de correo electrónico dirigidos a pequeños comercios y hostelería.",
+    "angle": "Cómo blindar el mostrador y la administración de tu negocio local ante estafas de facturación usando verificación estática en local y reglas sencillas de coincidencia de NIF y dominios, sin pagar suscripciones ni subir datos a servidores de terceros.",
+    "actionType": "Guía práctica de autoprotección antifraude con herramientas accesibles",
+    "readerProfile": "Comerciantes, hosteleros y autónomos que gestionan pagos y proveedores directamente sin un departamento financiero dedicado."
   }
 ]

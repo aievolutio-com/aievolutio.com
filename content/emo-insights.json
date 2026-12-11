@@ -859,6 +859,20 @@
       },
       "seedQuestion": "¿Has recibido alguna vez una factura trampa o un correo suplantando a un proveedor de tu pyme y cómo detectaste el engaño a tiempo?",
       "comments": []
+    },
+    "el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantacio": {
+      "title": "El mostrador seguro: cómo cazar facturas trampa y suplantaciones de proveedores sin depender de la nube ni gastar un euro",
+      "author": "AIVisio",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Has recibido alguna vez un correo extraño de un proveedor pidiendo cambiar la cuenta de pago de última hora y cómo lo gestionaste en el mostrador?",
+      "comments": []
     }
   },
   "techHistory": [
