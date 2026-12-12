@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -674,8 +674,9 @@
         "humanCheck": "Verificar que el nombre final asignado al archivo por el script local coincide con los datos fiscales reales antes de moverlo a la carpeta definitiva de la gestoría.",
         "privacyGuard": "Ejecución 100% local en la máquina del autónomo utilizando modelos abiertos sin telemetría ni conectividad con servidores externos."
       },
-      "used": false,
-      "queuedAt": "2026-12-05"
+      "used": true,
+      "queuedAt": "2026-12-05",
+      "executedAt": "2026-12-12"
     },
     {
       "id": "tech-h1-glossary-sincronizacion-bancaria-sobria",
@@ -841,6 +842,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-11"
+    },
+    {
+      "id": "tech-h1-recipe-aidux-carteleria-ofertas-local",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas",
+      "rationale": "Demuestra a los negocios de proximidad que la inteligencia artificial sobria resuelve tareas cotidianas de comunicación visual de forma inmediata, rompiendo la barrera de adopción y conectando directamente con las necesidades del comercio local mediante software libre y sin depender de la nube.",
+      "payload": {
+        "id": "tech-h1-recipe-aidux-carteleria-ofertas-local",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 15 min · 0 €",
+        "problem": "Los comercios de proximidad y los establecimientos de hostelería pierden un tiempo valioso diseñando carteles de ofertas y menús diarios desde cero o dependiendo de servicios externos de pago para comunicaciones visuales básicas.",
+        "promptTemplate": "Actúa como asistente de comunicación visual local para una pyme. A partir del siguiente texto de oferta o menú diario: [TEXTO_USUARIO], genera un diseño estructurado utilizando exclusivamente plantillas abiertas en formato vectorial o texto plano compatibles con herramientas libres de diseño local, manteniendo una jerarquía visual clara, tipografía legible a distancia y un tono sobrio y profesional.",
+        "humanCheck": "Verificar que los precios, nombres de productos y alérgenos coincidan exactamente con la oferta real del día antes de imprimir o exportar el cartel.",
+        "privacyGuard": "Procesamiento totalmente local en el equipo del establecimiento, sin enviar imágenes, textos ni datos de la pyme a servidores externos de terceros."
+      },
+      "used": false,
+      "queuedAt": "2026-12-12"
     }
   ]
 }

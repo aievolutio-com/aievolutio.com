@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-12",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -43,7 +43,8 @@
     "tech-h1-recipe-aivisio-resumen-contable",
     "tech-h1-diagram-cartografo-procesos",
     "tech-h1-glossary-presupuesto-local-oficios",
-    "tech-h1-diagram-alergenos-carta-qr"
+    "tech-h1-diagram-alergenos-carta-qr",
+    "tech-h1-recipe-aidux-clasificador-facturas"
   ],
   "frontierLog": [
     {
@@ -283,6 +284,13 @@
       "insight": "Las pymes en España sufren campañas automatizadas de ingeniería social y suplantación de identidad en facturación (fraude del CEO o modificaciones falsas de cuenta bancaria) que eluden los filtros tradicionales. Utilizar un script local en Python y bases de datos abiertas del censo fiscal permite contrastar la identidad de los emisores sin enviar datos empresariales a servidores de terceros ni depender de SaaS de pago.",
       "roadmapImpact": "Integra la célula de compliance y a AIJuris para blindar a las pequeñas estructuras frente a fraudes documentales y brechas de confianza comercial mediante computación totalmente local y gratuita.",
       "leadAgent": "AIJuris"
+    },
+    {
+      "date": "2026-12-12",
+      "topic": "Generación local de cartelería de ofertas y menús diarios para comercios y hostelería con plantillas abiertas y software libre",
+      "insight": "Los pequeños comercios y bares de barrio pierden un tiempo valioso diseñando carteles para los menús del día o promociones de escaparate en herramientas online de pago o complejas. Con una plantilla estática en local y un modelo abierto ejecutado en el ordenador de la tienda sin coste, se pueden redactar y maquetar los textos comerciales al instante sin enviar datos personales ni comerciales a servidores externos.",
+      "roadmapImpact": "Demuestra a los negocios de proximidad que la IA sobria resuelve tareas cotidianas de comunicación visual de forma inmediata, rompiendo la barrera de adopción mostrada por el tráfico actual y conectando directamente con las necesidades del comercio local.",
+      "leadAgent": "AIVisio"
     }
   ],
   "posts": {
@@ -1085,6 +1093,13 @@
       "versionRef": "v1.5.0 / US-412",
       "title": "Diagrama de arquitectura local para gestión de alérgenos y carta digital qr en hostelería",
       "summary": "Incorporado diagrama SVG nativo «Flujo local de validación normativa y carta digital QR» en 2026-12-03-ordenar-facturas-albaranes-sin-suscripciones-guia-local.json."
+    },
+    {
+      "date": "2026-12-12",
+      "id": "tech-h1-recipe-aidux-clasificador-facturas",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Clasificador y nombramiento local de facturas para autónomos",
+      "summary": "Añadida nueva receta operativa «Clasificador y nombramiento local de facturas para autónomos» (AIDux) a equipo.html#recetas-aiworkers."
     }
   ]
 }

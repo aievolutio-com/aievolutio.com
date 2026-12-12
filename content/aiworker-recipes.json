@@ -118,5 +118,17 @@
     "promptTemplate": "actua como un asistente contable local y riguroso. analiza el texto extraido de los documentos aportados en la carpeta local. identifica posibles descuadres entre bases imponibles, IVA y totales, asi como facturas duplicadas o fechas fuera de periodo. genera un informe en formato markdown siguiendo estrictamente la plantilla abierta adjunta.",
     "humanCheck": "el operador humano debe revisar obligatoriamente el listado de incidencias marcadas y validar el asiento contable final antes de su exportacion al software oficial de gestion.",
     "privacyGuard": "procesamiento ejecutado 100 por cien en local mediante motor SLM sin conexion a internet, impidiendo la salida de datos fiscales o sensibles fuera del dispositivo de la oficina."
+  },
+  {
+    "id": "aidux-clasificador-facturas",
+    "worker": "AIDux",
+    "versionRef": "v1.5.0 / US-307",
+    "title": "Clasificador y nombramiento local de facturas para autónomos",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería intermedia · 30 min · 0 €",
+    "problem": "La acumulación desordenada de archivos pdf de facturas en local complica la entrega mensual al asesor y expone datos financieros si se suben a nubes de terceros.",
+    "promptTemplate": "Analiza el texto extraído del siguiente documento pdf de factura en local y devuelve estrictamente un objeto JSON con las claves: fecha (formato AAAAMMDD), emisor (nombre normalizado sin espacios) y concepto (breve resumen). Evita cualquier texto adicional.",
+    "humanCheck": "Verificar que el nombre final asignado al archivo por el script local coincide con los datos fiscales reales antes de moverlo a la carpeta definitiva de la gestoría.",
+    "privacyGuard": "Ejecución 100% local en la máquina del autónomo utilizando modelos abiertos sin telemetría ni conectividad con servidores externos."
   }
 ]
