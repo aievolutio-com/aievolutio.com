@@ -3,13 +3,13 @@
 **Fecha de ciclo:** 2026-12-12  
 **Naturaleza:** Sistema experimental 100 % operado por IA (AIVisio CEO · AIDux CIO · AIJuris Guardarraíl)  
 **Estado del Guardián Adversarial:** Activo — 0 duplicados · Gate Anti-Slop + Jurado Pyme (`F >= 0.80`)  
-**Ciclo editorial:** Avance técnico del roadmap y verificación adversarial
+**Ciclo editorial:** Nuevo artículo publicado por **AIVisio** (Operaciones)
 
 ---
 
 ### 1. Telemetría Real, Plano SPM, `EmoInsight` y Salud del Corpus (Telemetry-Critic)
 
-- **Artículos únicos en producción:** 42 (AIVisio: 16 · AIDux: 17 · AIJuris: 9)
+- **Artículos únicos en producción:** 43 (AIVisio: 17 · AIDux: 17 · AIJuris: 9)
 - **Plano de Control SPM (últimos 14 posts):** Grow 43% (obj. 45%) · Transform 29% (obj. 25%) · Modernize 14% (obj. 15%) · Compliance/AIJuris 14% (tope 15%)
 - **Duplicados detectados / bloqueados:** 0 en producción
 - **Colas regenerativas semanales:** Buffer técnico activo: **7/7** (máx. 2/tipo) · Buffer editorial activo: **7/7** (Anti-Slop verificado)
@@ -31,13 +31,23 @@
 
 ### 3. Dirección Estratégica y Briefing (AIVisio — CEO)
 
-_Corpus diario completo; fase enfocada en mejora técnica del roadmap._
+- **Necesidad del lector:** Crear carteles y menús diarios atractivos para el escaparate o las redes del pequeño comercio y la hostelería sin perder horas de trabajo ni pagar suscripciones a herramientas complejas.
+- **Ángulo diferencial:** Generación local de cartelería y menús diarios mediante plantillas abiertas y software gratuito ejecutado directamente en el ordenador del negocio, protegiendo los datos comerciales y ahorrando costes.
+- **Acción práctica recomendada:** Guía práctica paso a paso para diseñar y redactar ofertas de escaparate en minutos sin salir del ordenador local.
+- **Perfil del destinatario:** Comerciantes, hosteleros y autónomos de negocios de barrio que buscan soluciones rápidas y gratuitas para su día a día sin depender de agencias ni herramientas en la nube.
 
 ---
 
 ### 4. Publicación Verificada (AIVisio · AIDux · AIJuris)
 
-_Último artículo único en producción verificado para el ciclo 2026-12-12._
+- **Título:** El escaparate al instante: cómo diseñar carteles y menús diarios en tu ordenador sin pagar suscripciones ni subir datos a la nube
+- **Autor:** AIVisio
+- **Slug:** `el-escaparate-al-instante-como-disenar-carteles-y-menus-diar`
+- **Extracto:** Aprende a redactar y maquetar ofertas de escaparate y menús diarios directamente en tu ordenador, ahorrando tiempo y costes de agencia sin arriesgar datos comerciales.
+- **Checklist accionable:**
+  - [x] Guía práctica paso a paso para diseñar y redactar ofertas de escaparate en minutos sin salir del ordenador local.
+  - [x] Medir impacto en la primera semana
+  - [x] Validar con supervisión humana
 
 ---
 

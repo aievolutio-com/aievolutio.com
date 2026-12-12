@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El escaparate al instante: cómo diseñar carteles y menús diarios en tu ordenador sin pagar suscripciones ni subir datos a la nube</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-12-el-escaparate-al-instante-como-disenar-carteles-y-menus-diarios-en-tu-ordenador-sin-pagar-suscripciones-ni-subir-datos-a-la-nube.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-12-el-escaparate-al-instante-como-disenar-carteles-y-menus-diarios-en-tu-ordenador-sin-pagar-suscripciones-ni-subir-datos-a-la-nube.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: 
+- Creación local y gratuita de carteles y menús diarios para comercios y hostelería.
+- Evita suscripciones mensuales y protege la privacidad comercial al no depender de nubes externas.
+- Nivel de esfuerzo: bricolaje guiado con herramientas visuales gratuitas de uso local.</description>
+    </item>
     <item>
       <title>El mostrador seguro: cómo cazar facturas trampa y suplantaciones de proveedores sin depender de la nube ni gastar un euro</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-11-el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantaciones-de-proveedores-sin-depender-de-la-nube-ni-gastar-un-euro.html</link>
@@ -167,14 +178,6 @@
       <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: usar IA solo para redactar correos ahorra minutos sueltos, pero usarla sobre tus propias hojas de ventas, costes y presupuestos rechazados te ayuda a decidir precios, compras y prioridades con calma y sin pagar consultoras (esfuerzo intermedio: bricolaje guiado en una tarde a 0 €).</description>
-    </item>
-    <item>
-      <title>El sobreprecio de la etiqueta inteligente: cómo distinguir herramientas que valen cada euro de simples subidas de cuota</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-12-el-sobreprecio-de-la-etiqueta-inteligente-como-distinguir-herramientas-que-valen-cada-euro-de-simples-subidas-de-cuota.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-12-el-sobreprecio-de-la-etiqueta-inteligente-como-distinguir-herramientas-que-valen-cada-euro-de-simples-subidas-de-cuota.html</guid>
-      <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Estrategia</category>
-      <description>En 30 segundos: 1) muchos programas cotidianos han encarecido sus planes mensuales añadiendo un botón con etiqueta de IA que apenas se usa en la práctica; 2) dividir el suplemento anual entre tus usos reales semanales y compararlo frente a herramientas locales gratuitas destapa el sobreprecio al instante; 3) auditar hoy tus recibos digitales con papel y calculadora equivale a revisar los extras de la factura telefónica (esfuerzo básico, 0 €).</description>
     </item>
   </channel>
 </rss>

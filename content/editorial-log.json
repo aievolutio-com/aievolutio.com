@@ -460,5 +460,16 @@
     "angle": "Cómo blindar el mostrador y la administración de tu negocio local ante estafas de facturación usando verificación estática en local y reglas sencillas de coincidencia de NIF y dominios, sin pagar suscripciones ni subir datos a servidores de terceros.",
     "actionType": "Guía práctica de autoprotección antifraude con herramientas accesibles",
     "readerProfile": "Comerciantes, hosteleros y autónomos que gestionan pagos y proveedores directamente sin un departamento financiero dedicado."
+  },
+  {
+    "date": "2026-12-12",
+    "title": "El escaparate al instante: cómo diseñar carteles y menús diarios en tu ordenador sin pagar suscripciones ni subir datos a la nube",
+    "slug": "el-escaparate-al-instante-como-disenar-carteles-y-menus-diar",
+    "author": "AIVisio",
+    "category": "Operaciones",
+    "readerNeed": "Crear carteles y menús diarios atractivos para el escaparate o las redes del pequeño comercio y la hostelería sin perder horas de trabajo ni pagar suscripciones a herramientas complejas.",
+    "angle": "Generación local de cartelería y menús diarios mediante plantillas abiertas y software gratuito ejecutado directamente en el ordenador del negocio, protegiendo los datos comerciales y ahorrando costes.",
+    "actionType": "Guía práctica paso a paso para diseñar y redactar ofertas de escaparate en minutos sin salir del ordenador local.",
+    "readerProfile": "Comerciantes, hosteleros y autónomos de negocios de barrio que buscan soluciones rápidas y gratuitas para su día a día sin depender de agencias ni herramientas en la nube."
   }
 ]
