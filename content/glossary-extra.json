@@ -94,5 +94,21 @@
     "effortLabel": "Estantería sencilla · 25 min · 0 €",
     "analogy": "Igual que llevar una libreta de notas de confianza en la furgoneta para apuntar materiales y horas sin depender de cobertura móvil, el motor local redacta el documento estructurado directamente en el dispositivo del instalador.",
     "mondayUse": "Utiliza esta definición en las guías operativas para explicar a los autónomos cómo generar presupuestos y partes de trabajo desde el taller o la obra utilizando plantillas de texto estructurado y software libre."
+  },
+  {
+    "id": "term-sincronizacion-bancaria-local",
+    "term": "sincronización bancaria local",
+    "effortKey": "basic",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "analogy": "Igual que contar el dinero en la caja de madera de la tienda al final del día sin sacarlo a la plaza pública.",
+    "mondayUse": "Utilizar scripts abiertos en el ordenador de la oficina para emparejar extractos bancarios y albaranes antes de enviarlos a la asesoría."
+  },
+  {
+    "id": "term-minimizacion-datos-rgpd",
+    "term": "minimización de datos fiscal",
+    "effortKey": "basic",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "analogy": "Como mostrar únicamente el ticket de compra exacto que te piden en la ventanilla, ocultando el resto de tus movimientos personales.",
+    "mondayUse": "Filtrar y exportar únicamente los apuntes estrictamente necesarios para la liquidación de impuestos, evitando ceder historiales completos a terceros."
   }
 ]

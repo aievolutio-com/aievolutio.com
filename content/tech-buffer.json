@@ -1,39 +1,8 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-diagram-decisiones-estrategicas",
-      "versionRef": "v1.4.2 / US-004 / US-005",
-      "kind": "article_diagram_enrichment",
-      "leadAgent": "AIDux",
-      "title": "Diagrama SVG nativo para la guía de decisiones estratégicas con IA en pymes",
-      "rationale": "Añadir apoyo visual escaneable al artículo del 2026-11-15 sin alterar su texto ni permalink.",
-      "payload": {
-        "slug": "ia-toma-decisiones-estrategicas-pymes-mas-alla-automatizacio",
-        "visualDiagram": {
-          "title": "De los datos dispersos a una decisión estratégica supervisada",
-          "nodes": [
-            {
-              "title": "1. Tus cifras reales",
-              "note": "Ventas, costes y notas sin salir de casa"
-            },
-            {
-              "title": "2. Síntesis asistida",
-              "note": "Patrones y escenarios claros en local"
-            },
-            {
-              "title": "3. Criterio humano",
-              "note": "Contraste de márgenes y decisión final"
-            }
-          ]
-        }
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-21"
-    },
     {
       "id": "tech-h1-recipe-mcp-carpeta-tarifas",
       "versionRef": "v1.5.0 / US-203 / US-306",
@@ -705,8 +674,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-06"
+      "used": true,
+      "queuedAt": "2026-12-06",
+      "executedAt": "2026-12-13"
     },
     {
       "id": "tech-h1-faq-riesgos-aiworkers",
@@ -864,6 +834,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-12"
+    },
+    {
+      "id": "tech-h1-glossary-cuadrantes-locales-pyme",
+      "versionRef": "v1.5.0 / US-312",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIJuris",
+      "title": "Control local de solapes en turnos: glosario jurídico y operativo para hostelería",
+      "rationale": "Ampliamos el glosario técnico con un concepto clave derivado de la gestión de turnos en pequeños comercios y hostelería, abordando la validación local de solapes mediante plantillas abiertas y garantizando el cumplimiento normativo sin coste en licencias.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-cuadrante-solapes-local",
+            "term": "control local de solapes en turnos",
+            "effortKey": "intermediate",
+            "effortLabel": "Estantería intermedia · 25 min · 0 €",
+            "analogy": "Igual que revisar con una regla física que dos mesas no ocupen el mismo espacio en el comedor, verificar en una hoja de cálculo abierta que ningún trabajador figure en dos puestos simultáneamente.",
+            "mondayUse": "Aplicar reglas de validación en plantillas de cuadrantes para evitar solapes horarios antes de publicar el calendario semanal de personal."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-13"
     }
   ]
 }

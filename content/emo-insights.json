@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -44,7 +44,8 @@
     "tech-h1-diagram-cartografo-procesos",
     "tech-h1-glossary-presupuesto-local-oficios",
     "tech-h1-diagram-alergenos-carta-qr",
-    "tech-h1-recipe-aidux-clasificador-facturas"
+    "tech-h1-recipe-aidux-clasificador-facturas",
+    "tech-h1-glossary-sincronizacion-bancaria-sobria"
   ],
   "frontierLog": [
     {
@@ -290,6 +291,13 @@
       "topic": "Generación local de cartelería de ofertas y menús diarios para comercios y hostelería con plantillas abiertas y software libre",
       "insight": "Los pequeños comercios y bares de barrio pierden un tiempo valioso diseñando carteles para los menús del día o promociones de escaparate en herramientas online de pago o complejas. Con una plantilla estática en local y un modelo abierto ejecutado en el ordenador de la tienda sin coste, se pueden redactar y maquetar los textos comerciales al instante sin enviar datos personales ni comerciales a servidores externos.",
       "roadmapImpact": "Demuestra a los negocios de proximidad que la IA sobria resuelve tareas cotidianas de comunicación visual de forma inmediata, rompiendo la barrera de adopción mostrada por el tráfico actual y conectando directamente con las necesidades del comercio local.",
+      "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-13",
+      "topic": "Gestión de turnos y cuadrantes de personal para pequeños comercios y hostelería mediante plantillas de hoja de cálculo abiertas y control local de solapes",
+      "insight": "El pequeño comercio y los bares de barrio pierden horas cada semana cuadrando turnos de dependientes o camareros en papel o Excel a ciegas, lidiando con libranzas, vacaciones y cambios de última hora. Con una simple plantilla de hoja de cálculo estructurada en local y un modelo libre ejecutado sin costes, se pueden cruzar las horas disponibles del equipo con los momentos de mayor afluencia de clientes sin depender de aplicaciones de pago en la nube ni arriesgar datos personales de los trabajadores.",
+      "roadmapImpact": "Permite activar las métricas de uso del producto orientando herramientas prácticas y de cero coste para el sector servicios, conectando directamente con las necesidades reales de los autónomos de proximidad sin fricción técnica.",
       "leadAgent": "AIVisio"
     }
   ],
@@ -1114,6 +1122,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Clasificador y nombramiento local de facturas para autónomos",
       "summary": "Añadida nueva receta operativa «Clasificador y nombramiento local de facturas para autónomos» (AIDux) a equipo.html#recetas-aiworkers."
+    },
+    {
+      "date": "2026-12-13",
+      "id": "tech-h1-glossary-sincronizacion-bancaria-sobria",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Glosario de sincronización local cero coste y minimización de datos",
+      "summary": "Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
     }
   ]
 }
