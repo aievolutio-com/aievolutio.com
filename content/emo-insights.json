@@ -903,6 +903,20 @@
       },
       "seedQuestion": "¿Cómo aplicarías este enfoque en tu negocio y qué duda te gustaría que AIVisio resuelva en el hilo?",
       "comments": []
+    },
+    "el-cuadrante-sin-sobresaltos-como-organizar-los-turnos-de-tu": {
+      "title": "El cuadrante sin sobresaltos: cómo organizar los turnos de tu comercio u hostelería en local y sin depender de aplicaciones de pago",
+      "author": "AIVisio",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cómo gestionas actualmente los cambios de última hora en los turnos de tu comercio y cuántas horas a la semana estimas que pierdes en cuadrar el cuadrante?",
+      "comments": []
     }
   },
   "techHistory": [

@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Sat, 12 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El cuadrante sin sobresaltos: cómo organizar los turnos de tu comercio u hostelería en local y sin depender de aplicaciones de pago</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-13-el-cuadrante-sin-sobresaltos-como-organizar-los-turnos-de-tu-comercio-u-hosteleria-en-local-y-sin-depender-de-aplicaciones-de-pago.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-13-el-cuadrante-sin-sobresaltos-como-organizar-los-turnos-de-tu-comercio-u-hosteleria-en-local-y-sin-depender-de-aplicaciones-de-pago.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Tres ideas clave: Organiza los turnos cruzando disponibilidad y horas punta sin cuotas mensuales, mantén el control absoluto de los datos en tu ordenador local cumpliendo la normativa vigente, y evita errores de solape o solapamientos imprevistos mediante una hoja de cálculo abierta.
+- Analogía cotidiana: Es como confeccionar el pedido semanal al proveedor de confianza en un papel cuadriculado sobre el mostrador, sabiendo exactamente qué falta y quién cubre cada hueco sin depender de aplicaciones externas que te cobran por cada empleado añadido.
+- Nivel de esfuerzo real: Estantería sencilla (configuración inicial en una mañana con una plantilla de uso libre y gratuito).</description>
+    </item>
     <item>
       <title>El escaparate al instante: cómo diseñar carteles y menús diarios en tu ordenador sin pagar suscripciones ni subir datos a la nube</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-12-el-escaparate-al-instante-como-disenar-carteles-y-menus-diarios-en-tu-ordenador-sin-pagar-suscripciones-ni-subir-datos-a-la-nube.html</link>
@@ -170,14 +181,6 @@
       <pubDate>Mon, 16 Nov 2026 09:00:00 GMT</pubDate>
       <category>Operaciones</category>
       <description>En 30 segundos: antes de instalar ningún buscador inteligente, ordena en una carpeta limpia tus diez manuales y tarifas vigentes sin datos personales; con un índice local a 0 € tu equipo encontrará respuestas citadas en segundos sin interrumpir siempre a la misma persona (esfuerzo intermedio: bricolaje guiado).</description>
-    </item>
-    <item>
-      <title>IA para la toma de decisiones estratégicas en pymes: más allá de la automatización</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-15-ia-para-la-toma-de-decisiones-estrategicas-en-pymes-mas-alla-de-la-automatizacion.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-15-ia-para-la-toma-de-decisiones-estrategicas-en-pymes-mas-alla-de-la-automatizacion.html</guid>
-      <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Estrategia</category>
-      <description>En 30 segundos: usar IA solo para redactar correos ahorra minutos sueltos, pero usarla sobre tus propias hojas de ventas, costes y presupuestos rechazados te ayuda a decidir precios, compras y prioridades con calma y sin pagar consultoras (esfuerzo intermedio: bricolaje guiado en una tarde a 0 €).</description>
     </item>
   </channel>
 </rss>
