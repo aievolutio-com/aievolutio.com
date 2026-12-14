@@ -44,5 +44,15 @@
     "Excluir datos personales innecesarios y vetar permisos de borrado o envío automático",
     "Medir durante siete días el tiempo conjunto de ejecución más revisión humana real"
   ],
-  "seedQuestion": "¿En qué tarea mecánica de tu negocio te daría más tranquilidad probar un AIWorker con revisión humana obligatoria?"
+  "seedQuestion": "¿En qué tarea mecánica de tu negocio te daría más tranquilidad probar un AIWorker con revisión humana obligatoria?",
+  "faq": [
+    {
+      "q": "¿Qué ocurre si un aiworker comete un error en una tarea rutinaria de atención al cliente?",
+      "a": "Los aiworkers están configurados bajo un modelo de supervisión estricta donde cualquier respuesta ambigua o sensible se deriva automáticamente a una bandeja de revisión humana antes de ser publicada o enviada al cliente."
+    },
+    {
+      "q": "¿Cómo se evita la dependencia excesiva de la organización hacia estos asistentes automatizados?",
+      "a": "La automatización se diseña como un soporte operativo para liberar tiempo en tareas repetitivas, manteniendo siempre los procedimientos documentados y accesibles para que el equipo humano mantenga el control y la capacidad de gestión autónoma."
+    }
+  ]
 }

@@ -1,31 +1,8 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-recipe-mcp-carpeta-tarifas",
-      "versionRef": "v1.5.0 / US-203 / US-306",
-      "kind": "aiworker_recipe",
-      "leadAgent": "AIDux",
-      "title": "Receta de 15 minutos: conectar tu carpeta de tarifas en modo solo lectura con MCP",
-      "rationale": "Aterrizar la investigación de frontera sobre MCP y manual abierto en una plantilla ejecutable en equipo.html.",
-      "payload": {
-        "id": "receta-aidux-mcp-tarifas-solo-lectura",
-        "worker": "AIDux",
-        "versionRef": "v1.5.0 / US-203",
-        "title": "Consultar tarifas vigentes desde una carpeta local en modo solo lectura",
-        "effortKey": "intermediate",
-        "effortLabel": "Bricolaje guiado · 20 min · 0 €",
-        "problem": "Evitar que un asistente invente precios desactualizados o mezcle condiciones de temporadas anteriores.",
-        "promptTemplate": "Actúa en modo solo lectura consultando únicamente el archivo tarifas-vigentes.md dentro de la carpeta autorizada. Responde a la consulta comercial citando entre paréntesis el apartado exacto de origen. Si una partida, medida o descuento no figura literalmente en el documento, escribe REQUIERE_VALORACION_HUMANA y no estimes cifras.",
-        "humanCheck": "Verifica cada apartado citado frente a tu tarifa vigente y comprueba que ninguna versión obsoleta sigue dentro de la carpeta consultada.",
-        "privacyGuard": "No incluyas nombres de clientes, NIF ni descuentos confidenciales individuales dentro de la carpeta conectada por MCP."
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-22"
-    },
     {
       "id": "tech-h1-diagram-conocimiento-interno",
       "versionRef": "v1.4.2 / US-004 / US-005",
@@ -698,8 +675,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-07"
+      "used": true,
+      "queuedAt": "2026-12-07",
+      "executedAt": "2026-12-14"
     },
     {
       "id": "tech-h1-recipe-aivisio-revision-facturas",
@@ -856,6 +834,29 @@
       },
       "used": false,
       "queuedAt": "2026-12-13"
+    },
+    {
+      "id": "tech-h1-faq-desbloqueando-horas-valiosas",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Ampliación de preguntas frecuentes sobre la medición del impacto en automatización para pymes",
+      "rationale": "Incorpora una sección de preguntas frecuentes en el artículo sobre medición del impacto en automatización, aportando claridad operativa para la célula transform y AIDux sin requerir inversión en la nube.",
+      "payload": {
+        "slug": "desbloqueando-horas-valiosas-una-guia-practica-para-medir-el",
+        "faq": [
+          {
+            "q": "¿Cómo se puede medir el ahorro de tiempo real sin herramientas de pago en la nube?",
+            "a": "Mediante registros locales estandarizados en hojas de cálculo y scripts sencillos de python que auditan la frecuencia de ejecución de tareas repetitivas en el equipo."
+          },
+          {
+            "q": "¿Qué impacto tiene el pre-etiquetado documental local en el flujo de trabajo diario de la pyme?",
+            "a": "Reduce drásticamente el tiempo de búsqueda manual y agiliza la preparación de la información contable para el asesor externo con total cumplimiento del reglamento general de protección de datos."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-14"
     }
   ]
 }
