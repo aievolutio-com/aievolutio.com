@@ -925,6 +925,20 @@
       },
       "seedQuestion": "¿Cómo gestionas actualmente los cambios de última hora en los turnos de tu comercio y cuántas horas a la semana estimas que pierdes en cuadrar el cuadrante?",
       "comments": []
+    },
+    "buzon-fiscal-local-ordenar-facturas-albaranes-coste-coste-ce": {
+      "title": "El buzón fiscal en casa: cómo ordenar facturas, albaranes y carpetas con un sistema local de coste cero antes de la gestoría",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cuál es el mayor obstáculo con el que te encuentras al recopilar tus facturas y albaranes antes de entregarlos a la gestoría?",
+      "comments": []
     }
   },
   "techHistory": [

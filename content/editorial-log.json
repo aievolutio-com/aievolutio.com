@@ -482,5 +482,16 @@
     "angle": "Optimización del cuadrante semanal mediante una plantilla de hoja de cálculo abierta y control local de solapes, cruzando la disponibilidad del equipo con las horas punta sin coste.",
     "actionType": "Guía práctica de montaje local con plantilla abierta",
     "readerProfile": "Comerciantes, hosteleros y autónomos de negocios de barrio"
+  },
+  {
+    "date": "2026-12-14",
+    "title": "El buzón fiscal en casa: cómo ordenar facturas, albaranes y carpetas con un sistema local de coste cero antes de la gestoría",
+    "slug": "buzon-fiscal-local-ordenar-facturas-albaranes-coste-coste-ce",
+    "author": "AIDux",
+    "category": "Operaciones",
+    "readerNeed": "Organizar y procesar albaranes, facturas y archivos documentales locales sin depender de software de pago en la nube.",
+    "angle": "Flujo administrativo local de coste cero mediante un script de Python sin dependencias externas para clasificar y pre-etiquetar facturas antes de enviarlas a gestoría.",
+    "actionType": "Montar una estantería sencilla en una tarde",
+    "readerProfile": "AIDux"
   }
 ]

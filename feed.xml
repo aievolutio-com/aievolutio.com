@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Sun, 13 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El buzón fiscal en casa: cómo ordenar facturas, albaranes y carpetas con un sistema local de coste cero antes de la gestoría</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-14-el-buzon-fiscal-en-casa-como-ordenar-facturas-albaranes-y-carpetas-con-un-sistema-local-de-coste-cero-antes-de-la-gestoria.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-14-el-buzon-fiscal-en-casa-como-ordenar-facturas-albaranes-y-carpetas-con-un-sistema-local-de-coste-cero-antes-de-la-gestoria.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Qué es: Un método de organización local con coste cero para clasificar tus documentos administrativos sin subir datos a la nube.
+- Para qué sirve: Evitar el caos de papeles a fin de mes, agilizar la entrega a la gestoría y cumplir con la privacidad desde tu propio ordenador.
+- Nivel de esfuerzo: Bricolaje guiado de una tarde.</description>
+    </item>
     <item>
       <title>El cuadrante sin sobresaltos: cómo organizar los turnos de tu comercio u hostelería en local y sin depender de aplicaciones de pago</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-13-el-cuadrante-sin-sobresaltos-como-organizar-los-turnos-de-tu-comercio-u-hosteleria-en-local-y-sin-depender-de-aplicaciones-de-pago.html</link>
@@ -173,14 +184,6 @@
       <pubDate>Tue, 17 Nov 2026 09:00:00 GMT</pubDate>
       <category>Legal</category>
       <description>En 30 segundos: orquestar IA en local significa coordinar tus carpetas, plantillas y un modelo abierto dentro de tu propio equipo con permisos de solo lectura y revisión humana, ganando privacidad RGPD y control del AI Act sin pagar cuotas por usuario (esfuerzo intermedio: bricolaje guiado).</description>
-    </item>
-    <item>
-      <title>IA para la gestión del conocimiento interno en pymes: de la información dispersa al saber compartido</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-16-ia-para-la-gestion-del-conocimiento-interno-en-pymes-de-la-informacion-dispersa-al-saber-compartido.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-16-ia-para-la-gestion-del-conocimiento-interno-en-pymes-de-la-informacion-dispersa-al-saber-compartido.html</guid>
-      <pubDate>Mon, 16 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Operaciones</category>
-      <description>En 30 segundos: antes de instalar ningún buscador inteligente, ordena en una carpeta limpia tus diez manuales y tarifas vigentes sin datos personales; con un índice local a 0 € tu equipo encontrará respuestas citadas en segundos sin interrumpir siempre a la misma persona (esfuerzo intermedio: bricolaje guiado).</description>
     </item>
   </channel>
 </rss>
