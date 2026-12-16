@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El tendero previsor: cómo calcular el stock exacto del fin de semana sin tirar género ni pagar suscripciones</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-16-el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-de-semana-sin-tirar-genero-ni-pagar-suscripciones.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-16-el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-de-semana-sin-tirar-genero-ni-pagar-suscripciones.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Tres puntos clave: cruzamos las ventas de la semana pasada con el tiempo y los festivos locales para ajustar el pedido al gramo, protegiendo el margen comercial sin dependencias de la nube.
+- Analogía cotidiana: igual que cocinas el menú exacto calculando cuántos comensales se quedan a comer según llueva o haga sol, aplicamos la misma lógica sensata al mostrador.
+- Nivel de esfuerzo real: estantería sencilla (una hora de preparación inicial con una hoja de cálculo local en el ordenador de la tienda).</description>
+    </item>
     <item>
       <title>El buzón fiscal en casa: cómo ordenar facturas, albaranes y carpetas con un sistema local de coste cero antes de la gestoría</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-14-el-buzon-fiscal-en-casa-como-ordenar-facturas-albaranes-y-carpetas-con-un-sistema-local-de-coste-cero-antes-de-la-gestoria.html</link>
@@ -176,14 +187,6 @@
       <pubDate>Sat, 21 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: innovar en una pyme no consiste en inventar un aparato futurista, sino en probar mejoras sencillas de producto o servicio antes de gastar dinero; con herramientas gratuitas de texto y boceto a 0 € puedes poner a prueba una idea nueva en una sola tarde (esfuerzo básico: estantería sencilla).</description>
-    </item>
-    <item>
-      <title>Plataformas de orquestación local para pymes: autonomía operativa y soberanía de datos con cumplimiento integrado</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-17-plataformas-de-orquestacion-local-para-pymes-autonomia-operativa-y-soberania-de-datos-con-cumplimiento-integrado.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-17-plataformas-de-orquestacion-local-para-pymes-autonomia-operativa-y-soberania-de-datos-con-cumplimiento-integrado.html</guid>
-      <pubDate>Tue, 17 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Legal</category>
-      <description>En 30 segundos: orquestar IA en local significa coordinar tus carpetas, plantillas y un modelo abierto dentro de tu propio equipo con permisos de solo lectura y revisión humana, ganando privacidad RGPD y control del AI Act sin pagar cuotas por usuario (esfuerzo intermedio: bricolaje guiado).</description>
     </item>
   </channel>
 </rss>

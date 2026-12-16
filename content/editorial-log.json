@@ -493,5 +493,16 @@
     "angle": "Flujo administrativo local de coste cero mediante un script de Python sin dependencias externas para clasificar y pre-etiquetar facturas antes de enviarlas a gestoría.",
     "actionType": "Montar una estantería sencilla en una tarde",
     "readerProfile": "AIDux"
+  },
+  {
+    "date": "2026-12-16",
+    "title": "El tendero previsor: cómo calcular el stock exacto del fin de semana sin tirar género ni pagar suscripciones",
+    "slug": "el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-se",
+    "author": "AIVisio",
+    "category": "Operaciones",
+    "readerNeed": "Evitar la pérdida de margen y la acumulación de género sin rotación o mermas de producto fresco en pequeños comercios de barrio mediante un control de stock local y accesible.",
+    "angle": "Cómo cruzar las ventas de la semana pasada con las previsiones meteorológicas y de festivos en una plantilla abierta de hoja de cálculo en el ordenador de la tienda para ajustar el pedido al proveedor al gramo, sin suscripciones ni nube.",
+    "actionType": "implementación de plantilla de cálculo local y análisis predictivo sencillo",
+    "readerProfile": "Pequeño comerciante, tendero de barrio o responsable de hostelería local que busca rentabilidad sin complicaciones técnicas ni costes fijos."
   }
 ]

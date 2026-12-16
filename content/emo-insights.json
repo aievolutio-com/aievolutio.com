@@ -947,6 +947,20 @@
       },
       "seedQuestion": "¿Cuál es el mayor obstáculo con el que te encuentras al recopilar tus facturas y albaranes antes de entregarlos a la gestoría?",
       "comments": []
+    },
+    "el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-se": {
+      "title": "El tendero previsor: cómo calcular el stock exacto del fin de semana sin tirar género ni pagar suscripciones",
+      "author": "AIVisio",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Qué método utilizas actualmente en tu comercio u hostelería para calcular el género que encargas al proveedor antes de un fin de semana festivo?",
+      "comments": []
     }
   },
   "techHistory": [
