@@ -130,5 +130,17 @@
     "promptTemplate": "Analiza el texto extraído del siguiente documento pdf de factura en local y devuelve estrictamente un objeto JSON con las claves: fecha (formato AAAAMMDD), emisor (nombre normalizado sin espacios) y concepto (breve resumen). Evita cualquier texto adicional.",
     "humanCheck": "Verificar que el nombre final asignado al archivo por el script local coincide con los datos fiscales reales antes de moverlo a la carpeta definitiva de la gestoría.",
     "privacyGuard": "Ejecución 100% local en la máquina del autónomo utilizando modelos abiertos sin telemetría ni conectividad con servidores externos."
+  },
+  {
+    "id": "tech-h1-recipe-aivisio-revision-facturas",
+    "worker": "AIVisio",
+    "versionRef": "v1.5.0 / US-307",
+    "title": "Auditoría local de facturas y validación de nif sin salir del disco duro",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 25 min · 0 €",
+    "problem": "Las pymes acumulan carpetas locales de facturas donde los errores de tipeo en los nif o las duplicidades imprevistas de albaranes y cobros retrasan el ciclo contable y generan incidencias con la gestoría externa.",
+    "promptTemplate": "Actúa como AIVisio, el asistente visual y documental especializado en entornos locales de pymes. Analiza la carpeta local seleccionada de facturas y genera una tabla en formato de hoja de cálculo abierta que liste: 1) Nombre del archivo, 2) NIF/CIF detectado, 3) Formato y validez sintáctica del identificador fiscal, 4) Posibles duplicidades por importe y emisor. No envíes ningún dato fuera del entorno local.",
+    "humanCheck": "El usuario revisa la tabla generada en la hoja de cálculo abierta y valida los avisos de nif incorrecto o duplicados antes de exportar el paquete definitivo para su gestoría.",
+    "privacyGuard": "Procesamiento estrictamente local sobre los archivos de la carpeta designada, sin conectores externos ni transferencia de datos fiscales a servicios en la nube."
   }
 ]

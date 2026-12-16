@@ -1,39 +1,8 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-16",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-diagram-conocimiento-interno",
-      "versionRef": "v1.4.2 / US-004 / US-005",
-      "kind": "article_diagram_enrichment",
-      "leadAgent": "AIJuris",
-      "title": "Diagrama SVG nativo para la guía de gestión del conocimiento interno en pymes",
-      "rationale": "Completar la capa visual Bite-Snack-Meal del artículo del 2026-11-16.",
-      "payload": {
-        "slug": "ia-gestion-conocimiento-interno-pymes-informacion-dispersa-s",
-        "visualDiagram": {
-          "title": "Del archivo disperso al conocimiento compartido bajo control RGPD",
-          "nodes": [
-            {
-              "title": "1. Carpeta limpia",
-              "note": "Manuales vigentes sin datos personales"
-            },
-            {
-              "title": "2. Índice local",
-              "note": "Búsqueda semántica en tu propia red"
-            },
-            {
-              "title": "3. Consulta citada",
-              "note": "Respuesta con enlace al documento origen"
-            }
-          ]
-        }
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-22"
-    },
     {
       "id": "tech-h1-glossary-autogobernanza-edge",
       "versionRef": "v1.5.0 / US-105 / Frontier",
@@ -698,8 +667,9 @@
         "humanCheck": "El usuario revisa la tabla generada en la hoja de cálculo abierta y valida los avisos de nif incorrecto o duplicados antes de exportar el paquete definitivo para su gestoría.",
         "privacyGuard": "Procesamiento estrictamente local sobre los archivos de la carpeta designada, sin conectores externos ni transferencia de datos fiscales a servicios en la nube."
       },
-      "used": false,
-      "queuedAt": "2026-12-08"
+      "used": true,
+      "queuedAt": "2026-12-08",
+      "executedAt": "2026-12-16"
     },
     {
       "id": "tech-h1-diagram-ia-anticipar-tendencias-pyme",
@@ -857,6 +827,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-14"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-rotacion-stock",
+      "versionRef": "v1.5.0 / US-310",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Optimización autónoma de rotación de stock y mermas mediante hojas de cálculo abiertas",
+      "rationale": "Resuelve un problema cotidiano de caja en el comercio local usando los datos propios de la tienda, demostrando que la inteligencia artificial sobria optimiza el género diario de forma autónoma y transparente.",
+      "payload": {
+        "id": "aivisio-rotacion-stock",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-310",
+        "title": "Control local de mermas y rotación de temporada en comercio de barrio",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "El pequeño comercio de barrio sufre pérdidas recurrentes por acumulación de género perecedero o de temporada que no rota al ritmo esperado, afectando directamente a la caja diaria.",
+        "promptTemplate": "Actúa como AIVisio, asistente analítico especializado en comercio local. Analiza la siguiente plantilla de hoja de cálculo abierta con el registro de entradas, ventas y mermas semanales. Identifica qué referencias muestran estancamiento superior al ciclo habitual y sugiere un ajuste prudente en el pedido de la próxima semana, manteniendo el control local de los datos.",
+        "humanCheck": "Verifica que las recomendaciones de ajuste en el género coincidan con los proveedores locales habituales y que no se descarte stock esencial para la clientela recurrente.",
+        "privacyGuard": "Procesamiento estrictamente local mediante plantillas abiertas. Ningún dato de ventas ni inventario de la tienda sale del dispositivo físico."
+      },
+      "used": false,
+      "queuedAt": "2026-12-16"
     }
   ]
 }
