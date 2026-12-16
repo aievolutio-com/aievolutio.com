@@ -14,5 +14,22 @@
   ],
   "spmCell": "grow",
   "fitnessScore": 0.892,
-  "date": "2026-11-29"
+  "date": "2026-11-29",
+  "visualDiagram": {
+    "title": "Arquitectura local de análisis de señales comerciales",
+    "nodes": [
+      {
+        "title": "Captura de datos operativos",
+        "note": "Revisión automatizada de albaranes y facturas históricas en entorno local sin salir del disco duro"
+      },
+      {
+        "title": "Procesamiento con AIVisio",
+        "note": "Detección estática de patrones de consumo y estacionalidad mediante modelos ejecutados en edge"
+      },
+      {
+        "title": "Validación por el responsable",
+        "note": "Criterio humano final para decidir ajustes en stock o servicios antes de aplicar cambios comerciales"
+      }
+    ]
+  }
 }

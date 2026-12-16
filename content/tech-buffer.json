@@ -4,37 +4,6 @@
   "targetSize": 7,
   "items": [
     {
-      "id": "tech-h1-glossary-autogobernanza-edge",
-      "versionRef": "v1.5.0 / US-105 / Frontier",
-      "kind": "glossary_expansion",
-      "leadAgent": "AIDux",
-      "title": "Ampliación del glosario llano con «Agente autogobernado» e «Inferencia en oficina (Edge AI)»",
-      "rationale": "Traducir a lenguaje cotidiano los hallazgos recientes del radar de frontera del 18 al 20 de noviembre.",
-      "payload": {
-        "terms": [
-          {
-            "id": "agente-local-autogobernado",
-            "term": "Agente local con autoverificación (autogobernado)",
-            "effortKey": "intermediate",
-            "effortLabel": "Bricolaje guiado · 1 tarde · 0 €",
-            "analogy": "Un colaborador metódico que, antes de entregarte un borrador, repasa él mismo su propia lista de comprobación legal y te señala cualquier hueco pendiente.",
-            "mondayUse": "Reduce errores de formato y garantiza que ningún documento incluya datos sensibles o promesas fuera de protocolo antes de tu revisión final."
-          },
-          {
-            "id": "edge-ai-oficina",
-            "term": "IA en el propio equipo de oficina (Edge AI)",
-            "effortKey": "basic",
-            "effortLabel": "Estantería sencilla · 30 min · 0 €",
-            "analogy": "Cocinar en tu propia cocina en lugar de pedir siempre comida a domicilio: controlas los ingredientes, pagas una sola vez los utensilios y nada sale por la puerta.",
-            "mondayUse": "Permite procesar actas, contratos y presupuestos en un ordenador de oficina o mini-PC sin depender de cuotas por usuario ni conexión continua."
-          }
-        ]
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-23"
-    },
-    {
       "id": "tech-h1-diagram-orquestacion-local",
       "versionRef": "v1.4.2 / US-004 / US-005",
       "kind": "article_diagram_enrichment",
@@ -698,8 +667,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-12-09"
+      "used": true,
+      "queuedAt": "2026-12-09",
+      "executedAt": "2026-12-16"
     },
     {
       "id": "tech-h1-glossary-bloque-geo-ahorro-real",
@@ -846,6 +816,36 @@
         "promptTemplate": "Actúa como AIVisio, asistente analítico especializado en comercio local. Analiza la siguiente plantilla de hoja de cálculo abierta con el registro de entradas, ventas y mermas semanales. Identifica qué referencias muestran estancamiento superior al ciclo habitual y sugiere un ajuste prudente en el pedido de la próxima semana, manteniendo el control local de los datos.",
         "humanCheck": "Verifica que las recomendaciones de ajuste en el género coincidan con los proveedores locales habituales y que no se descarte stock esencial para la clientela recurrente.",
         "privacyGuard": "Procesamiento estrictamente local mediante plantillas abiertas. Ningún dato de ventas ni inventario de la tienda sale del dispositivo físico."
+      },
+      "used": false,
+      "queuedAt": "2026-12-16"
+    },
+    {
+      "id": "tech-h1-diagram-carpeta-tarifas-rag-local",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Arquitectura de validación documental local para la carpeta de tarifas",
+      "rationale": "Incorpora un diagrama de flujo esquemático para el artículo sobre la consulta de tarifas locales sin nube, ilustrando la soberanía de datos y el cruce offline de albaranes y facturas.",
+      "payload": {
+        "slug": "carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras",
+        "visualDiagram": {
+          "title": "Flujo local de validación cruzada y consulta de tarifas",
+          "nodes": [
+            {
+              "title": "Ingesta documental offline",
+              "note": "Recepción de albaranes y catálogos de proveedores en carpetas locales cifradas."
+            },
+            {
+              "title": "Procesamiento y cotejo cruzado",
+              "note": "Scripts locales de python y hojas de cálculo validan líneas frente a facturas sin salir del disco duro."
+            },
+            {
+              "title": "Supervisión y asesoría fiscal",
+              "note": "El criterio humano revisa las incidencias detectadas antes de la presentación formal."
+            }
+          ]
+        }
       },
       "used": false,
       "queuedAt": "2026-12-16"

@@ -47,7 +47,8 @@
     "tech-h1-recipe-aidux-clasificador-facturas",
     "tech-h1-glossary-sincronizacion-bancaria-sobria",
     "tech-h1-faq-riesgos-aiworkers",
-    "tech-h1-recipe-aivisio-revision-facturas"
+    "tech-h1-recipe-aivisio-revision-facturas",
+    "tech-h1-diagram-ia-anticipar-tendencias-pyme"
   ],
   "frontierLog": [
     {
@@ -315,6 +316,13 @@
       "insight": "Los tenderos de barrio pierden margen por acumular producto que no rota o calcular mal el género fresco necesario para el fin de semana, tirando comida o espacio. Con un bloc de notas local o una plantilla abierta en el ordenador de la tienda y un modelo ligero ejecutado sin nube, se pueden cruzar las ventas de la semana pasada con los días festivos o de lluvia previstos para ajustar el pedido al proveedor al gramo, sin pagar suscripciones mensuales ni enviar datos de clientes a servidores externos.",
       "roadmapImpact": "Permite resolver un problema cotidiano de caja en el comercio local usando los datos propios de la tienda, demostrando que la inteligencia artificial sobria optimiza el género diario de forma autónoma y transparente.",
       "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-16",
+      "topic": "Validación cruzada local de albaranes de entrega frente a líneas de factura de proveedores mediante scripts de python abiertos y hojas de cálculo",
+      "insight": "Para un autónomo o pequeña pyme en España, cruzar manualmente cada albarán de entrega firmado con la factura mensual del proveedor consume horas y es propenso a errores que la gestoría detecta tarde. Un flujo sobrio de 0 € permite depositar los albaranes escaneados y las facturas en PDF en una carpeta local. Mediante un script sencillo de Python ejecutado en local que utiliza expresiones regulares y librerías abiertas de extracción de texto, se contrastan los números de albarán, los conceptos y los importes base antes de enviarlo todo ordenado al asesor fiscal, garantizando la privacidad absoluta y cero costes en SaaS.",
+      "roadmapImpact": "Optimiza la fase previa a la asesoría fiscal reduciendo fricciones administrativas cotidianas, alineándose con el objetivo de soberanía de datos y uso de herramientas libres sin dependencias de la nube.",
+      "leadAgent": "AIDux"
     }
   ],
   "posts": {
@@ -1201,6 +1209,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Receta AIVisio para revisión local de facturas y validación de nif",
       "summary": "Añadida nueva receta operativa «Auditoría local de facturas y validación de nif sin salir del disco duro» (AIVisio) a equipo.html#recetas-aiworkers."
+    },
+    {
+      "date": "2026-12-16",
+      "id": "tech-h1-diagram-ia-anticipar-tendencias-pyme",
+      "versionRef": "v1.5.0 / US-309",
+      "title": "Diagrama de flujo operativo para anticipación de tendencias en pymes mediante análisis visual local",
+      "summary": "Incorporado diagrama SVG nativo «Arquitectura local de análisis de señales comerciales» en 2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.json."
     }
   ]
 }
