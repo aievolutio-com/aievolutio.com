@@ -1,39 +1,8 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-diagram-orquestacion-local",
-      "versionRef": "v1.4.2 / US-004 / US-005",
-      "kind": "article_diagram_enrichment",
-      "leadAgent": "AIDux",
-      "title": "Diagrama SVG nativo para plataformas de orquestación local en pymes",
-      "rationale": "Dotar de esquema de arquitectura sobria al artículo del 2026-11-17.",
-      "payload": {
-        "slug": "plataformas-orquestacion-local-pymes-autonomia-soberania-dat",
-        "visualDiagram": {
-          "title": "Orquestación local sobria: carpetas, conector MCP y revisión humana",
-          "nodes": [
-            {
-              "title": "1. Reglas y carpetas",
-              "note": "Permisos de solo lectura por área"
-            },
-            {
-              "title": "2. Orquestador local",
-              "note": "Enlaza modelo abierto y plantillas"
-            },
-            {
-              "title": "3. Registro auditable",
-              "note": "Trazabilidad y aprobación personal"
-            }
-          ]
-        }
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-24"
-    },
     {
       "id": "tech-h1-faq-ai-act-semaforo-pymes",
       "versionRef": "v1.5.0 / US-005 / AIJuris",
@@ -698,8 +667,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-10"
+      "used": true,
+      "queuedAt": "2026-12-10",
+      "executedAt": "2026-12-17"
     },
     {
       "id": "tech-h1-diagram-educacion-pensamiento-critico",
@@ -849,6 +819,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-16"
+    },
+    {
+      "id": "tech-h1-glossary-conciliacion-albaranes-local",
+      "versionRef": "v1.5.0 / US-412",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Glosario experto: conciliación local de albaranes frente a hojas de cálculo abiertas",
+      "rationale": "Ampliación del glosario técnico de la célula transform para definir los conceptos clave de la validación administrativa local sin dependencias en la nube, optimizando el control documental de autónomos y microempresas.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-conciliacion-albaranes-local",
+            "term": "conciliación local de albaranes",
+            "effortKey": "intermediate",
+            "effortLabel": "Estantería técnica · 20 min",
+            "analogy": "Es como tener a un ayudante meticuloso en la mesa de entrada que comprueba al instante si lo que marca el albarán del proveedor coincide exactamente con lo anotado en la hoja de cálculo general, sin sacar los datos de la oficina.",
+            "mondayUse": "Aplicar este concepto permite a los autónomos cruzar entregas y pedidos abiertos en local de forma semiautomatizada, reduciendo errores manuales antes de cerrar la semana laboral."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-17"
     }
   ]
 }

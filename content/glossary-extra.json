@@ -110,5 +110,21 @@
     "effortLabel": "Estantería sencilla · 15 min · 0 €",
     "analogy": "Como mostrar únicamente el ticket de compra exacto que te piden en la ventanilla, ocultando el resto de tus movimientos personales.",
     "mondayUse": "Filtrar y exportar únicamente los apuntes estrictamente necesarios para la liquidación de impuestos, evitando ceder historiales completos a terceros."
+  },
+  {
+    "id": "term-bloque-geo-local",
+    "term": "bloque geo",
+    "effortKey": "basic",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "analogy": "como tener un mapa desplegado en el mostrador que solo consultan los operarios del barrio, sin salir a internet.",
+    "mondayUse": "filtrar las solicitudes de clientes según su código postal para asignar el oficio más cercano sin depender de nubes externas."
+  },
+  {
+    "id": "term-ahorro-real-cero-coste",
+    "term": "ahorro real",
+    "effortKey": "basic",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "analogy": "como aprovechar el papel sobrante de un albarán para hacer cuentas, en lugar de comprar una libreta nueva.",
+    "mondayUse": "revisar las herramientas que ya tenemos instaladas en los ordenadores de la oficina antes de contratar suscripciones de pago."
   }
 ]

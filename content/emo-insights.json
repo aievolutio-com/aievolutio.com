@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-17",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -48,7 +48,8 @@
     "tech-h1-glossary-sincronizacion-bancaria-sobria",
     "tech-h1-faq-riesgos-aiworkers",
     "tech-h1-recipe-aivisio-revision-facturas",
-    "tech-h1-diagram-ia-anticipar-tendencias-pyme"
+    "tech-h1-diagram-ia-anticipar-tendencias-pyme",
+    "tech-h1-glossary-bloque-geo-ahorro-real"
   ],
   "frontierLog": [
     {
@@ -322,6 +323,13 @@
       "topic": "Validación cruzada local de albaranes de entrega frente a líneas de factura de proveedores mediante scripts de python abiertos y hojas de cálculo",
       "insight": "Para un autónomo o pequeña pyme en España, cruzar manualmente cada albarán de entrega firmado con la factura mensual del proveedor consume horas y es propenso a errores que la gestoría detecta tarde. Un flujo sobrio de 0 € permite depositar los albaranes escaneados y las facturas en PDF en una carpeta local. Mediante un script sencillo de Python ejecutado en local que utiliza expresiones regulares y librerías abiertas de extracción de texto, se contrastan los números de albarán, los conceptos y los importes base antes de enviarlo todo ordenado al asesor fiscal, garantizando la privacidad absoluta y cero costes en SaaS.",
       "roadmapImpact": "Optimiza la fase previa a la asesoría fiscal reduciendo fricciones administrativas cotidianas, alineándose con el objetivo de soberanía de datos y uso de herramientas libres sin dependencias de la nube.",
+      "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-17",
+      "topic": "Conciliación semiautomatizada en local de albaranes de almacén frente a líneas de pedido en hojas de cálculo abiertas para autónomos",
+      "insight": "El cruce manual entre los albaranes físicos o en PDF de los proveedores y las líneas de pedido registradas consume horas de oficina en pequeños negocios. Mediante un flujo de software abierto ejecutado íntegramente en el equipo local, es posible extraer los campos clave y cruzar los datos de forma estructurada para que el autónomo verifique las discrepancias de cantidades o precios antes de pasarlo a la asesoría, sin enviar ningún documento corporativo a servidores externos.",
+      "roadmapImpact": "Optimiza la célula transform en el área de gestión documental de baja complejidad, ofreciendo un caso práctico de validación administrativa sin coste en licencias y con total soberanía de datos.",
       "leadAgent": "AIDux"
     }
   ],
@@ -1216,6 +1224,13 @@
       "versionRef": "v1.5.0 / US-309",
       "title": "Diagrama de flujo operativo para anticipación de tendencias en pymes mediante análisis visual local",
       "summary": "Incorporado diagrama SVG nativo «Arquitectura local de análisis de señales comerciales» en 2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.json."
+    },
+    {
+      "date": "2026-12-17",
+      "id": "tech-h1-glossary-bloque-geo-ahorro-real",
+      "versionRef": "v1.5.0 / US-401",
+      "title": "Ampliación de glosario llano sobre bloques GEO y ahorro real en oficios",
+      "summary": "Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
     }
   ]
 }
