@@ -1,36 +1,8 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-faq-ai-act-semaforo-pymes",
-      "versionRef": "v1.5.0 / US-005 / AIJuris",
-      "kind": "article_faq_enrichment",
-      "leadAgent": "AIJuris",
-      "title": "Bloque FAQPage GEO verificado para el semáforo legal del AI Act en pymes",
-      "rationale": "Activar marcado estructurado FAQPage JSON-LD en una guía jurídica clave de alta demanda.",
-      "payload": {
-        "slug": "tu-pyme-y-el-ai-act-semaforo-legal-ia-pymes",
-        "faq": [
-          {
-            "q": "¿El Reglamento europeo de IA prohíbe a una pyme usar asistentes para redactar correos o resumir textos?",
-            "a": "No. Las herramientas de apoyo interno revisadas por personas se sitúan en riesgo mínimo; basta con respetar el RGPD, evitar datos confidenciales en cuentas abiertas y mantener supervisión humana."
-          },
-          {
-            "q": "¿Cuándo obliga el AI Act a avisar explícitamente al cliente de que interactúa con una IA?",
-            "a": "Cuando el cliente conversa con un asistente automático visible en la web o recibe respuestas generadas automáticamente sin edición previa, conforme a las obligaciones de transparencia del reglamento europeo."
-          },
-          {
-            "q": "¿Qué exige la obligación de alfabetización en IA para pequeñas empresas?",
-            "a": "Que las personas que manejan herramientas de IA en la empresa reciban orientación práctica proporcional a su puesto sobre límites, verificación de resultados y protección de datos."
-          }
-        ]
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-25"
-    },
     {
       "id": "tech-h1-recipe-aijuris-revision-clausulas",
       "versionRef": "v1.5.0 / US-304 / US-306",
@@ -698,8 +670,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-12-11"
+      "used": true,
+      "queuedAt": "2026-12-11",
+      "executedAt": "2026-12-18"
     },
     {
       "id": "tech-h1-recipe-aidux-carteleria-ofertas-local",
@@ -841,6 +814,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-17"
+    },
+    {
+      "id": "tech-h1-diagram-auditoria-retenciones-autonomos",
+      "versionRef": "v1.5.0 / US-342",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama de flujo para auditoría local de retenciones e irpf en autónomos",
+      "rationale": "Incorpora un esquema visual estructurado al artículo sobre la limpieza de albaranes y facturas en origen, conectando el control de epígrafes con las hojas de cálculo abiertas para asegurar la soberanía de los datos contables sin coste adicional.",
+      "payload": {
+        "slug": "caza-de-errores-en-origen-limpieza-facturas-albaranes-locale",
+        "visualDiagram": {
+          "title": "Arquitectura local de coherencia tributaria y retenciones",
+          "nodes": [
+            {
+              "title": "Ingesta documental abierta",
+              "note": "Revisión inicial de facturas mediante plantillas de hoja de cálculo estándar sin dependencia de servidores externos"
+            },
+            {
+              "title": "Control cruzado de epígrafes",
+              "note": "Validación automática de tipos impositivos y retenciones aplicables según la actividad económica real del autónomo"
+            },
+            {
+              "title": "Consolidación para asesoría",
+              "note": "Generación del paquete documental limpio y coherente listo para el envío periódico al gestor fiscal"
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-18"
     }
   ]
 }

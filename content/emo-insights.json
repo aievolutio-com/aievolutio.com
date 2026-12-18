@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -49,7 +49,8 @@
     "tech-h1-faq-riesgos-aiworkers",
     "tech-h1-recipe-aivisio-revision-facturas",
     "tech-h1-diagram-ia-anticipar-tendencias-pyme",
-    "tech-h1-glossary-bloque-geo-ahorro-real"
+    "tech-h1-glossary-bloque-geo-ahorro-real",
+    "tech-h1-diagram-educacion-pensamiento-critico"
   ],
   "frontierLog": [
     {
@@ -330,6 +331,13 @@
       "topic": "Conciliación semiautomatizada en local de albaranes de almacén frente a líneas de pedido en hojas de cálculo abiertas para autónomos",
       "insight": "El cruce manual entre los albaranes físicos o en PDF de los proveedores y las líneas de pedido registradas consume horas de oficina en pequeños negocios. Mediante un flujo de software abierto ejecutado íntegramente en el equipo local, es posible extraer los campos clave y cruzar los datos de forma estructurada para que el autónomo verifique las discrepancias de cantidades o precios antes de pasarlo a la asesoría, sin enviar ningún documento corporativo a servidores externos.",
       "roadmapImpact": "Optimiza la célula transform en el área de gestión documental de baja complejidad, ofreciendo un caso práctico de validación administrativa sin coste en licencias y con total soberanía de datos.",
+      "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-18",
+      "topic": "Auditoría local de retenciones e irpf en facturas de autónomos mediante plantillas de hoja de cálculo abiertas y control de epígrafes",
+      "insight": "Muchos autónomos en España cometen errores recurrentes al aplicar los tipos de retención de IRPF correctos según su actividad o el perfil del cliente (b2b frente a b2c) al preparar el trimestre, acumulando incidencias que la gestoría debe corregir manualmente. Utilizando una plantilla de hoja de cálculo abierta combinada con reglas lógicas locales, es posible verificar de forma totalmente gratuita y sin enviar datos a la nube si las facturas emitidas y recibidas contienen los porcentajes legales vigentes, asegurando una revisión humana estructurada antes de la presentación fiscal.",
+      "roadmapImpact": "Optimiza el ciclo documental previo a la asesoría fiscal mediante un control de coherencia tributaria en local, reduciendo fricciones administrativas y garantizando la soberanía de los datos contables de los autónomos españoles bajo un coste cero.",
       "leadAgent": "AIDux"
     }
   ],
@@ -1231,6 +1239,13 @@
       "versionRef": "v1.5.0 / US-401",
       "title": "Ampliación de glosario llano sobre bloques GEO y ahorro real en oficios",
       "summary": "Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
+    },
+    {
+      "date": "2026-12-18",
+      "id": "tech-h1-diagram-educacion-pensamiento-critico",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Diagrama de arquitectura para el fomento del pensamiento crítico frente a respuestas automatizadas",
+      "summary": "Incorporado diagrama SVG nativo «Flujo de validación humana frente a la respuesta generada» en 2026-11-27-educacion-pensamiento-critico-hogar-cuestionar-ia.json."
     }
   ]
 }

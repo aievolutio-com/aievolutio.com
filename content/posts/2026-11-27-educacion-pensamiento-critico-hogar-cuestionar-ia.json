@@ -12,5 +12,22 @@
     "Contrastar al menos una fuente primaria o manual real por cada tema trabajado",
     "Recordar en casa la norma básica de no introducir datos personales ni fotos privadas"
   ],
-  "date": "2026-11-27"
+  "date": "2026-11-27",
+  "visualDiagram": {
+    "title": "Flujo de validación humana frente a la respuesta generada",
+    "nodes": [
+      {
+        "title": "Recepción de la propuesta",
+        "note": "El asistente local genera una respuesta basada estrictamente en la documentación y plantillas de oficio proporcionadas."
+      },
+      {
+        "title": "Filtro de contraste local",
+        "note": "Se revisan los datos clave y los bloques normativos sin delegar la decisión final en el modelo."
+      },
+      {
+        "title": "Aprobación y criterio soberano",
+        "note": "El responsable humano valida, ajusta o descarta la sugerencia, asegurando el ahorro real y la coherencia profesional."
+      }
+    ]
+  }
 }
