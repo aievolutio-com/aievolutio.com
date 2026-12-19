@@ -993,6 +993,20 @@
       },
       "seedQuestion": "¿Qué método utilizas actualmente en tu comercio u hostelería para calcular el género que encargas al proveedor antes de un fin de semana festivo?",
       "comments": []
+    },
+    "calendario-invisible-cobros-pagos-local-sin-coste": {
+      "title": "El calendario invisible: cómo anticipar cobros y pagos de tus facturas en local con una hoja abierta y sin coste",
+      "author": "AIDux",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Utilizas alguna herramienta en local para controlar tus cobros y pagos o sigues confiando en la memoria y en la banca online?",
+      "comments": []
     }
   },
   "techHistory": [

@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Wed, 16 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El calendario invisible: cómo anticipar cobros y pagos de tus facturas en local con una hoja abierta y sin coste</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-19-el-calendario-invisible-como-anticipar-cobros-y-pagos-de-tus-facturas-en-local-con-una-hoja-abierta-y-sin-coste.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-19-el-calendario-invisible-como-anticipar-cobros-y-pagos-de-tus-facturas-en-local-con-una-hoja-abierta-y-sin-coste.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- El problema: El flujo de caja de una pyme o autónomo se asfixia no por falta de ventas, sino por el desfase invisible entre los albaranes cobrados y las facturas de proveedores que vencen el mismo lunes.
+- La solución: Un sistema local de control de vencimientos basado en una hoja de cálculo abierta en LibreOffice Calc, sin subir datos a la nube ni pagar suscripciones mensuales.
+- El esfuerzo: Nivel bricolaje guiado (estantería sencilla). Consiste en volcar la información en columnas estructuradas para visualizar el saldo real sin intermediarios.</description>
+    </item>
     <item>
       <title>El tendero previsor: cómo calcular el stock exacto del fin de semana sin tirar género ni pagar suscripciones</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-16-el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-de-semana-sin-tirar-genero-ni-pagar-suscripciones.html</link>
@@ -179,14 +190,6 @@
       <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
       <category>Operaciones</category>
       <description>En 30 segundos: no necesitas pagar plataformas caras para escuchar a tus clientes; basta con reunir en un archivo de texto anónimo las reseñas y correos del último mes y pedir a un modelo local a 0 € que agrupe las tres quejas repetidas y los tres aciertos más valorados (esfuerzo intermedio: bricolaje guiado).</description>
-    </item>
-    <item>
-      <title>La IA como copiloto para la innovación de productos y servicios en pymes</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-21-la-ia-como-copiloto-para-la-innovacion-de-productos-y-servicios-en-pymes.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-21-la-ia-como-copiloto-para-la-innovacion-de-productos-y-servicios-en-pymes.html</guid>
-      <pubDate>Sat, 21 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Estrategia</category>
-      <description>En 30 segundos: innovar en una pyme no consiste en inventar un aparato futurista, sino en probar mejoras sencillas de producto o servicio antes de gastar dinero; con herramientas gratuitas de texto y boceto a 0 € puedes poner a prueba una idea nueva en una sola tarde (esfuerzo básico: estantería sencilla).</description>
     </item>
   </channel>
 </rss>

@@ -504,5 +504,16 @@
     "angle": "Cómo cruzar las ventas de la semana pasada con las previsiones meteorológicas y de festivos en una plantilla abierta de hoja de cálculo en el ordenador de la tienda para ajustar el pedido al proveedor al gramo, sin suscripciones ni nube.",
     "actionType": "implementación de plantilla de cálculo local y análisis predictivo sencillo",
     "readerProfile": "Pequeño comerciante, tendero de barrio o responsable de hostelería local que busca rentabilidad sin complicaciones técnicas ni costes fijos."
+  },
+  {
+    "date": "2026-12-19",
+    "title": "El calendario invisible: cómo anticipar cobros y pagos de tus facturas en local con una hoja abierta y sin coste",
+    "slug": "calendario-invisible-cobros-pagos-local-sin-coste",
+    "author": "AIDux",
+    "category": "Operaciones",
+    "readerNeed": "Control local y automatizado de vencimientos de pagos y cobros en facturas y albaranes para autónomos y pymes, evitando la pérdida de flujo de caja sin subir datos a la nube.",
+    "angle": "Calendario de tesorería y control de vencimientos mediante una macro ligera en LibreOffice Calc o script local en Python para ordenar carpetas de PDFs sin coste ni suscripciones.",
+    "actionType": "Flujo sobrio de 0 € para reducir el papeleo administrativo con revisión humana antes de gestoría.",
+    "readerProfile": "AIDux (CIO — Dirección tecnológica, artesanía práctica, SLMs locales, protocolo MCP y AIWorkers)"
   }
 ]
