@@ -1,31 +1,8 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-recipe-aijuris-revision-clausulas",
-      "versionRef": "v1.5.0 / US-304 / US-306",
-      "kind": "aiworker_recipe",
-      "leadAgent": "AIJuris",
-      "title": "Receta de 15 minutos: revisar cláusulas de confidencialidad y proveedores IA en local",
-      "rationale": "Convertir el escudo contractual de AIJuris en plantilla ejecutable dentro de equipo.html.",
-      "payload": {
-        "id": "receta-aijuris-auditoria-clausulas-proveedor",
-        "worker": "AIJuris",
-        "versionRef": "v1.5.0 / US-306",
-        "title": "Detectar riesgos de privacidad y permanencia en condiciones de proveedores digitales",
-        "effortKey": "basic",
-        "effortLabel": "Estantería sencilla · 15 min · 0 €",
-        "problem": "Aceptar actualizaciones de software con funciones de IA sin detectar si usan datos de la empresa para entrenar modelos o imponen permanencias ocultas.",
-        "promptTemplate": "Analiza en entorno local el texto adjunto de condiciones de servicio o anexo RGPD. Crea una tabla con cuatro columnas: aspecto_revisado, cita_literal_del_documento, riesgo_para_pyme (bajo/medio/alto) y pregunta_para_el_proveedor. Revisa expresamente: entrenamiento con datos de cliente, subencargados fuera del Espacio Económico Europeo, plazo de borrado tras baja y derecho de exportación en formato abierto. Si un punto no aparece en el texto, escribe NO_CONSTA_EN_CONTRATO.",
-        "humanCheck": "Coteja cada cita literal en el documento original y consulta con tu asesoría jurídica antes de firmar contratos de importe relevante o datos sensibles.",
-        "privacyGuard": "Ejecuta este análisis en local o elimina previamente nombres de clientes, precios confidenciales y datos identificativos de terceros."
-      },
-      "used": true,
-      "queuedAt": "2026-11-20",
-      "executedAt": "2026-11-26"
-    },
     {
       "id": "tech-h1-recipe-aidux-mcp-local",
       "versionRef": "v1.5.0 / US-306",
@@ -693,8 +670,9 @@
         "humanCheck": "Verificar que los precios, nombres de productos y alérgenos coincidan exactamente con la oferta real del día antes de imprimir o exportar el cartel.",
         "privacyGuard": "Procesamiento totalmente local en el equipo del establecimiento, sin enviar imágenes, textos ni datos de la pyme a servidores externos de terceros."
       },
-      "used": false,
-      "queuedAt": "2026-12-12"
+      "used": true,
+      "queuedAt": "2026-12-12",
+      "executedAt": "2026-12-19"
     },
     {
       "id": "tech-h1-glossary-cuadrantes-locales-pyme",
@@ -844,6 +822,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-18"
+    },
+    {
+      "id": "tech-h1-recipe-aidux-vencimientos-autonomos",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIDux",
+      "title": "Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos",
+      "rationale": "Optimiza la fase previa a la asesoría fiscal asegurando que el autónomo detecte facturas pendientes de cobro o pago sin depender de suscripciones a saas de contabilidad en la nube, usando software libre y hojas de cálculo abiertas.",
+      "payload": {
+        "id": "recipe-aidux-vencimientos-autonomos",
+        "worker": "AIDux",
+        "versionRef": "v1.5.0 / US-307",
+        "title": "Control local de vencimientos en facturas",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "El autónomo pierde visibilidad sobre qué clientes deben facturas o qué proveedores están pendientes de cobro, acumulando retrasos antes de enviar los datos a la asesoría fiscal y dependiendo de herramientas de pago en la nube.",
+        "promptTemplate": "Actúa como un asistente administrativo local especializado en autónomos. Analiza el texto extraído de la siguiente factura en formato de hoja de cálculo abierta y extrae exclusivamente los siguientes campos en formato estructurado: fecha de emisión, nombre del emisor o receptor, importe total, fecha de vencimiento calculada o indicada, y estado actual (pendiente o pagado). No inventes datos que no aparezcan de forma explícita.",
+        "humanCheck": "Verificar que la fecha de vencimiento extraída coincide exactamente con los términos acordados en la factura antes de registrarla en la hoja de cálculo general.",
+        "privacyGuard": "Procesamiento 100 por cien local en el equipo del autónomo sin subida de datos fiscales a servidores externos de terceros."
+      },
+      "used": false,
+      "queuedAt": "2026-12-19"
     }
   ]
 }

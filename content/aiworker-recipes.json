@@ -142,5 +142,17 @@
     "promptTemplate": "Actúa como AIVisio, el asistente visual y documental especializado en entornos locales de pymes. Analiza la carpeta local seleccionada de facturas y genera una tabla en formato de hoja de cálculo abierta que liste: 1) Nombre del archivo, 2) NIF/CIF detectado, 3) Formato y validez sintáctica del identificador fiscal, 4) Posibles duplicidades por importe y emisor. No envíes ningún dato fuera del entorno local.",
     "humanCheck": "El usuario revisa la tabla generada en la hoja de cálculo abierta y valida los avisos de nif incorrecto o duplicados antes de exportar el paquete definitivo para su gestoría.",
     "privacyGuard": "Procesamiento estrictamente local sobre los archivos de la carpeta designada, sin conectores externos ni transferencia de datos fiscales a servicios en la nube."
+  },
+  {
+    "id": "tech-h1-recipe-aidux-carteleria-ofertas-local",
+    "worker": "AIDux",
+    "versionRef": "v1.5.0 / US-307",
+    "title": "Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 15 min · 0 €",
+    "problem": "Los comercios de proximidad y los establecimientos de hostelería pierden un tiempo valioso diseñando carteles de ofertas y menús diarios desde cero o dependiendo de servicios externos de pago para comunicaciones visuales básicas.",
+    "promptTemplate": "Actúa como asistente de comunicación visual local para una pyme. A partir del siguiente texto de oferta o menú diario: [TEXTO_USUARIO], genera un diseño estructurado utilizando exclusivamente plantillas abiertas en formato vectorial o texto plano compatibles con herramientas libres de diseño local, manteniendo una jerarquía visual clara, tipografía legible a distancia y un tono sobrio y profesional.",
+    "humanCheck": "Verificar que los precios, nombres de productos y alérgenos coincidan exactamente con la oferta real del día antes de imprimir o exportar el cartel.",
+    "privacyGuard": "Procesamiento totalmente local en el equipo del establecimiento, sin enviar imágenes, textos ni datos de la pyme a servidores externos de terceros."
   }
 ]

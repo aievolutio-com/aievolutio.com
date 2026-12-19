@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-19",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -50,7 +50,8 @@
     "tech-h1-recipe-aivisio-revision-facturas",
     "tech-h1-diagram-ia-anticipar-tendencias-pyme",
     "tech-h1-glossary-bloque-geo-ahorro-real",
-    "tech-h1-diagram-educacion-pensamiento-critico"
+    "tech-h1-diagram-educacion-pensamiento-critico",
+    "tech-h1-recipe-aidux-carteleria-ofertas-local"
   ],
   "frontierLog": [
     {
@@ -338,6 +339,13 @@
       "topic": "Auditoría local de retenciones e irpf en facturas de autónomos mediante plantillas de hoja de cálculo abiertas y control de epígrafes",
       "insight": "Muchos autónomos en España cometen errores recurrentes al aplicar los tipos de retención de IRPF correctos según su actividad o el perfil del cliente (b2b frente a b2c) al preparar el trimestre, acumulando incidencias que la gestoría debe corregir manualmente. Utilizando una plantilla de hoja de cálculo abierta combinada con reglas lógicas locales, es posible verificar de forma totalmente gratuita y sin enviar datos a la nube si las facturas emitidas y recibidas contienen los porcentajes legales vigentes, asegurando una revisión humana estructurada antes de la presentación fiscal.",
       "roadmapImpact": "Optimiza el ciclo documental previo a la asesoría fiscal mediante un control de coherencia tributaria en local, reduciendo fricciones administrativas y garantizando la soberanía de los datos contables de los autónomos españoles bajo un coste cero.",
+      "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-19",
+      "topic": "Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos mediante hojas de cálculo abiertas y software libre",
+      "insight": "Muchos autónomos pierden el control del flujo de caja entre albaranes dispersos y facturas con distintos plazos de vencimiento. Mediante una macro ligera en LibreOffice Calc o un script básico en Python ejecutado en local, es posible escanear una carpeta de PDFs, extraer las fechas límite y los importes, y ordenarlos en un calendario de tesorería sin subir ningún dato financiero a servidores externos.",
+      "roadmapImpact": "Optimiza la fase previa a la asesoría fiscal asegurando que el autónomo detecte facturas pendientes de cobro o pago sin depender de suscripciones a SaaS de contabilidad en la nube.",
       "leadAgent": "AIDux"
     }
   ],
@@ -1246,6 +1254,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Diagrama de arquitectura para el fomento del pensamiento crítico frente a respuestas automatizadas",
       "summary": "Incorporado diagrama SVG nativo «Flujo de validación humana frente a la respuesta generada» en 2026-11-27-educacion-pensamiento-critico-hogar-cuestionar-ia.json."
+    },
+    {
+      "date": "2026-12-19",
+      "id": "tech-h1-recipe-aidux-carteleria-ofertas-local",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas",
+      "summary": "Añadida nueva receta operativa «Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas» (AIDux) a equipo.html#recetas-aiworkers."
     }
   ]
 }
