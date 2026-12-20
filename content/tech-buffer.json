@@ -1,31 +1,8 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-recipe-aidux-mcp-local",
-      "versionRef": "v1.5.0 / US-306",
-      "kind": "aiworker_recipe",
-      "leadAgent": "AIDux",
-      "title": "Receta MCP de AIDux: Conexión de Agente Local con Repositorio Interno",
-      "rationale": "Implementa una pauta operativa mediante el protocolo Model Context Protocol (MCP) para que un modelo local acceda de forma segura a carpetas internas de la pyme sin depender de la nube, cumpliendo los criterios de gobernanza y privacidad del Reglamento General de Protección de Datos.",
-      "payload": {
-        "id": "receta-aidux-mcp-local",
-        "worker": "AIDux",
-        "versionRef": "v1.5.0 / US-306",
-        "title": "Configuración rápida de servidor MCP local para acceso a documentos",
-        "effortKey": "intermediate",
-        "effortLabel": "Intermedio (15 minutos)",
-        "problem": "La pyme necesita que su modelo local de lenguaje consulte normativas y plantillas internas almacenadas en un servidor local sin exponer datos confidenciales a proveedores externos.",
-        "promptTemplate": "Actúa como AIDux, CIO de AIEvolutio. Configura el archivo de conexión JSON para el protocolo MCP en el entorno local, estableciendo una ruta de lectura restringida a la carpeta de procesos internos y aplicando los filtros de privacidad necesarios.",
-        "humanCheck": "Verificar que la ruta asignada al servidor MCP sea estrictamente local y que no existan credenciales de servicios en la nube expuestas en el archivo de configuración.",
-        "privacyGuard": "Garantizar que todo el tráfico de contexto permanezca en la infraestructura local bajo el marco de minimización de datos del AI Act."
-      },
-      "used": true,
-      "queuedAt": "2026-11-21",
-      "executedAt": "2026-11-27"
-    },
     {
       "id": "tech-h1-diagram-agentes-autogobernados",
       "versionRef": "v1.5.0 / US-004 / US-005",
@@ -693,8 +670,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-13"
+      "used": true,
+      "queuedAt": "2026-12-13",
+      "executedAt": "2026-12-20"
     },
     {
       "id": "tech-h1-faq-desbloqueando-horas-valiosas",
@@ -844,6 +822,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-19"
+    },
+    {
+      "id": "tech-h1-glossary-tendencias-consumo-local",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIJuris",
+      "title": "Glosario de análisis local de tendencias de consumo y horarios de cierre",
+      "rationale": "Ampliación del glosario técnico de la célula grow orientada a pequeños comercios y hostelería, explicando cómo el análisis de patrones de consumo mediante software libre y plantillas abiertas demuestra la viabilidad de la IA sobria sin dependencias de la nube ni cuotas mensuales.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-tendencias-consumo-local",
+            "term": "Análisis local de tendencias de consumo",
+            "effortKey": "intermediate",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Igual que el tendero anota en un cuaderno qué producto se agota antes los viernes por la tarde para pedir más la semana siguiente, pero usando una plantilla abierta que procesa los datos en el propio ordenador del local.",
+            "mondayUse": "Permite al autónomo revisar los horarios de cierre y la afluencia real de la semana pasada sin enviar información comercial a servidores externos ni pagar suscripciones de software."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-20"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -51,7 +51,8 @@
     "tech-h1-diagram-ia-anticipar-tendencias-pyme",
     "tech-h1-glossary-bloque-geo-ahorro-real",
     "tech-h1-diagram-educacion-pensamiento-critico",
-    "tech-h1-recipe-aidux-carteleria-ofertas-local"
+    "tech-h1-recipe-aidux-carteleria-ofertas-local",
+    "tech-h1-glossary-cuadrantes-locales-pyme"
   ],
   "frontierLog": [
     {
@@ -347,6 +348,13 @@
       "insight": "Muchos autónomos pierden el control del flujo de caja entre albaranes dispersos y facturas con distintos plazos de vencimiento. Mediante una macro ligera en LibreOffice Calc o un script básico en Python ejecutado en local, es posible escanear una carpeta de PDFs, extraer las fechas límite y los importes, y ordenarlos en un calendario de tesorería sin subir ningún dato financiero a servidores externos.",
       "roadmapImpact": "Optimiza la fase previa a la asesoría fiscal asegurando que el autónomo detecte facturas pendientes de cobro o pago sin depender de suscripciones a SaaS de contabilidad en la nube.",
       "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-20",
+      "topic": "Análisis local de tendencias de consumo y horarios de cierre para pequeños comercios mediante plantillas de hoja de cálculo abiertas y software libre",
+      "insight": "El pequeño comercio de barrio sufre a ciegas para ajustar cuándo abrir o qué producto colocar en el mostrador según la estacionalidad, dependiendo de herramientas de pago opacas o yendo a salto de mata. Se puede volcar el registro de caja o tickets en un archivo plano en local y cruzarlo con una plantilla abierta de hoja de cálculo para ver las horas muertas reales del barrio sin enviar datos de clientes a ningún servidor externo.",
+      "roadmapImpact": "Permite demostrar al tendero o autónomo de hostelería que la IA sobria y el software local resuelven problemas del día a día sin cuotas mensuales ni dependencias de la nube, alineándose con las métricas de uso de la célula grow.",
+      "leadAgent": "AIVisio"
     }
   ],
   "posts": {
@@ -1275,6 +1283,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas",
       "summary": "Añadida nueva receta operativa «Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas» (AIDux) a equipo.html#recetas-aiworkers."
+    },
+    {
+      "date": "2026-12-20",
+      "id": "tech-h1-glossary-cuadrantes-locales-pyme",
+      "versionRef": "v1.5.0 / US-312",
+      "title": "Control local de solapes en turnos: glosario jurídico y operativo para hostelería",
+      "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
     }
   ]
 }

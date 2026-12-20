@@ -126,5 +126,13 @@
     "effortLabel": "Estantería sencilla · 15 min · 0 €",
     "analogy": "como aprovechar el papel sobrante de un albarán para hacer cuentas, en lugar de comprar una libreta nueva.",
     "mondayUse": "revisar las herramientas que ya tenemos instaladas en los ordenadores de la oficina antes de contratar suscripciones de pago."
+  },
+  {
+    "id": "term-cuadrante-solapes-local",
+    "term": "control local de solapes en turnos",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería intermedia · 25 min · 0 €",
+    "analogy": "Igual que revisar con una regla física que dos mesas no ocupen el mismo espacio en el comedor, verificar en una hoja de cálculo abierta que ningún trabajador figure en dos puestos simultáneamente.",
+    "mondayUse": "Aplicar reglas de validación en plantillas de cuadrantes para evitar solapes horarios antes de publicar el calendario semanal de personal."
   }
 ]
