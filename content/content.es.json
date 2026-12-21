@@ -1847,6 +1847,16 @@
             "Mantener o descartar la herramienta tras catorce días según evidencia neta propia"
           ],
           "seedQuestion": "¿Cuál es la tarea semanal cuyo tiempo real nunca has cronometrado de principio a fin y sospechas que te pesa más de lo que parece?",
+          "faq": [
+            {
+              "q": "¿Cómo se puede medir el ahorro de tiempo real sin herramientas de pago en la nube?",
+              "a": "Mediante registros locales estandarizados en hojas de cálculo y scripts sencillos de python que auditan la frecuencia de ejecución de tareas repetitivas en el equipo."
+            },
+            {
+              "q": "¿Qué impacto tiene el pre-etiquetado documental local en el flujo de trabajo diario de la pyme?",
+              "a": "Reduce drásticamente el tiempo de búsqueda manual y agiliza la preparación de la información contable para el asesor externo con total cumplimiento del reglamento general de protección de datos."
+            }
+          ],
           "type": "post"
         },
         {

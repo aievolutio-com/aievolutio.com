@@ -1,39 +1,8 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-diagram-agentes-autogobernados",
-      "versionRef": "v1.5.0 / US-004 / US-005",
-      "kind": "article_diagram_enrichment",
-      "leadAgent": "AIJuris",
-      "title": "Diagrama SVG nativo para agentes locales autogobernados con AI Act y RGPD",
-      "rationale": "Completar el apoyo visual escaneable Bite-Snack-Meal del artículo publicado el 2026-11-20.",
-      "payload": {
-        "slug": "agentes-locales-auto-gobernados-autonomia-operativa-pymes-cu",
-        "visualDiagram": {
-          "title": "Ciclo de control en un agente local autogobernado",
-          "nodes": [
-            {
-              "title": "1. Regla previa",
-              "note": "Límites RGPD y permisos por carpeta"
-            },
-            {
-              "title": "2. Autoverificación",
-              "note": "Comprueba fuentes y formato antes de salir"
-            },
-            {
-              "title": "3. Firma humana",
-              "note": "Registro auditable y validación final"
-            }
-          ]
-        }
-      },
-      "used": true,
-      "queuedAt": "2026-11-27",
-      "executedAt": "2026-11-28"
-    },
     {
       "id": "tech-h1-faq-slm-locales-oficina",
       "versionRef": "v1.5.0 / US-005 / US-205",
@@ -694,8 +663,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-14"
+      "used": true,
+      "queuedAt": "2026-12-14",
+      "executedAt": "2026-12-21"
     },
     {
       "id": "tech-h1-recipe-aivisio-rotacion-stock",
@@ -844,6 +814,29 @@
       },
       "used": false,
       "queuedAt": "2026-12-20"
+    },
+    {
+      "id": "tech-h1-faq-desmitificando-ia-experimento",
+      "versionRef": "v1.5.0 / US-307",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Enriquecimiento de preguntas frecuentes para el artículo de desmitificación de la inteligencia artificial en equipos",
+      "rationale": "Ampliación de los contenidos del artículo sobre primeros experimentos con inteligencia artificial en equipos de trabajo, incorporando respuestas claras sobre costes, privacidad y curva de aprendizaje para pymes y comercios.",
+      "payload": {
+        "slug": "desmitificando-la-ia-la-guia-para-tu-primer-experimento-en-e",
+        "faq": [
+          {
+            "q": "¿Qué tipo de herramientas conviene probar primero en un equipo pequeño?",
+            "a": "Es recomendable empezar con herramientas orientadas a tareas repetitivas y de bajo riesgo, como la redacción de borradores, la estructuración de notas de reuniones o la clasificación de documentos internos, evitando automatizar procesos críticos de cara al cliente en la primera fase."
+          },
+          {
+            "q": "¿Cómo afecta la implementación de estos sistemas a la privacidad de los datos locales?",
+            "a": "Utilizando soluciones basadas en software libre y ejecución local o con acuerdos estrictos de soberanía de datos, se garantiza que la información sensible de la pyme no abandona los servidores propios ni se utiliza para entrenar modelos externos."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-21"
     }
   ]
 }

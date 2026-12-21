@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-21",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -52,7 +52,8 @@
     "tech-h1-glossary-bloque-geo-ahorro-real",
     "tech-h1-diagram-educacion-pensamiento-critico",
     "tech-h1-recipe-aidux-carteleria-ofertas-local",
-    "tech-h1-glossary-cuadrantes-locales-pyme"
+    "tech-h1-glossary-cuadrantes-locales-pyme",
+    "tech-h1-faq-desbloqueando-horas-valiosas"
   ],
   "frontierLog": [
     {
@@ -354,6 +355,13 @@
       "topic": "Análisis local de tendencias de consumo y horarios de cierre para pequeños comercios mediante plantillas de hoja de cálculo abiertas y software libre",
       "insight": "El pequeño comercio de barrio sufre a ciegas para ajustar cuándo abrir o qué producto colocar en el mostrador según la estacionalidad, dependiendo de herramientas de pago opacas o yendo a salto de mata. Se puede volcar el registro de caja o tickets en un archivo plano en local y cruzarlo con una plantilla abierta de hoja de cálculo para ver las horas muertas reales del barrio sin enviar datos de clientes a ningún servidor externo.",
       "roadmapImpact": "Permite demostrar al tendero o autónomo de hostelería que la IA sobria y el software local resuelven problemas del día a día sin cuotas mensuales ni dependencias de la nube, alineándose con las métricas de uso de la célula grow.",
+      "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-21",
+      "topic": "Generación local de respuestas a reseñas de clientes para comercios y hostelería mediante plantillas estructuradas y software libre sin nube",
+      "insight": "En el comercio de barrio y la hostelería, responder a las reseñas de Google Maps quita tiempo y a menudo se hace tarde y mal. Con una plantilla de texto plano en local y un modelo abierto ejecutado en el propio ordenador, el dependiente o encargado puede redactar respuestas educadas, adaptadas al comentario (positivo o una queja por un retraso) en segundos, sin enviar datos de clientes a servidores externos ni pagar suscripciones mensuales.",
+      "roadmapImpact": "Permite al agente AIVisio demostrar utilidad directa en mostrador, resolviendo una tarea repetitiva de reputación online con coste cero y soberanía total de datos para pequeños negocios.",
       "leadAgent": "AIVisio"
     }
   ],
@@ -1290,6 +1298,13 @@
       "versionRef": "v1.5.0 / US-312",
       "title": "Control local de solapes en turnos: glosario jurídico y operativo para hostelería",
       "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
+    },
+    {
+      "date": "2026-12-21",
+      "id": "tech-h1-faq-desbloqueando-horas-valiosas",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Ampliación de preguntas frecuentes sobre la medición del impacto en automatización para pymes",
+      "summary": "Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-09-29-desbloqueando-horas-valiosas-una-guia-practica-para-medir-el.json."
     }
   ]
 }
