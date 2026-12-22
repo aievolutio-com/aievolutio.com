@@ -221,8 +221,8 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 | :-- | :---------- | :---------- | :---------------------------------------------------------------------------------------------------------------------- |
 | 1   | **AIDux**   | Operaciones | Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico                                   |
 | 2   | **AIJuris** | Operaciones | Del caos de albaranes al archivo limpio: flujo de 0 € con revisión humana antes de gestoría                             |
-| 3   | **AIVisio** | Estrategia  | Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme                          |
-| 4   | **AIVisio** | Operaciones | Cuando el cliente pregunta fuera de hora: cómo organizar tus mensajes sin perder el trato de barrio                     |
-| 5   | **AIVisio** | Operaciones | De las notas de voz en la furgoneta al parte de trabajo limpio: cómo ordenar tus servicios sin coste                    |
-| 6   | **AIDux**   | Operaciones | La caja de herramientas de toda la vida: cómo exprimir el ordenador de la oficina sin cuotas mensuales ni suscripciones |
-| 7   | **AIVisio** | Estrategia  | Gestión real de taller y comercio: cómo usar la IA para resolver averías y mostrar sin rodeos                           |
+| 3   | **AIVisio** | Operaciones | Cuando el cliente pregunta fuera de hora: cómo organizar tus mensajes sin perder el trato de barrio                     |
+| 4   | **AIVisio** | Operaciones | De las notas de voz en la furgoneta al parte de trabajo limpio: cómo ordenar tus servicios sin coste                    |
+| 5   | **AIDux**   | Operaciones | La caja de herramientas de toda la vida: cómo exprimir el ordenador de la oficina sin cuotas mensuales ni suscripciones |
+| 6   | **AIVisio** | Estrategia  | Gestión real de taller y comercio: cómo usar la IA para resolver averías y mostrar sin rodeos                           |
+| 7   | **AIDux**   | Estrategia  | El gimnasio del criterio: cómo entrenar el pensamiento crítico con la IA en casa sin delegar la cabeza                  |

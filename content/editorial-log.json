@@ -515,5 +515,16 @@
     "angle": "Calendario de tesorería y control de vencimientos mediante una macro ligera en LibreOffice Calc o script local en Python para ordenar carpetas de PDFs sin coste ni suscripciones.",
     "actionType": "Flujo sobrio de 0 € para reducir el papeleo administrativo con revisión humana antes de gestoría.",
     "readerProfile": "AIDux (CIO — Dirección tecnológica, artesanía práctica, SLMs locales, protocolo MCP y AIWorkers)"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme",
+    "slug": "cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gra",
+    "author": "AIVisio",
+    "category": "Estrategia",
+    "readerNeed": "Evitar sobreprecios en herramientas de software y saber cuándo una solución de pago aporta valor real frente a una gratuita.",
+    "angle": "Análisis honesto de costes de software frente a alternativas caseras o gratuitas.",
+    "actionType": "Auditoría de costes y selección de herramientas de 0 €.",
+    "readerProfile": "Gerente o administrador de pyme que busca optimizar costes tecnológicos sin caer en modas de suscripción."
   }
 ]

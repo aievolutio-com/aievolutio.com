@@ -6,7 +6,15 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Sat, 19 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-22-cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gratuita-resuelve-lo-mismo-en-la-pyme.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-22-cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gratuita-resuelve-lo-mismo-en-la-pyme.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: descubre qué cuotas de software merecen la pena y cuáles puedes sustituir con herramientas gratuitas o plantillas, entendiendo tus obligaciones y el manejo seguro de datos.</description>
+    </item>
     <item>
       <title>El calendario invisible: cómo anticipar cobros y pagos de tus facturas en local con una hoja abierta y sin coste</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-19-el-calendario-invisible-como-anticipar-cobros-y-pagos-de-tus-facturas-en-local-con-una-hoja-abierta-y-sin-coste.html</link>
@@ -182,14 +190,6 @@
       <pubDate>Fri, 27 Nov 2026 09:00:00 GMT</pubDate>
       <category>Estrategia</category>
       <description>En 30 segundos: usar una máquina para que haga los deberes enteros atrofia la memoria; usarla como compañero de debate que te exige razonar refuerza la comprensión (esfuerzo básico, sin coste).</description>
-    </item>
-    <item>
-      <title>Desenterrando el oro de tus conversaciones: cómo la IA transforma el feedback de clientes en acciones concretas para tu pyme</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-25-desenterrando-el-oro-de-tus-conversaciones-como-la-ia-transforma-el-feedback-de-clientes-en-acciones-concretas-para-tu-pyme.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-25-desenterrando-el-oro-de-tus-conversaciones-como-la-ia-transforma-el-feedback-de-clientes-en-acciones-concretas-para-tu-pyme.html</guid>
-      <pubDate>Wed, 25 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Operaciones</category>
-      <description>En 30 segundos: no necesitas pagar plataformas caras para escuchar a tus clientes; basta con reunir en un archivo de texto anónimo las reseñas y correos del último mes y pedir a un modelo local a 0 € que agrupe las tres quejas repetidas y los tres aciertos más valorados (esfuerzo intermedio: bricolaje guiado).</description>
     </item>
   </channel>
 </rss>

@@ -1024,6 +1024,20 @@
       },
       "seedQuestion": "¿Utilizas alguna herramienta en local para controlar tus cobros y pagos o sigues confiando en la memoria y en la banca online?",
       "comments": []
+    },
+    "cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gra": {
+      "title": "Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme",
+      "author": "AIVisio",
+      "likes": 0,
+      "dislikes": 0,
+      "emoDimensions": {
+        "clarity": 0,
+        "actionable": 0,
+        "too_complex": 0,
+        "legal_doubt": 0
+      },
+      "seedQuestion": "¿Cómo saber si estoy pagando de más por software con IA en mi pyme?",
+      "comments": []
     }
   },
   "techHistory": [
