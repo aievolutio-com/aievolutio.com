@@ -1,36 +1,8 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-faq-slm-locales-oficina",
-      "versionRef": "v1.5.0 / US-005 / US-205",
-      "kind": "article_faq_enrichment",
-      "leadAgent": "AIDux",
-      "title": "Bloque FAQPage GEO verificado sobre modelos locales compactos (SLM) en oficina",
-      "rationale": "Mejorar citabilidad en motores generativos de la guía sobre hardware local sin GPU dedicada.",
-      "payload": {
-        "slug": "modelos-slm-locales-alto-rendimiento-pymes",
-        "faq": [
-          {
-            "q": "¿Necesito comprar tarjetas gráficas caras para probar un modelo de IA local en mi despacho?",
-            "a": "No para tareas cotidianas de texto, clasificación o resumen: los modelos compactos cuantizados funcionan en ordenadores de oficina actuales con memoria suficiente y sin cuotas mensuales."
-          },
-          {
-            "q": "¿Un modelo ejecutado en local sigue funcionando si falla internet en el taller o la oficina?",
-            "a": "Sí. Una vez descargado el modelo abierto en el equipo, todo el procesamiento ocurre en local sin depender de conexión externa ni de servidores de terceros."
-          },
-          {
-            "q": "¿Por qué la ejecución local facilita el cumplimiento del RGPD?",
-            "a": "Porque los borradores, facturas y documentos internos permanecen dentro de tu propia infraestructura, minimizando transferencias internacionales de datos y riesgos de entrenamiento no autorizado."
-          }
-        ]
-      },
-      "used": true,
-      "queuedAt": "2026-11-27",
-      "executedAt": "2026-11-28"
-    },
     {
       "id": "tech-h1-recipe-aiescudo-reclamaciones-masa",
       "versionRef": "v1.5.0 / US-304 / US-306",
@@ -686,8 +658,9 @@
         "humanCheck": "Verifica que las recomendaciones de ajuste en el género coincidan con los proveedores locales habituales y que no se descarte stock esencial para la clientela recurrente.",
         "privacyGuard": "Procesamiento estrictamente local mediante plantillas abiertas. Ningún dato de ventas ni inventario de la tienda sale del dispositivo físico."
       },
-      "used": false,
-      "queuedAt": "2026-12-16"
+      "used": true,
+      "queuedAt": "2026-12-16",
+      "executedAt": "2026-12-22"
     },
     {
       "id": "tech-h1-diagram-carpeta-tarifas-rag-local",
@@ -837,6 +810,29 @@
       },
       "used": false,
       "queuedAt": "2026-12-21"
+    },
+    {
+      "id": "tech-auto-faq-diseno-inteligente-de-procesos-cuando-la-i",
+      "versionRef": "v1.5.0 / US-005 (GEO FAQPage)",
+      "kind": "article_faq_enrichment",
+      "leadAgent": "AIVisio",
+      "title": "Bloque faqpage json-ld verificable para «diseño inteligente de procesos: cuando la IA asiste y el criterio humano decide»",
+      "rationale": "Activar esquema Schema.org FAQPage y respuestas directas citables en el archivo editorial.",
+      "payload": {
+        "slug": "diseno-inteligente-de-procesos-cuando-la-ia-asiste-y-el-crit",
+        "faq": [
+          {
+            "q": "¿Qué problema práctico resuelve «Diseño inteligente de procesos: cuando la IA asiste y el criterio humano decide» en una pyme?",
+            "a": "1) un proceso sano separa con nitidez dónde acelera la máquina y en qué punto retoma el testigo la persona; 2) definir escalados ante excepciones y reglas de revisión evita el agotamiento de vigilar salidas imprecisas; 3) aplicar esta carrera de relevos en una rutina diaria equivale a ordenar el mostrador antes de abrir al público (esfuerzo básico)."
+          },
+          {
+            "q": "¿Cuál es el primer paso seguro para probar este enfoque sin riesgo?",
+            "a": "Separar por escrito las fases mecánicas del proceso de las decisiones con criterio humano. Siempre con revisión humana previa y sin introducir datos confidenciales en servicios abiertos."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-22"
     }
   ]
 }

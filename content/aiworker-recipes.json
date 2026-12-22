@@ -154,5 +154,17 @@
     "promptTemplate": "Actúa como asistente de comunicación visual local para una pyme. A partir del siguiente texto de oferta o menú diario: [TEXTO_USUARIO], genera un diseño estructurado utilizando exclusivamente plantillas abiertas en formato vectorial o texto plano compatibles con herramientas libres de diseño local, manteniendo una jerarquía visual clara, tipografía legible a distancia y un tono sobrio y profesional.",
     "humanCheck": "Verificar que los precios, nombres de productos y alérgenos coincidan exactamente con la oferta real del día antes de imprimir o exportar el cartel.",
     "privacyGuard": "Procesamiento totalmente local en el equipo del establecimiento, sin enviar imágenes, textos ni datos de la pyme a servidores externos de terceros."
+  },
+  {
+    "id": "aivisio-rotacion-stock",
+    "worker": "AIVisio",
+    "versionRef": "v1.5.0 / US-310",
+    "title": "Control local de mermas y rotación de temporada en comercio de barrio",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 25 min · 0 €",
+    "problem": "El pequeño comercio de barrio sufre pérdidas recurrentes por acumulación de género perecedero o de temporada que no rota al ritmo esperado, afectando directamente a la caja diaria.",
+    "promptTemplate": "Actúa como AIVisio, asistente analítico especializado en comercio local. Analiza la siguiente plantilla de hoja de cálculo abierta con el registro de entradas, ventas y mermas semanales. Identifica qué referencias muestran estancamiento superior al ciclo habitual y sugiere un ajuste prudente en el pedido de la próxima semana, manteniendo el control local de los datos.",
+    "humanCheck": "Verifica que las recomendaciones de ajuste en el género coincidan con los proveedores locales habituales y que no se descarte stock esencial para la clientela recurrente.",
+    "privacyGuard": "Procesamiento estrictamente local mediante plantillas abiertas. Ningún dato de ventas ni inventario de la tienda sale del dispositivo físico."
   }
 ]

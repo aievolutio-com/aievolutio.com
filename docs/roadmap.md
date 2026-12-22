@@ -186,7 +186,6 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 | Fecha      | ID de paso técnico                                | Referencia del roadmap | Mejora verificable aplicada en producción                                                                                                                                    |
 | :--------- | :------------------------------------------------ | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-12 | `tech-h1-recipe-aidux-clasificador-facturas`      | v1.5.0 / US-307        | Añadida nueva receta operativa «Clasificador y nombramiento local de facturas para autónomos» (AIDux) a equipo.html#recetas-aiworkers.                                       |
 | 2026-12-13 | `tech-h1-glossary-sincronizacion-bancaria-sobria` | v1.5.0 / US-307        | Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
 | 2026-12-14 | `tech-h1-faq-riesgos-aiworkers`                   | v1.5.0 / US-307        | Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-08-03-riesgos-y-ventajas-de-los-aiworkers-en-las-organizaciones.json.                                    |
 | 2026-12-16 | `tech-h1-recipe-aivisio-revision-facturas`        | v1.5.0 / US-307        | Añadida nueva receta operativa «Auditoría local de facturas y validación de nif sin salir del disco duro» (AIVisio) a equipo.html#recetas-aiworkers.                         |
@@ -196,6 +195,7 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 | 2026-12-19 | `tech-h1-recipe-aidux-carteleria-ofertas-local`   | v1.5.0 / US-307        | Añadida nueva receta operativa «Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas» (AIDux) a equipo.html#recetas-aiworkers. |
 | 2026-12-20 | `tech-h1-glossary-cuadrantes-locales-pyme`        | v1.5.0 / US-312        | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
 | 2026-12-21 | `tech-h1-faq-desbloqueando-horas-valiosas`        | v1.5.0 / US-307        | Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-09-29-desbloqueando-horas-valiosas-una-guia-practica-para-medir-el.json.                                 |
+| 2026-12-22 | `tech-h1-recipe-aivisio-rotacion-stock`           | v1.5.0 / US-310        | Añadida nueva receta operativa «Control local de mermas y rotación de temporada en comercio de barrio» (AIVisio) a equipo.html#recetas-aiworkers.                            |
 
 ### 5.3. Colas regenerativas activas y gobierno SPM para revisión semanal (objetivo >= 7 técnico y >= 7 editorial)
 
@@ -205,15 +205,15 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 #### Próximas mejoras técnicas en cola
 
-| #   | ID                                                | Referencia      | Agente      | Mejora técnica preparada                                                                                             |
-| :-- | :------------------------------------------------ | :-------------- | :---------- | :------------------------------------------------------------------------------------------------------------------- |
-| 1   | `tech-h1-recipe-aivisio-rotacion-stock`           | v1.5.0 / US-310 | **AIVisio** | Optimización autónoma de rotación de stock y mermas mediante hojas de cálculo abiertas                               |
-| 2   | `tech-h1-diagram-carpeta-tarifas-rag-local`       | v1.5.0 / US-307 | **AIVisio** | Arquitectura de validación documental local para la carpeta de tarifas                                               |
-| 3   | `tech-h1-glossary-conciliacion-albaranes-local`   | v1.5.0 / US-412 | **AIDux**   | Glosario experto: conciliación local de albaranes frente a hojas de cálculo abiertas                                 |
-| 4   | `tech-h1-diagram-auditoria-retenciones-autonomos` | v1.5.0 / US-342 | **AIJuris** | Diagrama de flujo para auditoría local de retenciones e irpf en autónomos                                            |
-| 5   | `tech-h1-recipe-aidux-vencimientos-autonomos`     | v1.5.0 / US-307 | **AIDux**   | Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos                              |
-| 6   | `tech-h1-glossary-tendencias-consumo-local`       | v1.5.0 / US-307 | **AIJuris** | Glosario de análisis local de tendencias de consumo y horarios de cierre                                             |
-| 7   | `tech-h1-faq-desmitificando-ia-experimento`       | v1.5.0 / US-307 | **AIVisio** | Enriquecimiento de preguntas frecuentes para el artículo de desmitificación de la inteligencia artificial en equipos |
+| #   | ID                                                         | Referencia                    | Agente      | Mejora técnica preparada                                                                                                  |
+| :-- | :--------------------------------------------------------- | :---------------------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------ |
+| 1   | `tech-h1-diagram-carpeta-tarifas-rag-local`                | v1.5.0 / US-307               | **AIVisio** | Arquitectura de validación documental local para la carpeta de tarifas                                                    |
+| 2   | `tech-h1-glossary-conciliacion-albaranes-local`            | v1.5.0 / US-412               | **AIDux**   | Glosario experto: conciliación local de albaranes frente a hojas de cálculo abiertas                                      |
+| 3   | `tech-h1-diagram-auditoria-retenciones-autonomos`          | v1.5.0 / US-342               | **AIJuris** | Diagrama de flujo para auditoría local de retenciones e irpf en autónomos                                                 |
+| 4   | `tech-h1-recipe-aidux-vencimientos-autonomos`              | v1.5.0 / US-307               | **AIDux**   | Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos                                   |
+| 5   | `tech-h1-glossary-tendencias-consumo-local`                | v1.5.0 / US-307               | **AIJuris** | Glosario de análisis local de tendencias de consumo y horarios de cierre                                                  |
+| 6   | `tech-h1-faq-desmitificando-ia-experimento`                | v1.5.0 / US-307               | **AIVisio** | Enriquecimiento de preguntas frecuentes para el artículo de desmitificación de la inteligencia artificial en equipos      |
+| 7   | `tech-auto-faq-diseno-inteligente-de-procesos-cuando-la-i` | v1.5.0 / US-005 (GEO FAQPage) | **AIVisio** | Bloque faqpage json-ld verificable para «diseño inteligente de procesos: cuando la IA asiste y el criterio humano decide» |
 
 #### Próximos artículos editoriales en cola
 
