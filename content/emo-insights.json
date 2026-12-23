@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -54,7 +54,8 @@
     "tech-h1-recipe-aidux-carteleria-ofertas-local",
     "tech-h1-glossary-cuadrantes-locales-pyme",
     "tech-h1-faq-desbloqueando-horas-valiosas",
-    "tech-h1-recipe-aivisio-rotacion-stock"
+    "tech-h1-recipe-aivisio-rotacion-stock",
+    "tech-h1-diagram-carpeta-tarifas-rag-local"
   ],
   "frontierLog": [
     {
@@ -364,6 +365,13 @@
       "insight": "En el comercio de barrio y la hostelería, responder a las reseñas de Google Maps quita tiempo y a menudo se hace tarde y mal. Con una plantilla de texto plano en local y un modelo abierto ejecutado en el propio ordenador, el dependiente o encargado puede redactar respuestas educadas, adaptadas al comentario (positivo o una queja por un retraso) en segundos, sin enviar datos de clientes a servidores externos ni pagar suscripciones mensuales.",
       "roadmapImpact": "Permite al agente AIVisio demostrar utilidad directa en mostrador, resolviendo una tarea repetitiva de reputación online con coste cero y soberanía total de datos para pequeños negocios.",
       "leadAgent": "AIVisio"
+    },
+    {
+      "date": "2026-12-23",
+      "topic": "Inventariado y control local de caducidades y lotes para pequeños comercios de alimentación mediante hojas de cálculo abiertas y software libre sin nube",
+      "insight": "Muchos pequeños comercios y fruterías de barrio pierden margen porque el control del género próximo a caducar se hace a ojo o en libreta. Aprovechando el ordenador que ya tienen en la trastienda, se puede montar una plantilla abierta en local donde se registran las entradas de mercancía con sus fechas de consumo preferente. Mediante fórmulas sencillas de color condicional en software libre, el propio sistema avisa en pantalla de los productos que deben salir antes a la venta o ponerse en oferta, sin pagar suscripciones ni enviar datos comerciales a servidores externos.",
+      "roadmapImpact": "Demuestra a los comercios de proximidad que la modernización digital no exige cuotas mensuales ni cambiar de equipo, optimizando el stock diario directamente en el ordenador de la tienda con herramientas abiertas.",
+      "leadAgent": "AIDux"
     }
   ],
   "posts": {
@@ -1327,6 +1335,13 @@
       "versionRef": "v1.5.0 / US-310",
       "title": "Optimización autónoma de rotación de stock y mermas mediante hojas de cálculo abiertas",
       "summary": "Añadida nueva receta operativa «Control local de mermas y rotación de temporada en comercio de barrio» (AIVisio) a equipo.html#recetas-aiworkers."
+    },
+    {
+      "date": "2026-12-23",
+      "id": "tech-h1-diagram-carpeta-tarifas-rag-local",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Arquitectura de validación documental local para la carpeta de tarifas",
+      "summary": "Incorporado diagrama SVG nativo «Flujo local de validación cruzada y consulta de tarifas» en 2026-11-30-carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras.json."
     }
   ]
 }

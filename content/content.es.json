@@ -590,6 +590,23 @@
           "spmCell": "transform",
           "fitnessScore": 0.942,
           "date": "2026-11-30",
+          "visualDiagram": {
+            "title": "Flujo local de validación cruzada y consulta de tarifas",
+            "nodes": [
+              {
+                "title": "Ingesta documental offline",
+                "note": "Recepción de albaranes y catálogos de proveedores en carpetas locales cifradas."
+              },
+              {
+                "title": "Procesamiento y cotejo cruzado",
+                "note": "Scripts locales de python y hojas de cálculo validan líneas frente a facturas sin salir del disco duro."
+              },
+              {
+                "title": "Supervisión y asesoría fiscal",
+                "note": "El criterio humano revisa las incidencias detectadas antes de la presentación formal."
+              }
+            ]
+          },
           "type": "post"
         },
         {

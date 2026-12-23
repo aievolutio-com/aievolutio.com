@@ -1,31 +1,8 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-recipe-aiescudo-reclamaciones-masa",
-      "versionRef": "v1.5.0 / US-304 / US-306",
-      "kind": "aiworker_recipe",
-      "leadAgent": "AIJuris",
-      "title": "Receta de 15 minutos: filtrar reclamaciones generadas en masa sin descuidar al cliente real",
-      "rationale": "Anticipar utilidades prácticas de AIEscudo (US-304) directamente en la biblioteca de equipo.html.",
-      "payload": {
-        "id": "receta-aiescudo-filtro-reclamaciones",
-        "worker": "AIJuris",
-        "versionRef": "v1.5.0 / US-304",
-        "title": "Protocolo de tres filtros ante escritos extensos o reclamaciones automatizadas",
-        "effortKey": "basic",
-        "effortLabel": "Estantería sencilla · 15 min · 0 €",
-        "problem": "Perder horas contestando escritos intimidatorios largos sin datos verificables de compra mientras clientes reales esperan respuesta.",
-        "promptTemplate": "Lee el mensaje adjunto (sin datos personales sensibles) y extrae únicamente hechos verificables: número de factura o pedido mencionado, fecha de servicio, incidencia concreta descrita y tono de urgencia. Si no aporta ninguna referencia de operación real, redacta un acuse de recibo cortés de tres líneas solicitando número de factura o fecha aproximada para poder atender el caso con rigor.",
-        "humanCheck": "Comprueba siempre primero en tu registro de ventas si el pedido existe realmente; si es una incidencia real, prioriza la llamada o atención humana cercana.",
-        "privacyGuard": "Conserva el resguardo fechado del acuse de recibo en tu carpeta de atención al cliente y nunca expongas datos de terceros en plantillas externas."
-      },
-      "used": true,
-      "queuedAt": "2026-11-27",
-      "executedAt": "2026-11-28"
-    },
     {
       "id": "tech-h1-glossary-alfabetizacion-tco",
       "versionRef": "v1.5.0 / US-105 / US-206",
@@ -689,8 +666,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-12-16"
+      "used": true,
+      "queuedAt": "2026-12-16",
+      "executedAt": "2026-12-23"
     },
     {
       "id": "tech-h1-glossary-conciliacion-albaranes-local",
@@ -833,6 +811,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-22"
+    },
+    {
+      "id": "tech-h1-recipe-aivisio-control-caducidades",
+      "versionRef": "v1.5.0 / US-314",
+      "kind": "aiworker_recipe",
+      "leadAgent": "AIVisio",
+      "title": "Control local de caducidades y lotes en pequeños comercios sin nube",
+      "rationale": "Implementación práctica para pequeños comercios de alimentación que permite gestionar el stock diario y las fechas de caducidad directamente en el ordenador de la tienda mediante hojas de cálculo abiertas y software libre, sin cuotas mensuales ni dependencia de la nube.",
+      "payload": {
+        "id": "aivisio-control-caducidades",
+        "worker": "AIVisio",
+        "versionRef": "v1.5.0 / US-314",
+        "title": "Inventario local de caducidades y lotes para comercio de proximidad",
+        "effortKey": "intermediate",
+        "effortLabel": "Estantería sencilla · 25 min · 0 €",
+        "problem": "El pequeño comercio de alimentación pierde margen y genera desperdicio alimentario por la falta de un control ágil de fechas de caducidad y lotes, dependiente habitualmente de costosos programas privativos o de la memoria visual del equipo.",
+        "promptTemplate": "Configurar una hoja de cálculo libre en formato ODS con tres columnas principales: artículo, lote y fecha de caducidad. Aplicar formato condicional local para destacar en tono suave los productos que caducan en los próximos tres y siete días, facilitando la rotación de estantería sin salir del equipo local.",
+        "humanCheck": "Verificar diariamente la correspondencia física de los productos señalados en la alerta de la hoja de cálculo antes de aplicar ofertas de salida o retirada.",
+        "privacyGuard": "Datos de inventario y referencias comerciales almacenados estrictamente en el disco duro local del establecimiento, sin exportación ni sincronización con servidores externos."
+      },
+      "used": false,
+      "queuedAt": "2026-12-23"
     }
   ]
 }
