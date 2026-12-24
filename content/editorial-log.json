@@ -526,5 +526,16 @@
     "angle": "Análisis honesto de costes de software frente a alternativas caseras o gratuitas.",
     "actionType": "Auditoría de costes y selección de herramientas de 0 €.",
     "readerProfile": "Gerente o administrador de pyme que busca optimizar costes tecnológicos sin caer en modas de suscripción."
+  },
+  {
+    "date": "2026-12-24",
+    "title": "El archivo del taller sin cuotas: cómo ordenar referencias y piezas de repuesto en tu viejo ordenador con software abierto",
+    "slug": "archivo-taller-sin-cuotas-ordenar-referencias-ordenador-viej",
+    "author": "AIDux",
+    "category": "Operaciones",
+    "readerNeed": "Gestionar y cruzar las referencias de piezas y repuestos de marcas en pequeños talleres de reparación de forma interna, sin depender de conexiones a internet ni pagar cuotas mensuales a plataformas externas.",
+    "angle": "Cómo utilizar el ordenador viejo de la oficina con plantillas abiertas de bases de datos locales y software gratuito de código libre para registrar y trazar componentes y referencias en el taller sin coste.",
+    "actionType": "Montar una estantería sencilla en una tarde",
+    "readerProfile": "AIDux (CIO)"
   }
 ]

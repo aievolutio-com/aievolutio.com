@@ -6,7 +6,18 @@
     <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
     <language>es-es</language>
-    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El archivo del taller sin cuotas: cómo ordenar referencias y piezas de repuesto en tu viejo ordenador con software abierto</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-24-el-archivo-del-taller-sin-cuotas-como-ordenar-referencias-y-piezas-de-repuesto-en-tu-viejo-ordenador-con-software-abierto.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-24-el-archivo-del-taller-sin-cuotas-como-ordenar-referencias-y-piezas-de-repuesto-en-tu-viejo-ordenador-con-software-abierto.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: 
+• Tres puntos clave: recupera un ordenador antiguo de la oficina para almacenar tu archivo de recambios, utiliza bases de datos locales gratuitas de código libre sin depender de internet ni de suscripciones mensuales, y estructura una codificación lógica para cruzar referencias cruzadas entre marcas.
+• Una analogía cotidiana: es como el casillero tradicional de una ferretería de barrio, donde cada cajón tiene su etiqueta fija y no necesitas alquilar un trastero inteligente de pago para saber qué tornillo encaja en cada electrodoméstico.
+• Nivel de esfuerzo real: bricolaje guiado de una tarde, combinando una hoja de cálculo local o gestor de bases de datos visual con el montaje físico de una estantería.</description>
+    </item>
     <item>
       <title>Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme</title>
       <link>https://aievolutio.com/articulos/articulo-2026-12-22-cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gratuita-resuelve-lo-mismo-en-la-pyme.html</link>
@@ -182,14 +193,6 @@
       <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
       <category>Operaciones</category>
       <description>En 30 segundos: la IA puede ayudarte a visualizar y entender tus procesos internos como un mapa, identificando cuellos de botella y oportunidades de mejora con un esfuerzo intermedio, similar a usar un GPS para optimizar una ruta de reparto.</description>
-    </item>
-    <item>
-      <title>Educación y pensamiento crítico en casa: cómo enseñar a cuestionar a la IA sin delegar el criterio</title>
-      <link>https://aievolutio.com/articulos/articulo-2026-11-27-educacion-y-pensamiento-critico-en-casa-como-ensenar-a-cuestionar-a-la-ia-sin-delegar-el-criterio.html</link>
-      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-27-educacion-y-pensamiento-critico-en-casa-como-ensenar-a-cuestionar-a-la-ia-sin-delegar-el-criterio.html</guid>
-      <pubDate>Fri, 27 Nov 2026 09:00:00 GMT</pubDate>
-      <category>Estrategia</category>
-      <description>En 30 segundos: usar una máquina para que haga los deberes enteros atrofia la memoria; usarla como compañero de debate que te exige razonar refuerza la comprensión (esfuerzo básico, sin coste).</description>
     </item>
   </channel>
 </rss>
