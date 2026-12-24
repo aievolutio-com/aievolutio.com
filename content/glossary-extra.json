@@ -134,5 +134,13 @@
     "effortLabel": "Estantería intermedia · 25 min · 0 €",
     "analogy": "Igual que revisar con una regla física que dos mesas no ocupen el mismo espacio en el comedor, verificar en una hoja de cálculo abierta que ningún trabajador figure en dos puestos simultáneamente.",
     "mondayUse": "Aplicar reglas de validación en plantillas de cuadrantes para evitar solapes horarios antes de publicar el calendario semanal de personal."
+  },
+  {
+    "id": "term-conciliacion-albaranes-local",
+    "term": "conciliación local de albaranes",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería técnica · 20 min",
+    "analogy": "Es como tener a un ayudante meticuloso en la mesa de entrada que comprueba al instante si lo que marca el albarán del proveedor coincide exactamente con lo anotado en la hoja de cálculo general, sin sacar los datos de la oficina.",
+    "mondayUse": "Aplicar este concepto permite a los autónomos cruzar entregas y pedidos abiertos en local de forma semiautomatizada, reduciendo errores manuales antes de cerrar la semana laboral."
   }
 ]

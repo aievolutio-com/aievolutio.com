@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -55,7 +55,8 @@
     "tech-h1-glossary-cuadrantes-locales-pyme",
     "tech-h1-faq-desbloqueando-horas-valiosas",
     "tech-h1-recipe-aivisio-rotacion-stock",
-    "tech-h1-diagram-carpeta-tarifas-rag-local"
+    "tech-h1-diagram-carpeta-tarifas-rag-local",
+    "tech-h1-glossary-conciliacion-albaranes-local"
   ],
   "frontierLog": [
     {
@@ -371,6 +372,13 @@
       "topic": "Inventariado y control local de caducidades y lotes para pequeños comercios de alimentación mediante hojas de cálculo abiertas y software libre sin nube",
       "insight": "Muchos pequeños comercios y fruterías de barrio pierden margen porque el control del género próximo a caducar se hace a ojo o en libreta. Aprovechando el ordenador que ya tienen en la trastienda, se puede montar una plantilla abierta en local donde se registran las entradas de mercancía con sus fechas de consumo preferente. Mediante fórmulas sencillas de color condicional en software libre, el propio sistema avisa en pantalla de los productos que deben salir antes a la venta o ponerse en oferta, sin pagar suscripciones ni enviar datos comerciales a servidores externos.",
       "roadmapImpact": "Demuestra a los comercios de proximidad que la modernización digital no exige cuotas mensuales ni cambiar de equipo, optimizando el stock diario directamente en el ordenador de la tienda con herramientas abiertas.",
+      "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-24",
+      "topic": "Control local de marcas y trazabilidad de piezas en talleres mediante software abierto y hojas de cálculo",
+      "insight": "Muchos talleres y pequeños negocios de reparación gestionan la entrada de componentes y referencias de marcas buscando en archivadores o hojas sueltas. Con un ordenador viejo de la oficina, plantillas abiertas de bases de datos locales y software gratuito de código libre, es posible registrar y cruzar las referencias de piezas y repuestos de forma interna, sin depender de conexiones a internet ni pagar cuotas mensuales a plataformas externas.",
+      "roadmapImpact": "Permite a los talleres optimizar la búsqueda y el control interno de su inventario específico de recambios en el propio ordenador, garantizando la privacidad total de los datos de proveedores y clientes sin coste de licencias.",
       "leadAgent": "AIDux"
     }
   ],
@@ -1342,6 +1350,13 @@
       "versionRef": "v1.5.0 / US-307",
       "title": "Arquitectura de validación documental local para la carpeta de tarifas",
       "summary": "Incorporado diagrama SVG nativo «Flujo local de validación cruzada y consulta de tarifas» en 2026-11-30-carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras.json."
+    },
+    {
+      "date": "2026-12-24",
+      "id": "tech-h1-glossary-conciliacion-albaranes-local",
+      "versionRef": "v1.5.0 / US-412",
+      "title": "Glosario experto: conciliación local de albaranes frente a hojas de cálculo abiertas",
+      "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
     }
   ]
 }

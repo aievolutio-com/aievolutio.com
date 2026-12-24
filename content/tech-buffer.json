@@ -1,39 +1,8 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-glossary-alfabetizacion-tco",
-      "versionRef": "v1.5.0 / US-105 / US-206",
-      "kind": "glossary_expansion",
-      "leadAgent": "AIVisio",
-      "title": "Ampliación del glosario llano con «Alfabetización en IA (art. 4 AI Act)» y «Coste real por uso»",
-      "rationale": "Aterrizar conceptos recurrentes en las auditorías de costes y cumplimiento de pymes.",
-      "payload": {
-        "terms": [
-          {
-            "id": "alfabetizacion-ia-art4",
-            "term": "Alfabetización en IA (artículo 4 del AI Act)",
-            "effortKey": "basic",
-            "effortLabel": "Hábito en equipo · 1 hora · 0 €",
-            "analogy": "Explicar las normas básicas de seguridad antes de estrenar una máquina en el taller: no hace falta fabricar el motor, pero sí saber dónde está el botón de parada y qué no introducir dentro.",
-            "mondayUse": "Consiste en dar a tu equipo una guía breve de una página sobre qué datos nunca subir, cómo comprobar resultados y cuándo pedir revisión humana."
-          },
-          {
-            "id": "coste-real-por-uso",
-            "term": "Coste real por uso frente a suscripción fija",
-            "effortKey": "basic",
-            "effortLabel": "Hoja de cálculo · 15 min · 0 €",
-            "analogy": "Comparar pagar un abono mensual caro de gimnasio al que vas dos tardes frente a pagar una entrada sencilla o entrenar en casa con tu propio material.",
-            "mondayUse": "Permite auditar si el recargo mensual «con IA» de tu software habitual compensa el número real de usos semanales de tu plantilla."
-          }
-        ]
-      },
-      "used": true,
-      "queuedAt": "2026-11-27",
-      "executedAt": "2026-11-28"
-    },
     {
       "id": "tech-h1-faq-sobreprecio-etiqueta-ia",
       "versionRef": "v1.5.0 / US-005 / US-206",
@@ -689,8 +658,9 @@
           }
         ]
       },
-      "used": false,
-      "queuedAt": "2026-12-17"
+      "used": true,
+      "queuedAt": "2026-12-17",
+      "executedAt": "2026-12-24"
     },
     {
       "id": "tech-h1-diagram-auditoria-retenciones-autonomos",
@@ -833,6 +803,28 @@
       },
       "used": false,
       "queuedAt": "2026-12-23"
+    },
+    {
+      "id": "tech-h1-glossary-trazabilidad-piezas-local",
+      "versionRef": "v1.5.0 / US-308",
+      "kind": "glossary_expansion",
+      "leadAgent": "AIDux",
+      "title": "Glosario: control local de marcas y trazabilidad de piezas en talleres",
+      "rationale": "Ampliación del glosario técnico de Horizonte 1 para integrar conceptos clave sobre la gestión y trazabilidad interna de recambios mediante herramientas abiertas y hojas de cálculo locales, garantizando la privacidad absoluta.",
+      "payload": {
+        "terms": [
+          {
+            "id": "term-trazabilidad-local-recambios",
+            "term": "trazabilidad local de recambios",
+            "effortKey": "basic",
+            "effortLabel": "Estantería sencilla · 15 min · 0 €",
+            "analogy": "Es como tener un cuaderno de notas físico pero digitalizado en tu propio ordenador, donde cada pieza tiene su historial exacto sin salir nunca del taller.",
+            "mondayUse": "Permite registrar la entrada y salida de componentes específicos mediante hojas de cálculo estructuradas, asegurando la localización rápida de referencias sin depender de servidores externos ni licencias de pago."
+          }
+        ]
+      },
+      "used": false,
+      "queuedAt": "2026-12-24"
     }
   ]
 }
