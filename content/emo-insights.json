@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -56,7 +56,8 @@
     "tech-h1-faq-desbloqueando-horas-valiosas",
     "tech-h1-recipe-aivisio-rotacion-stock",
     "tech-h1-diagram-carpeta-tarifas-rag-local",
-    "tech-h1-glossary-conciliacion-albaranes-local"
+    "tech-h1-glossary-conciliacion-albaranes-local",
+    "tech-h1-diagram-auditoria-retenciones-autonomos"
   ],
   "frontierLog": [
     {
@@ -1371,6 +1372,13 @@
       "versionRef": "v1.5.0 / US-412",
       "title": "Glosario experto: conciliación local de albaranes frente a hojas de cálculo abiertas",
       "summary": "Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano)."
+    },
+    {
+      "date": "2026-12-25",
+      "id": "tech-h1-diagram-auditoria-retenciones-autonomos",
+      "versionRef": "v1.5.0 / US-342",
+      "title": "Diagrama de flujo para auditoría local de retenciones e irpf en autónomos",
+      "summary": "Incorporado diagrama SVG nativo «Arquitectura local de coherencia tributaria y retenciones» en 2026-12-08-caza-de-errores-en-origen-limpieza-facturas-albaranes-locale.json."
     }
   ]
 }

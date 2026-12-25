@@ -13,5 +13,22 @@
     "Crea una carpeta en tu ordenador llamada 00_Revisión_Previa dividida en dos subcarpetas independientes llamadas Pendiente y Validado para ordenar los archivos desde este mismo instante.",
     "Diseña una hoja de cálculo básica siguiendo la plantilla proporcionada con columnas para Proveedor, NIF, Número de Factura, Importe y una regla visual que detecte identificadores con longitud incorrecta.",
     "Dedica quince minutos cada viernes por la tarde a pasar los documentos nuevos por este filtro local antes de empaquetarlos definitivamente para tu asesor fiscal."
-  ]
+  ],
+  "visualDiagram": {
+    "title": "Arquitectura local de coherencia tributaria y retenciones",
+    "nodes": [
+      {
+        "title": "Ingesta documental abierta",
+        "note": "Revisión inicial de facturas mediante plantillas de hoja de cálculo estándar sin dependencia de servidores externos"
+      },
+      {
+        "title": "Control cruzado de epígrafes",
+        "note": "Validación automática de tipos impositivos y retenciones aplicables según la actividad económica real del autónomo"
+      },
+      {
+        "title": "Consolidación para asesoría",
+        "note": "Generación del paquete documental limpio y coherente listo para el envío periódico al gestor fiscal"
+      }
+    ]
+  }
 }

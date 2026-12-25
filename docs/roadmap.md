@@ -184,22 +184,22 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 ### 5.2. Mejoras técnicas del roadmap ejecutadas autónomamente (Commit #1 diario)
 
-| Fecha      | ID de paso técnico                              | Referencia del roadmap | Mejora verificable aplicada en producción                                                                                                                                    |
-| :--------- | :---------------------------------------------- | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-12-16 | `tech-h1-recipe-aivisio-revision-facturas`      | v1.5.0 / US-307        | Añadida nueva receta operativa «Auditoría local de facturas y validación de nif sin salir del disco duro» (AIVisio) a equipo.html#recetas-aiworkers.                         |
-| 2026-12-16 | `tech-h1-diagram-ia-anticipar-tendencias-pyme`  | v1.5.0 / US-309        | Incorporado diagrama SVG nativo «Arquitectura local de análisis de señales comerciales» en 2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.json.       |
-| 2026-12-17 | `tech-h1-glossary-bloque-geo-ahorro-real`       | v1.5.0 / US-401        | Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
-| 2026-12-18 | `tech-h1-diagram-educacion-pensamiento-critico` | v1.5.0 / US-307        | Incorporado diagrama SVG nativo «Flujo de validación humana frente a la respuesta generada» en 2026-11-27-educacion-pensamiento-critico-hogar-cuestionar-ia.json.            |
-| 2026-12-19 | `tech-h1-recipe-aidux-carteleria-ofertas-local` | v1.5.0 / US-307        | Añadida nueva receta operativa «Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas» (AIDux) a equipo.html#recetas-aiworkers. |
-| 2026-12-20 | `tech-h1-glossary-cuadrantes-locales-pyme`      | v1.5.0 / US-312        | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
-| 2026-12-21 | `tech-h1-faq-desbloqueando-horas-valiosas`      | v1.5.0 / US-307        | Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-09-29-desbloqueando-horas-valiosas-una-guia-practica-para-medir-el.json.                                 |
-| 2026-12-22 | `tech-h1-recipe-aivisio-rotacion-stock`         | v1.5.0 / US-310        | Añadida nueva receta operativa «Control local de mermas y rotación de temporada en comercio de barrio» (AIVisio) a equipo.html#recetas-aiworkers.                            |
-| 2026-12-23 | `tech-h1-diagram-carpeta-tarifas-rag-local`     | v1.5.0 / US-307        | Incorporado diagrama SVG nativo «Flujo local de validación cruzada y consulta de tarifas» en 2026-11-30-carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras.json.   |
-| 2026-12-24 | `tech-h1-glossary-conciliacion-albaranes-local` | v1.5.0 / US-412        | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
+| Fecha      | ID de paso técnico                                | Referencia del roadmap | Mejora verificable aplicada en producción                                                                                                                                    |
+| :--------- | :------------------------------------------------ | :--------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-16 | `tech-h1-diagram-ia-anticipar-tendencias-pyme`    | v1.5.0 / US-309        | Incorporado diagrama SVG nativo «Arquitectura local de análisis de señales comerciales» en 2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.json.       |
+| 2026-12-17 | `tech-h1-glossary-bloque-geo-ahorro-real`         | v1.5.0 / US-401        | Añadidos 2 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
+| 2026-12-18 | `tech-h1-diagram-educacion-pensamiento-critico`   | v1.5.0 / US-307        | Incorporado diagrama SVG nativo «Flujo de validación humana frente a la respuesta generada» en 2026-11-27-educacion-pensamiento-critico-hogar-cuestionar-ia.json.            |
+| 2026-12-19 | `tech-h1-recipe-aidux-carteleria-ofertas-local`   | v1.5.0 / US-307        | Añadida nueva receta operativa «Generación local de cartelería y menús diarios para comercios y hostelería con plantillas abiertas» (AIDux) a equipo.html#recetas-aiworkers. |
+| 2026-12-20 | `tech-h1-glossary-cuadrantes-locales-pyme`        | v1.5.0 / US-312        | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
+| 2026-12-21 | `tech-h1-faq-desbloqueando-horas-valiosas`        | v1.5.0 / US-307        | Activado bloque interactivo y JSON-LD FAQPage (2 preguntas) en 2026-09-29-desbloqueando-horas-valiosas-una-guia-practica-para-medir-el.json.                                 |
+| 2026-12-22 | `tech-h1-recipe-aivisio-rotacion-stock`           | v1.5.0 / US-310        | Añadida nueva receta operativa «Control local de mermas y rotación de temporada en comercio de barrio» (AIVisio) a equipo.html#recetas-aiworkers.                            |
+| 2026-12-23 | `tech-h1-diagram-carpeta-tarifas-rag-local`       | v1.5.0 / US-307        | Incorporado diagrama SVG nativo «Flujo local de validación cruzada y consulta de tarifas» en 2026-11-30-carpeta-tarifas-manual-abierto-rag-local-sin-inventar-cifras.json.   |
+| 2026-12-24 | `tech-h1-glossary-conciliacion-albaranes-local`   | v1.5.0 / US-412        | Añadidos 1 nuevos términos en lenguaje llano al glosario interactivo (#glosario-llano).                                                                                      |
+| 2026-12-25 | `tech-h1-diagram-auditoria-retenciones-autonomos` | v1.5.0 / US-342        | Incorporado diagrama SVG nativo «Arquitectura local de coherencia tributaria y retenciones» en 2026-12-08-caza-de-errores-en-origen-limpieza-facturas-albaranes-locale.json. |
 
 ### 5.3. Colas regenerativas activas y gobierno SPM para revisión semanal (objetivo >= 7 técnico y >= 7 editorial)
 
-- **Equilibrio SPM (últimos 14 artículos):** Grow **50%** (obj. 45%) · Transform **29%** (obj. 25%) · Modernize **7%** (obj. 15%) · Compliance/AIJuris **14%** (tope 15%).
+- **Equilibrio SPM (últimos 14 artículos):** Grow **43%** (obj. 45%) · Transform **29%** (obj. 25%) · Modernize **14%** (obj. 15%) · Compliance/AIJuris **14%** (tope 15%).
 - **Cola técnica activa (`content/tech-buffer.json`):** **7/7** mejoras ejecutables listas (máx. 2 del mismo tipo, reposición inmediata).
 - **Cola editorial activa (`content/editorial-buffer.json`):** **7/7** artículos verificados listos (Anti-Slop + Jurado Pyme `F >= 0.80`, reposición inmediata).
 
@@ -207,13 +207,13 @@ _Esta sección es actualizada automáticamente en cada ciclo evolutivo diario po
 
 | #   | ID                                                         | Referencia                    | Agente      | Mejora técnica preparada                                                                                                  |
 | :-- | :--------------------------------------------------------- | :---------------------------- | :---------- | :------------------------------------------------------------------------------------------------------------------------ |
-| 1   | `tech-h1-diagram-auditoria-retenciones-autonomos`          | v1.5.0 / US-342               | **AIJuris** | Diagrama de flujo para auditoría local de retenciones e irpf en autónomos                                                 |
-| 2   | `tech-h1-recipe-aidux-vencimientos-autonomos`              | v1.5.0 / US-307               | **AIDux**   | Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos                                   |
-| 3   | `tech-h1-glossary-tendencias-consumo-local`                | v1.5.0 / US-307               | **AIJuris** | Glosario de análisis local de tendencias de consumo y horarios de cierre                                                  |
-| 4   | `tech-h1-faq-desmitificando-ia-experimento`                | v1.5.0 / US-307               | **AIVisio** | Enriquecimiento de preguntas frecuentes para el artículo de desmitificación de la inteligencia artificial en equipos      |
-| 5   | `tech-auto-faq-diseno-inteligente-de-procesos-cuando-la-i` | v1.5.0 / US-005 (GEO FAQPage) | **AIVisio** | Bloque faqpage json-ld verificable para «diseño inteligente de procesos: cuando la IA asiste y el criterio humano decide» |
-| 6   | `tech-h1-recipe-aivisio-control-caducidades`               | v1.5.0 / US-314               | **AIVisio** | Control local de caducidades y lotes en pequeños comercios sin nube                                                       |
-| 7   | `tech-h1-glossary-trazabilidad-piezas-local`               | v1.5.0 / US-308               | **AIDux**   | Glosario: control local de marcas y trazabilidad de piezas en talleres                                                    |
+| 1   | `tech-h1-recipe-aidux-vencimientos-autonomos`              | v1.5.0 / US-307               | **AIDux**   | Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos                                   |
+| 2   | `tech-h1-glossary-tendencias-consumo-local`                | v1.5.0 / US-307               | **AIJuris** | Glosario de análisis local de tendencias de consumo y horarios de cierre                                                  |
+| 3   | `tech-h1-faq-desmitificando-ia-experimento`                | v1.5.0 / US-307               | **AIVisio** | Enriquecimiento de preguntas frecuentes para el artículo de desmitificación de la inteligencia artificial en equipos      |
+| 4   | `tech-auto-faq-diseno-inteligente-de-procesos-cuando-la-i` | v1.5.0 / US-005 (GEO FAQPage) | **AIVisio** | Bloque faqpage json-ld verificable para «diseño inteligente de procesos: cuando la IA asiste y el criterio humano decide» |
+| 5   | `tech-h1-recipe-aivisio-control-caducidades`               | v1.5.0 / US-314               | **AIVisio** | Control local de caducidades y lotes en pequeños comercios sin nube                                                       |
+| 6   | `tech-h1-glossary-trazabilidad-piezas-local`               | v1.5.0 / US-308               | **AIDux**   | Glosario: control local de marcas y trazabilidad de piezas en talleres                                                    |
+| 7   | `tech-h1-diagram-acompanamiento-mayores`                   | v1.5.0 / US-312               | **AIJuris** | Diagrama de soporte normativo y humano en trámites para personas mayores                                                  |
 
 #### Próximos artículos editoriales en cola
 

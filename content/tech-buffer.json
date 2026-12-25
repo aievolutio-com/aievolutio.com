@@ -1,32 +1,8 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-faq-sobreprecio-etiqueta-ia",
-      "versionRef": "v1.5.0 / US-005 / US-206",
-      "kind": "article_faq_enrichment",
-      "leadAgent": "AIVisio",
-      "title": "Bloque FAQPage GEO verificado para detectar sobreprecios en herramientas «inteligentes»",
-      "rationale": "Reforzar la utilidad económica del artículo del 2026-11-12 y enlazarlo con calculadora.html.",
-      "payload": {
-        "slug": "sobreprecio-etiqueta-inteligente-evaluar-precios-herramienta",
-        "faq": [
-          {
-            "q": "¿Cómo saber si el suplemento de IA de mi programa habitual compensa a mi empresa?",
-            "a": "Divide el importe mensual extra entre el número real de veces que tu equipo utiliza esa función durante dos semanas y comprueba si libera tiempo medible o se resuelve con una plantilla limpia sin cuota."
-          },
-          {
-            "q": "¿Qué debo preguntar al proveedor antes de aceptar una subida de plan por funciones inteligentes?",
-            "a": "Confirma por escrito si puedes mantener tu plan anterior, dónde se procesan los datos, si quedan excluidos de entrenamiento y si podrás exportar tus historiales en formatos abiertos estándar."
-          }
-        ]
-      },
-      "used": true,
-      "queuedAt": "2026-11-27",
-      "executedAt": "2026-11-29"
-    },
     {
       "id": "tech-h1-recipe-aivisio-auditoria-suscripciones",
       "versionRef": "v1.5.0 / US-206 / US-306",
@@ -689,8 +665,9 @@
           ]
         }
       },
-      "used": false,
-      "queuedAt": "2026-12-18"
+      "used": true,
+      "queuedAt": "2026-12-18",
+      "executedAt": "2026-12-25"
     },
     {
       "id": "tech-h1-recipe-aidux-vencimientos-autonomos",
@@ -825,6 +802,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-24"
+    },
+    {
+      "id": "tech-h1-diagram-acompanamiento-mayores",
+      "versionRef": "v1.5.0 / US-312",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIJuris",
+      "title": "Diagrama de soporte normativo y humano en trámites para personas mayores",
+      "rationale": "Añade un esquema visual estructurado al artículo de acompañamiento a mayores y trámites administrativos, delimitando claramente el criterio legal, la automatización documental segura y la validación presencial ineludible.",
+      "payload": {
+        "slug": "acompanamiento-mayores-tramites-tecnologia-persona",
+        "visualDiagram": {
+          "title": "Arquitectura de asistencia híbrida para trámites con la administración",
+          "nodes": [
+            {
+              "title": "Captura y lectura inicial",
+              "note": "Recepción y digitalización local del formulario oficial sin servidores externos"
+            },
+            {
+              "title": "Validación de requisitos normativos",
+              "note": "Cotejo de plazos y exigencias legales con soporte de IA local en modo lectura"
+            },
+            {
+              "title": "Acompañamiento y rúbrica final",
+              "note": "Revisión presencial detallada y firma por parte de la persona responsable"
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-25"
     }
   ]
 }
