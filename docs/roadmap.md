@@ -1,5 +1,8 @@
 # Hoja de ruta estratégica por versiones — AIEvolutio
 
+> Implementación autorizada el 26/12/2026: `v1.6.1`, issue #168, `US-409` — veto verificable de novedad, revisión de Frontier-Scout/jurado/respaldos y estados de observabilidad honestos. Criterios en [editorial-novelty-policy.md](editorial-novelty-policy.md). La publicación se verifica mediante el workflow de despliegue.
+
+
 > **Fuentes de referencia (SSOT):**
 >
 > - Constitución organizativa, manifiesto y sensibilidades: [`../AGENTS.md`](../AGENTS.md).

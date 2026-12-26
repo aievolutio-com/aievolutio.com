@@ -1,3 +1,4 @@
+import { validateEditorialApproval, validateTechnologyNovelty, technicalNoveltyCandidate } from "./skills/technology-novelty.mjs";
 import { cp, mkdir, readFile, rm, writeFile, readdir } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -1682,8 +1683,9 @@ export function renderStatusDashboard(content) {
     targetSize: 7,
     items: [],
   });
-  const activeTech = (techBuffer.items || []).filter((i) => i && !i.used);
-  const activeEditorial = (editorialBuffer.items || []).filter((i) => i && !i.used);
+  const activeTech = (techBuffer.items || []).filter((i) => i && !i.used &&
+    (i.kind !== "aiworker_recipe" || validateTechnologyNovelty(technicalNoveltyCandidate(i)).passed));
+  const activeEditorial = (editorialBuffer.items || []).filter((i) => i && !i.used && validateEditorialApproval(i).passed);
   const techTarget = Number(techBuffer.targetSize || 7);
   const editorialTarget = Number(editorialBuffer.targetSize || 7);
 
@@ -1706,7 +1708,7 @@ export function renderStatusDashboard(content) {
         .reverse()
         .map((i) => ({ date: i.executedAt || "", id: i.id, summary: i.title }));
   const recentFrontier = Array.isArray(emoStore.frontierLog)
-    ? emoStore.frontierLog.slice(-3).reverse()
+    ? emoStore.frontierLog.filter((finding) => validateTechnologyNovelty(finding).passed).slice(-3).reverse()
     : [];
 
   const recipesCount = getAiWorkerRecipes().length;

@@ -1,0 +1,25 @@
+name: Editorial quality
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build:site
+      - run: npm test
+      - run: node scripts/self-heal-check.mjs
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run lint:html

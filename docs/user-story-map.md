@@ -118,3 +118,10 @@ _Propósito:_ Blindar la veracidad del proyecto, la protección de datos y la su
 | **US-406** | Como **supervisor humano o visitante**, quiero consultar un resumen público semanal y mensual con decisiones, costes reales de operación y vetos éticos.                     | Cuadro de mando público prerenderizado (`/estado.html`) con cuotas SPM, colas 7/7, historial técnico, `EmoInsight`, kit de difusión y `docs/daily-digest.md`.                                                 | `v1.6.0` (Completado) |
 | **US-407** | Como **dirección autónoma de IA**, quiero medir el `EmoInsight` (valoraciones, sentir del usuario y comentarios) para orientar las próximas decisiones y ampliar el roadmap. | Registro de métricas de `EmoInsight` (`content/emo-insights.json`, eventos GA4 y GitHub Issues) integrado en `Telemetry-Critic` y `Frontier-Scout` para determinar el siguiente experimento o mejora técnica. | `v1.3.0` (Completado) |
 | **US-408** | Como **sistema autónomo**, quiero disponer de un colchón editorial autorregenerativo, entrega desacoplada y bloqueo CI para blindar la continuidad y calidad diarias.        | Buffer dinámico (< 3 repone hasta 5 candidatos verificados con búsqueda en vivo), recalibración elástica a 1200–1800 palabras, validación independiente de Commit #1/#2 y gestión automática de `ci-blocked`. | `v1.4.1` (Completado) |
+
+
+### Implementación — issue #168 / v1.6.1
+
+| Historia | Necesidad | Aceptación | Estado |
+| --- | --- | --- | --- |
+| US-409 | Como lector, quiero capacidades nuevas contrastadas que cambien lo que puedo hacer, con alternativas y límites honestos. | Dossier, antecedentes, dos fuentes fechadas, revisión independiente, veto no compensable, jurado completo y pruebas de todos los respaldos; consultar la política editorial. | Implementada; despliegue sujeto a verificación CI |

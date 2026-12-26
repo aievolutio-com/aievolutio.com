@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-26",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
@@ -516,7 +516,9 @@
       "used": true,
       "bufferedAt": "2026-12-04",
       "fitnessScore": 0.865
-    },
+    }
+  ],
+  "quarantined": [
     {
       "bufferId": "buf-2026-12-01-defensa-pyme-spam-enganos-ruido-algoritmico",
       "title": "Defensa de la pyme: un escudo práctico contra el spam, engaños y el ruido algorítmico",
@@ -563,7 +565,8 @@
       ],
       "used": false,
       "bufferedAt": "2026-12-01",
-      "fitnessScore": 0.8
+      "fitnessScore": 0.8,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     },
     {
       "bufferId": "buf-2026-12-03-flujo-cero-euros-facturas-albaranes-gestoria",
@@ -589,7 +592,8 @@
       "seedQuestion": "¿Cómo puedo organizar mis facturas y albaranes de forma gratuita y segura sin depender de programas de pago ni perder el control humano antes de enviarlos a la gestoría?",
       "used": false,
       "bufferedAt": "2026-12-03",
-      "fitnessScore": 0.838
+      "fitnessScore": 0.838,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     },
     {
       "bufferId": "buf-2026-12-05-cuando-el-cliente-pregunta-fuera-de-hora-como-organizar-tus-",
@@ -615,7 +619,8 @@
       "seedQuestion": "¿Cómo puedo configurar respuestas automáticas fuera de horario en mi negocio local sin que suenen frías y cumpliendo la normativa?",
       "used": false,
       "bufferedAt": "2026-12-05",
-      "fitnessScore": 0.813
+      "fitnessScore": 0.813,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     },
     {
       "bufferId": "buf-2026-12-06-notas-de-voz-a-parte-de-trabajo-limpio-taller-reformas",
@@ -641,7 +646,8 @@
       "seedQuestion": "¿Cómo puedo organizar las notas de voz de mis clientes de reformas sin pagar suscripciones mensuales de software?",
       "used": false,
       "bufferedAt": "2026-12-06",
-      "fitnessScore": 0.856
+      "fitnessScore": 0.856,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     },
     {
       "bufferId": "buf-2026-12-07-la-caja-de-herramientas-de-toda-la-vida-ordenador-oficina-si",
@@ -667,7 +673,8 @@
       "seedQuestion": "¿Cómo puedo aprovechar mi ordenador actual de la oficina para gestionar datos y usar asistentes sin pagar cuotas mensuales?",
       "used": false,
       "bufferedAt": "2026-12-07",
-      "fitnessScore": 0.893
+      "fitnessScore": 0.893,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     },
     {
       "bufferId": "buf-2026-12-09-criterio-ia-educacion-jovenes-casa",
@@ -693,7 +700,8 @@
       "seedQuestion": "¿Cómo puedo utilizar la inteligencia artificial para resolver problemas reales de gestión y averías en mi taller o comercio local sin perder tiempo en la teoría?",
       "used": false,
       "bufferedAt": "2026-12-09",
-      "fitnessScore": 0.857
+      "fitnessScore": 0.857,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     },
     {
       "bufferId": "buf-2026-12-22-gimnasio-criterio-pensamiento-critico-ia-casa",
@@ -719,7 +727,8 @@
       "seedQuestion": "¿Cómo podemos evitar que los jóvenes acepten como verdades absolutas las respuestas de la IA en sus tareas cotidianas?",
       "used": false,
       "bufferedAt": "2026-12-22",
-      "fitnessScore": 0.828
+      "fitnessScore": 0.828,
+      "quarantineReason": "Requiere revisión de novedad y jurado vigente"
     }
   ]
 }

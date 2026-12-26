@@ -1,0 +1,62 @@
+{
+  "asOf": "2026-12-26",
+  "purpose": "Ejemplos contrastados para calibración editorial; no son aprobaciones ni una lista blanca",
+  "examples": [
+    {
+      "technology": "LFM3-Omni-2B",
+      "releaseDate": "2026-10-27",
+      "supportedFact": "La documentación describe entradas de imagen, vídeo y audio y llamadas a herramientas desde peticiones habladas en un modelo compacto ejecutable en local.",
+      "sources": [
+        "https://huggingface.co/blog/LiquidAI/lfm3",
+        "https://huggingface.co/LiquidAI/LFM3-Omni-2B"
+      ],
+      "proposedPilot": "Un técnico muestra una pieza y formula una consulta por voz; el sistema prepara una consulta de catálogo y propone la referencia para revisión humana.",
+      "baselineToChallenge": "Comparar con MiniCPM-o, Qwen-Omni y flujos separados de transcripción, visión y consulta; no basta con cambiar el nombre del modelo.",
+      "acceptanceExperiment": "Mismo catálogo y conjunto de fotos/consultas anotadas; medir errores de referencia, llamadas incorrectas, latencia y memoria en el equipo objetivo. Incluir piezas parecidas y referencias ausentes; exigir abstención en estas últimas.",
+      "limits": "Propuesta de aplicación, no caso de éxito demostrado. Revisar licencia LFM y sus condiciones; pesos disponibles no implica licencia Apache ni coste total cero. No se ha ejecutado inferencia en este trabajo.",
+      "decision": "candidate-requires-independent-review"
+    },
+    {
+      "technology": "Gemini Robotics ER 2",
+      "releaseDate": "2026-07-30",
+      "supportedFact": "Google documenta seguimiento continuo de vídeo, detección de progreso y coordinación de tareas y robots; publica acceso por API y ejemplos.",
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-robotics-er-2/",
+        "https://github.com/google-gemini/robotics-samples"
+      ],
+      "proposedPilot": "Evaluar detección de un paso omitido en un montaje de prueba, sin control de maquinaria.",
+      "baselineToChallenge": "Comparar con detección visual clásica y modelos de fotogramas; acreditar qué añade el seguimiento temporal para el trabajo concreto.",
+      "acceptanceExperiment": "Vídeos anotados de tareas completas e incompletas, con interrupciones y oclusiones. Medir pasos omitidos no detectados y falsos avisos; no mover equipos físicos.",
+      "limits": "No se acredita una solución lista para cualquier taller ni hardware asequible. Una demostración robótica no se convierte en tutorial de implantación inmediata.",
+      "decision": "strategic-or-pilot-only-pending-audience-fit"
+    },
+    {
+      "technology": "MCP Tasks, especificación 2026-07-28",
+      "releaseDate": "2026-07-28",
+      "supportedFact": "La especificación define tareas asíncronas con seguimiento, actualización y cancelación, y documentación de migración desde la versión experimental de 2025.",
+      "sources": [
+        "https://tasks.extensions.modelcontextprotocol.io/specification/2026-07-28/tasks",
+        "https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/"
+      ],
+      "proposedPilot": "Trabajo de catálogo prolongado que devuelve estado, acepta intervención y permite cancelación desde un cliente compatible.",
+      "baselineToChallenge": "Las colas asíncronas son antiguas; debe demostrarse una nueva interoperabilidad efectiva entre agentes y herramientas. La fecha del protocolo no fecha la capacidad genérica.",
+      "acceptanceExperiment": "Cliente y servidor compatibles: iniciar, consultar, actualizar y cancelar una tarea. Comparar el flujo y las garantías con la alternativa anterior.",
+      "limits": "El anuncio consultado de mayo era un release candidate. La especificación actual se contrasta aparte. No inferir soporte de todos los clientes MCP.",
+      "decision": "reject-if-only-claim-is-asynchronous-work"
+    },
+    {
+      "technology": "Anthropic Programmatic Tool Calling y Tool Search",
+      "releaseDate": "2025-11-24",
+      "supportedFact": "El anuncio y la documentación describen descubrimiento de herramientas y orquestación mediante código sin volcar todos los resultados intermedios al contexto.",
+      "sources": [
+        "https://www.anthropic.com/research/advanced-tool-use",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling"
+      ],
+      "proposedPilot": "Consultar disponibilidad en varios catálogos y proponer una lista trazable sin que la persona copie tablas entre aplicaciones.",
+      "baselineToChallenge": "Contrastar con orquestadores y ejecución de código ya existentes antes de diciembre de 2024. Una API reciente no demuestra por sí sola una capacidad nueva.",
+      "acceptanceExperiment": "Mismo catálogo, peticiones y datos; comparar trazabilidad, llamadas erróneas y exposición de resultados intermedios frente al sistema anterior. Costes según tarifas vigentes.",
+      "limits": "La fecha corresponde al anuncio inicial, no a una novedad de diciembre de 2026. No trasladar porcentajes internos del proveedor a una pyme.",
+      "decision": "reference-case-not-automatically-novel"
+    }
+  ]
+}

@@ -273,8 +273,14 @@ jobs:
 
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             DIGEST_FILE="docs/daily-digest.md"
-            if [ -f "/tmp/daily-digest-latest.md" ]; then
-              DIGEST_FILE="/tmp/daily-digest-latest.md"
+            # Publish the accepted tree's report, never a draft retained before CI/reset.
+            if [ "$TECH_FAILED" = "true" ] || [ "$CONTENT_FAILED" = "true" ] || [ "$VERIFY_FAILED" = "true" ] || [ "${{ steps.final-verify.outcome }}" = "failure" ]; then
+              DIGEST_FILE="/tmp/blocked-cycle-digest.md"
+              {
+                echo "# Ciclo bloqueado — $TODAY"
+                echo "La ejecución no acredita una nueva publicación. No se difunde el informe provisional."
+                echo "Consulte la incidencia ci-blocked y los registros de esta ejecución."
+              } > "$DIGEST_FILE"
             fi
             if [ -f "$DIGEST_FILE" ]; then
               gh label create "weekly-digest" --color "1E6091" --description "Informe semanal consolidado de evolución autónoma" --force || true
@@ -314,7 +320,7 @@ jobs:
             OPEN_ISSUES=$(gh issue list --label "ci-blocked" --state open --json number --jq '.[].number' || echo "")
             SHORT_SHA=$(git rev-parse --short HEAD)
             for ISS in $OPEN_ISSUES; do
-              gh issue close "$ISS" --comment "✅ Verificación CI superada y despliegue validado en \`$SHORT_SHA\` (ejecución ${{ github.run_id }}). Incidencia resuelta automáticamente." || true
+              gh issue close "$ISS" --comment "✅ Verificación CI superada en \`$SHORT_SHA\` (ejecución ${{ github.run_id }}). Incidencia resuelta automáticamente." || true
             done
           fi
 
@@ -331,7 +337,20 @@ jobs:
           exclude_assets: ".github,docs,*.md,*.yml,*.yaml"
           force_orphan: true
 
-      - name: 8. Evaluar Resultado Global de las Fases Autónomas
+      - name: 8. Etiquetar la versión desplegada
+        if: steps.final-verify.outcome == 'success' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          RELEASE_VERSION=$(node -p "require('./package.json').version")
+          if ! [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Versión de publicación no válida" >&2
+            exit 1
+          fi
+          if ! git show-ref --verify --quiet "refs/tags/v$RELEASE_VERSION"; then
+            git -c user.name="AIEvolutio-Engine" -c user.email="autonomous@aievolutio.com" tag -a "v$RELEASE_VERSION" -m "AIEvolutio v$RELEASE_VERSION"
+            git push origin "refs/tags/v$RELEASE_VERSION"
+          fi
+
+      - name: 9. Evaluar Resultado Global de las Fases Autónomas
         if: always() && (env.TECH_FAILED == 'true' || env.CONTENT_FAILED == 'true')
         run: |
           echo "Una o más fases autónomas quedaron bloqueadas para proteger main y gh-pages. Revisa la incidencia ci-blocked abierta." >&2

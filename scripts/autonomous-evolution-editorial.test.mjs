@@ -1,3 +1,4 @@
+import { innovationFixture, groundedReviewerFixture, juryFixture } from "./fixtures/technology-novelty-fixtures.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -211,20 +212,20 @@ test("validates Bite-Snack-Meal structure, heals double-escaped newlines, and re
   assert.equal(repaired.quality.valid, true);
 });
 
-test("replenishes editorial buffer up to 7 verified non-duplicate candidates and immediately refills when one is consumed", async () => {
+test("replenishes buffer only with independent novelty evidence and a complete jury, then refills on consumption", async () => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), "ae-buffer-test-"));
   try {
     const bufferPath = path.join(tmpDir, "editorial-buffer.json");
     let seq = 0;
     const topics = [
-      "Primer protocolo de copias locales cifradas para talleres pequeños",
-      "Cómo preparar preguntas frecuentes útiles antes de instalar un asistente",
-      "Control horario transparente y sencillo sin aplicaciones invasivas en pymes",
-      "Uso prudente de transcripciones de reuniones manteniendo el secreto comercial",
-      "Checklist legal para revisar condiciones antes de probar software gratuito",
-      "Organizar el inventario del almacén con plantillas limpias y sin cuotas",
-      "Guía de bienvenida digital para nuevas incorporaciones en comercios locales",
-      "Revisión trimestral de proveedores tecnológicos con criterio de ahorro",
+      "Lectura conjunta de vídeo y voz para comprobar el montaje de una pieza",
+      "Consulta hablada del catálogo mediante un modelo compacto dentro del equipo",
+      "Agente visual supervisado que opera una aplicación sin interfaz de programación",
+      "Reconstrucción tridimensional de un objeto desde imágenes de una visita",
+      "Detección de un paso omitido antes de cerrar una tarea de montaje",
+      "Orquestación con descubrimiento de herramientas y contexto bajo demanda",
+      "Interacción por voz con interrupciones y control de acciones locales",
+      "Inspección de detalles a resolución nativa con un modelo visual compacto",
     ];
     const makeGenerator = () => async () => {
       const idx = seq++;
@@ -232,6 +233,7 @@ test("replenishes editorial buffer up to 7 verified non-duplicate candidates and
       return {
         text: JSON.stringify({
           title,
+          innovation: innovationFixture(),
           slug: `tema-buffer-${idx}`,
           category: "Operaciones",
           effortLevel: "basic",
@@ -257,7 +259,8 @@ test("replenishes editorial buffer up to 7 verified non-duplicate candidates and
         bufferPath,
         disableCuratedFallback: true,
         generatorFn: makeGenerator(),
-        juryFn: null,
+        juryFn: juryFixture,
+        noveltyReviewerFn: groundedReviewerFixture(),
       },
     );
 
@@ -294,7 +297,8 @@ test("replenishes editorial buffer up to 7 verified non-duplicate candidates and
         bufferPath,
         disableCuratedFallback: true,
         generatorFn: makeGenerator(),
-        juryFn: null,
+        juryFn: juryFixture,
+        noveltyReviewerFn: groundedReviewerFixture(),
       },
     );
     assert.equal(afterConsume.activeCount, 7);
@@ -305,7 +309,7 @@ test("replenishes editorial buffer up to 7 verified non-duplicate candidates and
   }
 });
 
-test("maintains >= 7 executable technical improvements in tech-buffer.json and immediately refills after executing one", async () => {
+test("keeps technical diversity and reports a shortfall rather than backfilling with unverified old recipes", async () => {
   const tmpDir = await mkdtemp(path.join(os.tmpdir(), "ae-tech-buffer-test-"));
   try {
     const bufferPath = path.join(tmpDir, "tech-buffer.json");
@@ -352,9 +356,10 @@ test("maintains >= 7 executable technical improvements in tech-buffer.json and i
       },
     );
     assert.equal(TECH_BUFFER_TARGET, 7);
-    assert.equal(seeded.activeCount, 7);
+    assert.equal(seeded.activeCount, 6);
+    assert.ok(seeded.buffer.items.every((i) => i.kind !== "aiworker_recipe"));
 
-    // Ejecutar 1 mejora técnica y verificar que el buffer se repone inmediatamente de vuelta a 7
+    // Reponer sin relajar novedad ni diversidad; se admite déficit explícito.
     const executed = await runRoadmapTechnicalStep(
       { existingPosts: [], editorialLog: [] },
       emoInsights,
@@ -375,9 +380,13 @@ test("maintains >= 7 executable technical improvements in tech-buffer.json and i
     assert.ok(executed && executed.id, "Expected a technical improvement to execute");
     const finalBuf = JSON.parse(await readFile(bufferPath, "utf8"));
     const activeAfter = finalBuf.items.filter((i) => i && !i.used);
+    assert.ok(activeAfter.every((i) => i.kind !== "aiworker_recipe"));
+    for (const kind of new Set(activeAfter.map((i) => i.kind))) {
+      assert.ok(activeAfter.filter((i) => i.kind === kind).length <= 2);
+    }
     assert.ok(
-      activeAfter.length >= 7,
-      `Expected tech buffer to stay >= 7 immediately after consuming one, got ${activeAfter.length}`,
+      activeAfter.length > 0 && activeAfter.length <= 6,
+      `Expected an honest short reserve after consumption; missing novelty slot must stay empty, got ${activeAfter.length}`,
     );
   } finally {
     await rm(tmpDir, { recursive: true, force: true });
