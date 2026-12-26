@@ -166,5 +166,17 @@
     "promptTemplate": "Actúa como AIVisio, asistente analítico especializado en comercio local. Analiza la siguiente plantilla de hoja de cálculo abierta con el registro de entradas, ventas y mermas semanales. Identifica qué referencias muestran estancamiento superior al ciclo habitual y sugiere un ajuste prudente en el pedido de la próxima semana, manteniendo el control local de los datos.",
     "humanCheck": "Verifica que las recomendaciones de ajuste en el género coincidan con los proveedores locales habituales y que no se descarte stock esencial para la clientela recurrente.",
     "privacyGuard": "Procesamiento estrictamente local mediante plantillas abiertas. Ningún dato de ventas ni inventario de la tienda sale del dispositivo físico."
+  },
+  {
+    "id": "recipe-aidux-vencimientos-autonomos",
+    "worker": "AIDux",
+    "versionRef": "v1.5.0 / US-307",
+    "title": "Control local de vencimientos en facturas",
+    "effortKey": "intermediate",
+    "effortLabel": "Estantería sencilla · 25 min · 0 €",
+    "problem": "El autónomo pierde visibilidad sobre qué clientes deben facturas o qué proveedores están pendientes de cobro, acumulando retrasos antes de enviar los datos a la asesoría fiscal y dependiendo de herramientas de pago en la nube.",
+    "promptTemplate": "Actúa como un asistente administrativo local especializado en autónomos. Analiza el texto extraído de la siguiente factura en formato de hoja de cálculo abierta y extrae exclusivamente los siguientes campos en formato estructurado: fecha de emisión, nombre del emisor o receptor, importe total, fecha de vencimiento calculada o indicada, y estado actual (pendiente o pagado). No inventes datos que no aparezcan de forma explícita.",
+    "humanCheck": "Verificar que la fecha de vencimiento extraída coincide exactamente con los términos acordados en la factura antes de registrarla en la hoja de cálculo general.",
+    "privacyGuard": "Procesamiento 100 por cien local en el equipo del autónomo sin subida de datos fiscales a servidores externos de terceros."
   }
 ]

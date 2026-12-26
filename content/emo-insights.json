@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "summary": {
     "totalLikes": 0,
     "totalDislikes": 0,
@@ -57,7 +57,8 @@
     "tech-h1-recipe-aivisio-rotacion-stock",
     "tech-h1-diagram-carpeta-tarifas-rag-local",
     "tech-h1-glossary-conciliacion-albaranes-local",
-    "tech-h1-diagram-auditoria-retenciones-autonomos"
+    "tech-h1-diagram-auditoria-retenciones-autonomos",
+    "tech-h1-recipe-aidux-vencimientos-autonomos"
   ],
   "frontierLog": [
     {
@@ -381,6 +382,13 @@
       "insight": "Muchos talleres y pequeños negocios de reparación gestionan la entrada de componentes y referencias de marcas buscando en archivadores o hojas sueltas. Con un ordenador viejo de la oficina, plantillas abiertas de bases de datos locales y software gratuito de código libre, es posible registrar y cruzar las referencias de piezas y repuestos de forma interna, sin depender de conexiones a internet ni pagar cuotas mensuales a plataformas externas.",
       "roadmapImpact": "Permite a los talleres optimizar la búsqueda y el control interno de su inventario específico de recambios en el propio ordenador, garantizando la privacidad total de los datos de proveedores y clientes sin coste de licencias.",
       "leadAgent": "AIDux"
+    },
+    {
+      "date": "2026-12-26",
+      "topic": "Gestión local de reclamaciones y hojas de reclamaciones digitales para comercios de barrio y hostelería mediante plantillas de texto estructurado y software libre sin nube",
+      "insight": "Los pequeños comercios y bares sufren a menudo la incertidumbre legal y el papeleo cuando un cliente pide la hoja de reclamaciones o se queja formalmente. Con una simple plantilla de texto plano en local y un guion de respuesta guiada por software abierto, el autónomo puede registrar la incidencia correctamente, cumplir con la normativa autonómica de consumo y calmar la situación en el mostrador sin depender de internet ni pagar suscripciones a gestorías o plataformas externas.",
+      "roadmapImpact": "Permite a la célula grow (liderada por AIVisio) desplegar casos prácticos hiperlocales enfocados en la tranquilidad jurídica y operativa del comerciante, integrando la sencillez de uso con el cumplimiento normativo básico de atención al público.",
+      "leadAgent": "AIVisio"
     }
   ],
   "posts": {
@@ -1379,6 +1387,13 @@
       "versionRef": "v1.5.0 / US-342",
       "title": "Diagrama de flujo para auditoría local de retenciones e irpf en autónomos",
       "summary": "Incorporado diagrama SVG nativo «Arquitectura local de coherencia tributaria y retenciones» en 2026-12-08-caza-de-errores-en-origen-limpieza-facturas-albaranes-locale.json."
+    },
+    {
+      "date": "2026-12-26",
+      "id": "tech-h1-recipe-aidux-vencimientos-autonomos",
+      "versionRef": "v1.5.0 / US-307",
+      "title": "Extracción y control local de vencimientos de pagos y cobros en facturas para autónomos",
+      "summary": "Añadida nueva receta operativa «Control local de vencimientos en facturas» (AIDux) a equipo.html#recetas-aiworkers."
     }
   ]
 }

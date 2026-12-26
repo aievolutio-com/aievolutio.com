@@ -1,31 +1,8 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-26",
   "minThreshold": 7,
   "targetSize": 7,
   "items": [
-    {
-      "id": "tech-h1-recipe-aivisio-auditoria-suscripciones",
-      "versionRef": "v1.5.0 / US-206 / US-306",
-      "kind": "aiworker_recipe",
-      "leadAgent": "AIVisio",
-      "title": "Receta de 15 minutos: auditar cuotas mensuales con etiqueta IA antes de renovar",
-      "rationale": "Acompañar la calculadora de carga horaria con una plantilla ejecutable de ahorro directo para autónomos y pymes.",
-      "payload": {
-        "id": "receta-aivisio-auditoria-cuotas-ia",
-        "worker": "AIVisio",
-        "versionRef": "v1.5.0 / US-206",
-        "title": "Revisar suplementos de software y detectar suscripciones infrautilizadas",
-        "effortKey": "basic",
-        "effortLabel": "Estantería sencilla · 15 min · 0 €",
-        "problem": "Pagar cada mes suplementos por usuario en herramientas de oficina o correo sin haber comprobado cuántas veces reales las usa el equipo.",
-        "promptTemplate": "Recibe esta tabla anónima de nuestras licencias actuales (herramienta, coste mensual total, número de personas que la usaron en los últimos quince días y tarea concreta). Clasifica cada suscripción en tres grupos: mantener por uso probado, bajar al plan básico sin suplemento IA o sustituir por plantilla local de 0 €. Redacta además un correo cortés de tres líneas para solicitar al proveedor la vuelta al plan estándar sin penalización.",
-        "humanCheck": "Contrasta el listado con los recibos bancarios del último trimestre y pregunta al equipo antes de cancelar cualquier herramienta crítica.",
-        "privacyGuard": "Introduce únicamente nombres de programas, importes aproximados y recuentos anónimos; no pegues extractos bancarios ni datos de empleados."
-      },
-      "used": true,
-      "queuedAt": "2026-11-27",
-      "executedAt": "2026-11-30"
-    },
     {
       "id": "tech-h1-diagram-feedback-clientes-pyme",
       "versionRef": "v1.5.0 / US-004 / US-005",
@@ -688,8 +665,9 @@
         "humanCheck": "Verificar que la fecha de vencimiento extraída coincide exactamente con los términos acordados en la factura antes de registrarla en la hoja de cálculo general.",
         "privacyGuard": "Procesamiento 100 por cien local en el equipo del autónomo sin subida de datos fiscales a servidores externos de terceros."
       },
-      "used": false,
-      "queuedAt": "2026-12-19"
+      "used": true,
+      "queuedAt": "2026-12-19",
+      "executedAt": "2026-12-26"
     },
     {
       "id": "tech-h1-glossary-tendencias-consumo-local",
@@ -832,6 +810,36 @@
       },
       "used": false,
       "queuedAt": "2026-12-25"
+    },
+    {
+      "id": "tech-auto-diag-ia-personalizacion-masiva-pyme-trato-uno-a",
+      "versionRef": "v1.5.0 / US-004 / US-005",
+      "kind": "article_diagram_enrichment",
+      "leadAgent": "AIDux",
+      "title": "Esquema svg de flujo práctico para «IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo»",
+      "rationale": "Completar el apoyo visual escaneable Bite-Snack-Meal en un artículo publicado sin diagrama nativo.",
+      "payload": {
+        "slug": "ia-personalizacion-masiva-pyme-trato-uno-a-uno",
+        "visualDiagram": {
+          "title": "Ruta práctica: IA para la personalización masiva en la pyme: el trato uno a uno sin",
+          "nodes": [
+            {
+              "title": "1. Punto de partida",
+              "note": "Definir alcance acotado"
+            },
+            {
+              "title": "2. Aplicación guiada",
+              "note": "Aplicar con datos de prueba"
+            },
+            {
+              "title": "3. Criterio humano",
+              "note": "Validar siempre con criterio humano"
+            }
+          ]
+        }
+      },
+      "used": false,
+      "queuedAt": "2026-12-26"
     }
   ]
 }
