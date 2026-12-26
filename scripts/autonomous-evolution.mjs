@@ -39,6 +39,8 @@ import {
   cleanAndFilterSources,
   resolveCleanGroundingSources,
 } from "./skills/anti-slop-linter.mjs";
+import { NOVELTY_CONTRACT, NOVELTY_SCHEMA, editorialFingerprint, reviewTechnologyNovelty,
+  validateEditorialApproval, validateTechnologyNovelty, technicalNoveltyCandidate } from "./skills/technology-novelty.mjs";
 import { evaluateWithSyntheticPymeJury } from "./skills/synthetic-pyme-jury.mjs";
 import {
   fetchGa4ProductEvents,
@@ -368,12 +370,6 @@ export async function callGeminiWithSearchGrounded(apiKey, prompt, fetchImpl = f
 export async function callGeminiWithSearch(apiKey, prompt, fetchImpl = fetch) {
   const res = await callGeminiWithSearchGrounded(apiKey, prompt, fetchImpl);
   return res ? res.text : null;
-}
-
-async function callLLMWithSearch(prompt) {
-  const geminiKey = process.env.GEMINI_API_KEY || process.env.AI_API_KEY || null;
-  if (!geminiKey) return null;
-  return callGeminiWithSearch(geminiKey, prompt);
 }
 
 async function callLLMWithSearchGrounded(prompt) {
@@ -1477,48 +1473,7 @@ Devuelve texto plano o JSON {"reply":"..."}.`;
 
 // ─── INVESTIGACIÓN DEL ESTADO DEL ARTE DE FRONTERA Y ACTUALIZACIÓN DEL ROADMAP ─
 
-const CURATED_FRONTIER_RADAR_BANK = [
-  {
-    id: "frontier-mcp-local-connectors-2026",
-    topic: "Conectores MCP locales de solo lectura y servidores de archivos sin nube",
-    insight:
-      "El ecosistema Model Context Protocol (MCP) ha madurado hacia servidores ligeros que permiten a una pyme consultar hojas de tarifas, albaranes y calendarios locales sin exponer datos fuera del equipo ni pagar licencias por asiento.",
-    roadmapImpact:
-      "Refuerza US-203 y US-306 en v1.4.0 con plantillas de configuración MCP de solo lectura auditadas por AIJuris.",
-    leadAgent: "AIDux",
-  },
-  {
-    id: "frontier-slm-quantized-cpu-2026",
-    topic: "Modelos SLM cuantizados a 4 bits ejecutables en mini-PCs de oficina sin GPU dedicada",
-    insight:
-      "Los nuevos modelos abiertos de 3B a 8B parámetros permiten resumir contratos, clasificar incidencias y estructurar facturas en ordenadores estándar de 16 GB de RAM con latencia inferior a 3 segundos y coste marginal cero.",
-    roadmapImpact:
-      "Impulsa el recomendador de hardware frugal por oficio (US-205) y el prototipo local de AIFactura (US-301).",
-    leadAgent: "AIDux",
-  },
-  {
-    id: "frontier-ai-act-literacy-art4-2026",
-    topic:
-      "Obligación de alfabetización en IA (artículo 4 del AI Act) y transparencia en atención automatizada",
-    insight:
-      "Las pymes europeas que utilizan asistentes de IA deben acreditar formación práctica básica de su plantilla y señalizar siempre cuándo un cliente interactúa con un sistema automatizado.",
-    roadmapImpact:
-      "Prioriza el configurador de avisos honestos de AIRespuestas (US-302) y los microcursos verificables de la academia abierta (US-501 y US-503).",
-    leadAgent: "AIJuris",
-  },
-  {
-    id: "frontier-saas-ai-surcharge-audit-2026",
-    topic:
-      "Desacople entre recargos mensuales de SaaS con IA y el descenso del coste por uso directo",
-    insight:
-      "Mientras el coste de ejecutar modelos compactos en local o por pago por uso ha bajado de forma sostenida, muchas suites ofimáticas aplican suplementos fijos por usuario que una pyme puede evitar con conectores directos y plantillas sobrias.",
-    roadmapImpact:
-      "Alimenta el criterio práctico del comparador honesto de herramientas y la calculadora de carga horaria (US-204 y US-206).",
-    leadAgent: "AIVisio",
-  },
-];
-
-export async function runFrontierStateOfTheArtResearch(telemetry, emoInsights, targetDate) {
+export async function runFrontierStateOfTheArtResearch(telemetry, emoInsights, targetDate, options = {}) {
   console.log(
     "--- [Frontier-Scout] Investigando estado del arte y cruzando con SPM, GA4/GSC y EmoInsight ---",
   );
@@ -1548,7 +1503,8 @@ export async function runFrontierStateOfTheArtResearch(telemetry, emoInsights, t
     : ["AIVisio", "AIDux", "AIJuris"];
 
   const researchPrompt = `Eres el comité de investigación de frontera de AIEvolutio (AIVisio, AIDux y AIJuris).
-Investiga UNA oportunidad concreta, práctica y verificada de IA sobria (0 € / software abierto / plantillas en local) para autónomos, pymes o ciudadanía en España.
+Investiga UNA capacidad tecnológica nueva con aplicación concreta para autónomos, pymes o ciudadanía en España. Fecha del ciclo: ${targetDate}.
+${NOVELTY_CONTRACT}
 
 ${spmFocus}
 Métricas reales del sitio: ${ga4Summary}. ${ga4EventsSummary}.
@@ -1562,13 +1518,13 @@ REGLAS ESTRICTAS:
 - Elige leadAgent exclusivamente entre: ${allowedLeadAgents.join(" | ")}.
 
 Devuelve SOLO un objeto JSON con:
-{"topic":"...","insight":"...","roadmapImpact":"...","leadAgent":"${allowedLeadAgents.join("|")}"}`;
+{"topic":"...","insight":"...","roadmapImpact":"...","leadAgent":"${allowedLeadAgents.join("|")}","innovation":{...}}`;
 
   let finding = null;
-  const rawFinding = await callLLMWithSearch(researchPrompt);
+  const rawFinding = await (options.generatorFn || callLLMWithSearchGrounded)(researchPrompt);
   if (rawFinding) {
     try {
-      const parsed = repairTruncatedJson(rawFinding);
+      const parsed = repairTruncatedJson(typeof rawFinding === "string" ? rawFinding : rawFinding.text);
       if (
         parsed &&
         parsed.topic &&
@@ -1578,6 +1534,9 @@ Devuelve SOLO un objeto JSON con:
       ) {
         finding = {
           date: targetDate,
+          innovation: parsed.innovation,
+          title: applyRaeTitleCase(parsed.topic),
+          body: String(parsed.insight),
           topic: applyRaeTitleCase(parsed.topic),
           insight: String(parsed.insight).trim(),
           roadmapImpact: String(parsed.roadmapImpact).trim(),
@@ -1587,25 +1546,16 @@ Devuelve SOLO un objeto JSON con:
         };
       }
     } catch {
-      // Fallback al radar curado
+      // La ausencia de evidencia deja el radar sin hallazgo.
     }
   }
 
-  if (!finding) {
-    const candidate = CURATED_FRONTIER_RADAR_BANK.find(
-      (item) =>
-        allowedLeadAgents.includes(item.leadAgent) &&
-        !existingTopics.some((t) => computeTitleSimilarity(t, item.topic) >= 0.48),
-    );
-    if (candidate) {
-      finding = {
-        date: targetDate,
-        topic: candidate.topic,
-        insight: candidate.insight,
-        roadmapImpact: candidate.roadmapImpact,
-        leadAgent: candidate.leadAgent,
-      };
-    }
+  if (finding) {
+    const result = await reviewTechnologyNovelty(finding, {
+      asOf: targetDate, reviewerFn: options.noveltyReviewerFn || callLLMWithSearchGrounded,
+    });
+    finding = result.passed ? result.article : null;
+    if (!result.passed) console.warn(`[Frontier-Scout] Sin hallazgo verificado: ${result.issues.join(" | ")}`);
   }
 
   if (finding) {
@@ -2075,7 +2025,7 @@ export async function repairArticleWithLLM(article, format = "tactical", options
       quality.wordCount > quality.maxWords
         ? `\n- AJUSTE NUMÉRICO DE EXTENSIÓN: el texto actual tiene ${quality.wordCount} palabras (excede el máximo de ${quality.maxWords}). Recorta al menos ${quality.wordCount - targetMid} palabras eliminando repeticiones hasta dejarlo entre ${quality.minWords + 80} y ${quality.maxWords - 120} palabras, conservando todos los encabezados ###, la tabla Markdown y los pasos accionables.`
         : quality.wordCount < quality.minWords
-          ? `\n- AJUSTE NUMÉRICO DE EXTENSIÓN: el texto actual tiene ${quality.wordCount} palabras (por debajo del mínimo de ${quality.minWords}). Amplía al menos ${targetMid - quality.wordCount} palabras con ejemplos cotidianos de pymes y una plantilla literal copiable hasta dejarlo entre ${quality.minWords + 80} y ${quality.maxWords - 120} palabras.`
+          ? `\n- AJUSTE NUMÉRICO DE EXTENSIÓN: el texto actual tiene ${quality.wordCount} palabras (por debajo del mínimo de ${quality.minWords}). Amplía al menos ${targetMid - quality.wordCount} palabras con un experimento tecnológico reproducible y sus límites hasta dejarlo entre ${quality.minWords + 80} y ${quality.maxWords - 120} palabras.`
           : "";
     console.log(
       `[Autorreparación Editorial] Intento ${attempt}/${maxAttempts} para "${current.title || "borrador"}": ${combinedIssues.join(" | ")}`,
@@ -2088,9 +2038,10 @@ ${combinedIssues.map((issue, idx) => `${idx + 1}. ${issue}`).join("\n")}
 REGLAS OBLIGATORIAS:
 - Extensión del campo "body": estrictamente entre ${quality.minWords} y ${quality.maxWords} palabras (apunta al centro: ${quality.minWords + 80}-${quality.maxWords - 120} palabras; ${format === "pillar" ? "guía pilar semanal" : "artículo táctico diario"}).${lengthActionHint}
 - Apertura concreta: PROHIBIDO empezar con clichés ("En el dinámico ecosistema empresarial...", "En el competitivo panorama...", "La inteligencia artificial ha dejado de ser una promesa futurista..."). Abre el texto con una situación real de lunes por la mañana en un taller, comercio, despacho o familia.
-- Aplicabilidad real de lunes a las 08:00: PROHIBIDO proponer scripts de Python o programación para oficios no técnicos; nombra herramientas visuales concretas y gratuitas (0 €) e incluye una plantilla literal o esquema de columnas listo para copiar y pegar.
+- Aplicabilidad: describe entrada, ejecución de la máquina, resultado, decisión humana y un experimento reproducible; declara esfuerzo, coste e integración. Nunca conviertas la reparación en una receta ofimática.
+${NOVELTY_CONTRACT}
 - Legibilidad llana en español de España (índice Fernández Huerta >= ${policy?.antiSlop?.minFernandezHuerta || 56}): frases claras de 15-22 palabras y cero humo corporativo.
-- Prioriza siempre herramientas gratuitas, abiertas o en local (0 €) si mencionas cualquier software comercial.
+- Compara alternativas abiertas viables sin inventar coste cero ni privacidad local.
 - Estructura Bite-Snack-Meal: párrafos breves (3-4 líneas) separados por doble salto de línea real, entre 4 y 7 subencabezados Markdown empezando exactamente por "### " al inicio de línea (uno cada 250-300 palabras).
 - Incluye al menos una tabla comparativa en formato Markdown (| Columna A | Columna B | ...).
 - Cierra con "**Pasos accionables para aplicar hoy:**" seguido de 3 pasos numerados.
@@ -2106,6 +2057,7 @@ ${JSON.stringify({
   clarityNote: current.clarityNote,
   excerpt: current.excerpt,
   body: current.body,
+  innovation: current.innovation,
   actionableChecklist: current.actionableChecklist,
   seedQuestion: current.seedQuestion,
 })}
@@ -2129,6 +2081,8 @@ Responde SOLO con el JSON completo corregido y válido.`;
     const merged = {
       ...current,
       ...parsed,
+      noveltyReview: undefined,
+      editorialApproval: undefined,
       title: applyRaeTitleCase(parsed.title || current.title),
       body: normalizeMarkdownBody(parsed.body),
     };
@@ -2211,7 +2165,7 @@ export async function saveEditorialBuffer(buffer, targetPath = editorialBufferPa
   await writeFile(targetPath, JSON.stringify(buffer, null, 2) + "\n", "utf8");
 }
 
-export function getActiveBufferedCandidates(buffer, existingPosts, editorialLog) {
+export function getActiveBufferedCandidates(buffer, existingPosts, editorialLog, asOf = getTodayString()) {
   const seenBufferSlugs = new Set();
   return (buffer?.items || [])
     .map((item) =>
@@ -2234,7 +2188,8 @@ export function getActiveBufferedCandidates(buffer, existingPosts, editorialLog)
         existingPosts,
         editorialLog,
       ).allowed;
-      return qualityOk && briefingOk && !isDuplicatePost(item, existingPosts).duplicate;
+      return qualityOk && briefingOk && validateEditorialApproval(item, asOf).passed &&
+        !isDuplicatePost(item, existingPosts).duplicate;
     });
 }
 
@@ -2249,35 +2204,24 @@ export async function ensureEditorialBuffer(telemetry, emoInsights, targetDate, 
   const existingPosts = telemetry.existingPosts || [];
   const editorialLog = telemetry.editorialLog || [];
 
-  // 1. Auto-reparar cualquier borrador en cola que tenga defectos estructurales (ej. \n escapado o <3 H3)
+  // Legacy drafts have no novelty evidence: quarantine rather than repair into old recipes.
   let repairedCount = 0;
+  const quarantined = [];
   for (let idx = 0; idx < buffer.items.length; idx++) {
     const item = buffer.items[idx];
     if (!item || item.used) continue;
-    if (isDuplicatePost(item, existingPosts).duplicate) continue;
-    const normalized = { ...item, body: normalizeMarkdownBody(item.body) };
-    const initialQuality = validateArticleQuality(normalized, normalized.format || "tactical");
-    if (initialQuality.valid) {
-      if (normalized.body !== item.body) {
-        buffer.items[idx] = normalized;
-        repairedCount++;
-      }
-      continue;
-    }
-    if (!options.skipRepair) {
-      const fix = await repairArticleWithLLM(normalized, normalized.format || "tactical", {
-        llmFn: repairFn,
-        maxAttempts: 2,
+    if (validateEditorialApproval(item, targetDate).passed) continue;
+    // Renew evidence for existing structured dossiers; legacy drafts cannot invent a dossier in repair.
+    const renewed = item.innovation && validateArticleQuality(item, item.format || "tactical").valid &&
+      !isDuplicatePost(item, existingPosts).duplicate && await approveEditorialCandidate(item, targetDate, {
+        ...options, policy: telemetry.spmPolicy || ACTIVE_SPM_POLICY,
       });
-      if (fix.quality.valid) {
-        buffer.items[idx] = fix.article;
-        repairedCount++;
-        console.log(`[Buffer Editorial] Borrador defectuoso autorreparado: "${fix.article.title}"`);
-      }
-    }
+    if (renewed) { buffer.items[idx] = renewed; repairedCount++; }
+    else quarantined.push({ ...item, quarantineReason: "Requiere revisión de novedad y jurado vigente" });
   }
+  buffer.quarantined = [...(buffer.quarantined || []), ...quarantined].slice(-50);
 
-  let active = getActiveBufferedCandidates(buffer, existingPosts, editorialLog);
+  let active = getActiveBufferedCandidates(buffer, existingPosts, editorialLog, targetDate);
   const retainedUsed = buffer.items.filter((i) => i && i.used).slice(-20);
 
   if (active.length >= minThreshold && active.length >= targetSize) {
@@ -2350,9 +2294,10 @@ Títulos ya publicados o en reserva (PROHIBIDO repetir): ${JSON.stringify(synthe
 Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
 1. Título RAE sentence case (solo mayúscula inicial y siglas como IA, AI Act, RGPD, SLM, MCP, AIEvolutio, AIDux, AIJuris; "pyme"/"pymes" en minúscula). Prohibido usar jerga interna o fórmulas autoinculpatorias («pueden cometer errores»).
 2. Apertura concreta: PROHIBIDO empezar con clichés ("En el dinámico ecosistema empresarial...", "En el competitivo panorama...", "La inteligencia artificial ha dejado de ser una promesa futurista..."). Abre directamente con un problema cotidiano de lunes por la mañana.
-3. Aplicabilidad de lunes a las 08:00 (criterio del Jurado Pyme): PROHIBIDO pedir scripts de Python, programación o consola a oficios no técnicos. Nombra 2-3 programas visuales concretos y gratuitos (0 €, p. ej. LibreOffice Calc, Google Sheets, WhatsApp Business, Thunderbird, Ollama + Open WebUI o Nextcloud) e incluye al menos una plantilla literal o esquema de columnas listo para copiar y pegar hoy mismo, con nota breve de privacidad RGPD cuando trate datos de clientes.
+3. Experimento reproducible: entrada, ejecución de la máquina, resultado y validación humana; declara esfuerzo y costes sin sustituir el caso por tablas manuales.
+${NOVELTY_CONTRACT}
 4. clarityNote: resumen en 1 frase empezando por "En 30 segundos:" con 3 ideas clave, analogía cotidiana y nivel de esfuerzo real.
-5. body: apunta exactamente a 1300-1480 palabras (horquilla válida 1200-1600, nunca te pases de 1550) en español llano (frases claras, sin humo corporativo, priorizando herramientas gratuitas o en local de 0 €) siguiendo el patrón Bite-Snack-Meal: entre 5 y 6 subencabezados Markdown \`### \` al inicio de línea (uno cada 250-300 palabras), párrafos breves de 3-4 líneas (40-60 palabras), al menos una tabla comparativa en formato Markdown (| Columna | ... |) y una lista numerada "**Pasos accionables para aplicar hoy:**".
+5. body: apunta exactamente a 1300-1480 palabras (horquilla válida 1200-1600, nunca te pases de 1550) en español llano (frases claras, sin humo corporativo, declarando costes reales y alternativas abiertas viables) siguiendo el patrón Bite-Snack-Meal: entre 5 y 6 subencabezados Markdown \`### \` al inicio de línea (uno cada 250-300 palabras), párrafos breves de 3-4 líneas (40-60 palabras), al menos una tabla comparativa en formato Markdown (| Columna | ... |) y una lista numerada "**Pasos accionables para aplicar hoy:**".
 6. PROHIBICIÓN ABSOLUTA DE ALUCINACIONES: cero porcentajes, ahorros en euros o leyes inventadas. Si citas un dato cuantitativo o normativo real, debe venir de la búsqueda web en vivo; si no, redacta una guía estrictamente conceptual y práctica sin cifras inventadas.
 7. Responde SOLO con JSON válido:
 {"title":"...","slug":"...","category":"Estrategia|Operaciones|Legal","effortLevel":"basic|intermediate|advanced","readerNeed":"...","angle":"...","actionType":"...","readerProfile":"...","clarityNote":"...","excerpt":"...","body":"...","actionableChecklist":["...","...","..."],"seedQuestion":"..."}`;
@@ -2398,6 +2343,7 @@ Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
       clarityNote: parsed.clarityNote || `En 30 segundos: ${parsed.excerpt || normalizedTitle}`,
       excerpt: parsed.excerpt || String(parsed.body).slice(0, 140) + "…",
       body: normalizeMarkdownBody(parsed.body),
+      innovation: parsed.innovation,
       actionableChecklist:
         Array.isArray(parsed.actionableChecklist) && parsed.actionableChecklist.length >= 1
           ? parsed.actionableChecklist.slice(0, 3)
@@ -2438,9 +2384,22 @@ Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
 
     if (!quality.valid) continue;
 
+    const novelty = await reviewTechnologyNovelty(candidate, {
+      asOf: targetDate, reviewerFn: options.noveltyReviewerFn || callLLMWithSearchGrounded,
+    });
+    if (!novelty.passed) {
+      buffer.reviewDecisions = [...(buffer.reviewDecisions || []), { date: targetDate,
+        title: candidate.title, stage: "novelty", passed: false, issues: novelty.issues }].slice(-100);
+      buffer.quarantined = [...(buffer.quarantined || []), { ...novelty.article,
+        quarantineReason: novelty.issues.join(" | ") }].slice(-50);
+      console.warn(`[Novedad tecnológica] Candidato suspendido: ${candidate.title}: ${novelty.issues.join(" | ")}`);
+      continue;
+    }
+    candidate = novelty.article;
     // Gate 2: Evaluación Adversarial con Jurado Sintético Pyme (F >= 0.80)
     let jury = await evaluateWithSyntheticPymeJury(candidate, {
       policy: spmPolicy,
+      asOf: targetDate,
       llmFn: juryLlmFn,
     });
     if (!jury.passed && !options.skipRepair && juryLlmFn) {
@@ -2453,8 +2412,13 @@ Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
       candidate = fixed.article;
       quality = fixed.quality;
       if (quality.valid) {
+        const reviewed = await reviewTechnologyNovelty(candidate, {
+          asOf: targetDate, reviewerFn: options.noveltyReviewerFn || callLLMWithSearchGrounded,
+        });
+        candidate = reviewed.article;
         jury = await evaluateWithSyntheticPymeJury(candidate, {
           policy: spmPolicy,
+          asOf: targetDate,
           llmFn: juryLlmFn,
         });
       }
@@ -2462,6 +2426,8 @@ Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
 
     if (quality.valid && jury.passed) {
       candidate.fitnessScore = jury.score;
+      candidate.editorialApproval = { schema: NOVELTY_SCHEMA, digest: editorialFingerprint(candidate),
+        checkedAt: targetDate, passed: true, score: jury.score, quorum: jury.verdicts.length };
       active.push(candidate);
       syntheticCorpus.push({
         title: candidate.title,
@@ -2509,7 +2475,8 @@ Requisitos estrictos (Gate Anti-Slop y Jurado Sintético Pyme >= 0.80):
         syntheticCorpus,
         syntheticLog,
       );
-      if (quality.valid && !dupCheck.duplicate && briefCheck.allowed) {
+      if (quality.valid && !dupCheck.duplicate && briefCheck.allowed &&
+          validateEditorialApproval(candidate, targetDate).passed) {
         active.push(candidate);
         syntheticCorpus.push({ title: candidate.title, slug: candidate.slug });
         syntheticLog.push({
@@ -2916,7 +2883,9 @@ async function loadTechExecutionContext(options = {}) {
   };
 }
 
-export function validateTechProposal(item, context, completedIds = new Set()) {
+export { technicalNoveltyCandidate } from "./skills/technology-novelty.mjs";
+
+export function validateTechProposal(item, context, completedIds = new Set(), asOf = getTodayString()) {
   if (!item || typeof item !== "object") return { valid: false, reason: "Propuesta vacía" };
   const validKinds = [
     "aiworker_recipe",
@@ -2949,6 +2918,8 @@ export function validateTechProposal(item, context, completedIds = new Set()) {
   }
 
   if (item.kind === "aiworker_recipe") {
+    const novelty = validateTechnologyNovelty(technicalNoveltyCandidate(item), asOf);
+    if (!novelty.passed) return { valid: false, reason: novelty.issues.join(" | ") };
     const p = item.payload;
     if (!p.id || !p.worker || !p.title || !p.promptTemplate || !p.humanCheck || !p.privacyGuard) {
       return { valid: false, reason: "Receta AIWorker incompleta" };
@@ -3012,7 +2983,7 @@ export function validateTechProposal(item, context, completedIds = new Set()) {
   return { valid: false, reason: "Tipo no reconocido" };
 }
 
-export function getActiveTechProposals(buffer, context, completedIds = new Set()) {
+export function getActiveTechProposals(buffer, context, completedIds = new Set(), asOf = getTodayString()) {
   const seenIds = new Set();
   const seenTargets = new Set();
   return (buffer?.items || []).filter((item) => {
@@ -3027,7 +2998,7 @@ export function getActiveTechProposals(buffer, context, completedIds = new Set()
             ? `recipe:${item.payload?.id}`
             : `item:${item.id}`;
     if (seenTargets.has(targetKey)) return false;
-    if (!validateTechProposal(item, context, completedIds).valid) return false;
+    if (!validateTechProposal(item, context, completedIds, asOf).valid) return false;
     seenIds.add(item.id);
     seenTargets.add(targetKey);
     return true;
@@ -3149,7 +3120,12 @@ export async function ensureTechBuffer(
   const completedIds = new Set(emoInsights?.completedTechSteps || []);
   const buffer = await loadTechBuffer(bufferPath);
 
-  let active = getActiveTechProposals(buffer, context, completedIds);
+  buffer.quarantined = [...(buffer.quarantined || []), ...(buffer.items || []).filter((item) =>
+    item && !item.used && item.kind === "aiworker_recipe" &&
+    !validateTechnologyNovelty(technicalNoveltyCandidate(item), targetDate).passed)
+    .map((item) => ({ ...item, quarantineReason: "Receta sin novedad vigente" }))].slice(-50);
+
+  let active = getActiveTechProposals(buffer, context, completedIds, targetDate);
   const retainedUsed = buffer.items.filter((i) => i && i.used).slice(-25);
 
   if (active.length >= minThreshold && active.length >= targetSize) {
@@ -3218,7 +3194,7 @@ export async function ensureTechBuffer(
     const preferredAgent = allowedAgents[0] || "AIVisio";
 
     const techPrompt = `Eres el comité técnico de AIEvolutio (AIVisio, AIDux, AIJuris). Diseña UNA mejora técnica ejecutable e inédita para la cola regenerativa del roadmap (Horizonte 1).
-Hallazgo de frontera reciente: ${frontierFinding ? `${frontierFinding.topic} — ${frontierFinding.roadmapImpact}` : "Ahorro real 0 €, plantillas prácticas de oficio, glosario llano y bloques GEO."}
+Hallazgo de frontera reciente: ${frontierFinding ? `${frontierFinding.topic} — ${frontierFinding.roadmapImpact}` : "Sin hallazgo tecnológico verificado; no presentar recetas antiguas como frontera."}
 IDs ya completados o en cola (PROHIBIDO repetir): ${JSON.stringify([...completedIds, ...queuedIds])}
 Artículos sin FAQPage disponibles: ${JSON.stringify(postsMissingFaq)}
 Artículos sin diagrama SVG disponibles: ${JSON.stringify(postsMissingDiag)}
@@ -3227,11 +3203,13 @@ REGLAS ESTRICTAS DE DIVERSIDAD SPM:
 - Elige "kind" OBLIGATORIAMENTE entre los tipos subrepresentados hoy: ${JSON.stringify(kindHint)} (máximo ${spmPolicy?.techBufferDiversity?.maxSameKind || 2} mejoras del mismo tipo en cola).
 - Asigna "leadAgent" preferentemente a "${preferredAgent}" (agentes con cupo disponible: ${JSON.stringify(allowedAgents)}).
 - Formatos de payload soportados según "kind":
-  * "aiworker_recipe": {id, worker:"AIFactura|AIRespuestas|AIOferta|AIJuris|AIDux|AIVisio", versionRef:"v1.5.0 / US-306", title, effortKey:"basic|intermediate", effortLabel:"Estantería sencilla · 15 min · 0 €", problem, promptTemplate, humanCheck, privacyGuard}
+  * "aiworker_recipe": {id, worker:"AIFactura|AIRespuestas|AIOferta|AIJuris|AIDux|AIVisio", versionRef:"v1.5.0 / US-306", title, effortKey:"basic|intermediate", effortLabel:"Esfuerzo y coste reales por verificar", problem, promptTemplate, humanCheck, privacyGuard}
   * "glossary_expansion": {terms:[{id, term, effortKey, effortLabel, analogy, mondayUse}]}
   * "article_faq_enrichment": {slug, faq:[{q, a}, {q, a}]}
   * "article_diagram_enrichment": {slug, visualDiagram:{title, nodes:[{title, note},{title, note},{title, note}]}}
 
+Para aiworker_recipe, incluye innovation en el objeto raíz y cumple este contrato de novedad; glosarios y mejoras de presentación se registran como mantenimiento, nunca como hallazgos de frontera.
+${NOVELTY_CONTRACT}
 Reglas editoriales: español de España RAE sentence case ("pyme"/"pymes" en minúscula, cero Title Case inglés), CERO emojis, CERO cifras o porcentajes inventados, CERO jerga interna o avisos autoinculpatorios.
 Responde SOLO con JSON válido:
 {"id":"tech-h1-...","versionRef":"v1.5.0 / US-...","kind":"${kindHint[0]}","leadAgent":"${preferredAgent}","title":"...","rationale":"...","payload":{...}}`;
@@ -3272,6 +3250,14 @@ Responde SOLO con JSON válido:
             : `item:${candidate.id}`;
     if (queuedIds.has(candidate.id) || queuedTargets.has(targetKey)) continue;
 
+    if (candidate.kind === "aiworker_recipe") {
+      const reviewed = await reviewTechnologyNovelty(technicalNoveltyCandidate(candidate), {
+        asOf: targetDate, reviewerFn: options.noveltyReviewerFn || callLLMWithSearchGrounded,
+      });
+      if (!reviewed.passed) continue;
+      candidate.noveltyReview = reviewed.article.noveltyReview;
+      candidate.sources = reviewed.article.sources;
+    }
     const diversityCheck = checkTechQueueDiversity(active, candidate, spmPolicy);
     if (!diversityCheck.allowed) {
       console.log(
@@ -3280,7 +3266,7 @@ Responde SOLO con JSON válido:
       continue;
     }
 
-    if (validateTechProposal(candidate, context, completedIds).valid) {
+    if (validateTechProposal(candidate, context, completedIds, targetDate).valid) {
       active.push(candidate);
       queuedIds.add(candidate.id);
       queuedTargets.add(targetKey);
@@ -3307,7 +3293,7 @@ Responde SOLO con JSON válido:
       if (queuedTargets.has(targetKey)) continue;
       const candidate = { ...curated, used: false, queuedAt: targetDate };
       if (!checkTechQueueDiversity(active, candidate, spmPolicy).allowed) continue;
-      if (validateTechProposal(candidate, context, completedIds).valid) {
+      if (validateTechProposal(candidate, context, completedIds, targetDate).valid) {
         active.push(candidate);
         queuedIds.add(candidate.id);
         queuedTargets.add(targetKey);
@@ -3328,24 +3314,13 @@ Responde SOLO con JSON válido:
     for (const dyn of dynamicCandidates) {
       if (active.length >= targetSize) break;
       if (!checkTechQueueDiversity(active, dyn, spmPolicy).allowed) continue;
-      if (validateTechProposal(dyn, context, completedIds).valid) {
+      if (validateTechProposal(dyn, context, completedIds, targetDate).valid) {
         active.push(dyn);
         queuedIds.add(dyn.id);
         added++;
       }
     }
-    // Último recurso en corpus muy pequeños: garantizar invariante >= 7 sin bloquear el ciclo
-    if (active.length < targetSize) {
-      for (const dyn of dynamicCandidates) {
-        if (active.length >= targetSize) break;
-        if (queuedIds.has(dyn.id)) continue;
-        if (validateTechProposal(dyn, context, completedIds).valid) {
-          active.push(dyn);
-          queuedIds.add(dyn.id);
-          added++;
-        }
-      }
-    }
+    // A short reserve is reported honestly; diversity and evidence are never relaxed.
   }
 
   buffer.items = [...retainedUsed, ...active];
@@ -3357,6 +3332,10 @@ Responde SOLO con JSON válido:
 }
 
 export async function executeTechBufferItem(item, options = {}) {
+  if (item.kind === "aiworker_recipe" &&
+      !validateTechnologyNovelty(technicalNoveltyCandidate(item), options.asOf).passed) {
+    throw new Error("Receta suspendida: falta evidencia vigente de novedad tecnológica.");
+  }
   const context = await loadTechExecutionContext(options);
 
   if (item.kind === "aiworker_recipe") {
@@ -3369,7 +3348,8 @@ export async function executeTechBufferItem(item, options = {}) {
       }
     }
     if (!recipes.some((r) => r && r.id === item.payload.id)) {
-      recipes.push(item.payload);
+      recipes.push({ ...item.payload, innovation: item.innovation, sources: item.sources,
+        noveltyReview: item.noveltyReview, proposalTitle: item.title, proposalLeadAgent: item.leadAgent });
       await writeFile(context.recipesPath, JSON.stringify(recipes, null, 2) + "\n", "utf8");
     }
     return `Añadida nueva receta operativa «${item.payload.title}» (${item.payload.worker}) a equipo.html#recetas-aiworkers.`;
@@ -3569,11 +3549,12 @@ export async function runRoadmapTechnicalStep(
       initialBufferState.buffer,
       context,
       completedIds,
+      targetDate,
     );
     const nextProposal = activeProposals[0];
 
     if (nextProposal) {
-      const summary = await executeTechBufferItem(nextProposal, options);
+      const summary = await executeTechBufferItem(nextProposal, { ...options, asOf: targetDate });
       const targetItem = initialBufferState.buffer.items.find(
         (i) => i && i.id === nextProposal.id && !i.used,
       );
@@ -3727,7 +3708,7 @@ async function runTelemetryCritic(flags = {}) {
 
 // ─── SKILL 2a: AIVisio (DIRECCIÓN ESTRATÉGICA Y BRIEFING GUIADO POR EMOINSIGHT) ──
 
-async function runAIVisio(telemetry, emoInsights = null, frontierFinding = null) {
+async function runAIVisio(telemetry, emoInsights = null, frontierFinding = null, targetDate = getTodayString()) {
   console.log(
     "--- [AIVisio: CEO & Director Estratégico] Estableciendo Briefing guiado por EmoInsight y Frontera ---",
   );
@@ -3749,8 +3730,8 @@ async function runAIVisio(telemetry, emoInsights = null, frontierFinding = null)
   const emoContext = emoInsights?.summary
     ? `Señales EmoInsight de lectores: Likes=${emoInsights.summary.totalLikes}, Dislikes=${emoInsights.summary.totalDislikes}, Demasiado complejo=${emoInsights.summary.emoDimensions?.too_complex || 0}, Dudas legales=${emoInsights.summary.emoDimensions?.legal_doubt || 0}.`
     : "";
-  const frontierContext = frontierFinding
-    ? `Último hallazgo del estado del arte: "${frontierFinding.topic}" (${frontierFinding.insight}).`
+  const frontierContext = frontierFinding && validateTechnologyNovelty(frontierFinding, targetDate).passed
+    ? `Último hallazgo del estado del arte: "${frontierFinding.topic}" (${frontierFinding.insight}). Dossier: ${JSON.stringify(frontierFinding.innovation)}.`
     : "";
   const spmAssign = telemetry.spmAssignment || null;
   const spmContext = spmAssign
@@ -3765,6 +3746,7 @@ async function runAIVisio(telemetry, emoInsights = null, frontierFinding = null)
       : "";
 
   const briefingPrompt = `Eres AIVisio, CEO y Estratega de AIEvolutio. Define el Briefing del nuevo artículo ANTES de escribirlo.
+${NOVELTY_CONTRACT}
 
 Fundamentos de AIEvolutio:
 - Nuestros principios son inquebrantables, pero nuestro camino nace inexorablemente de las reacciones reales de los lectores (EmoInsight), los sensores de demanda y la investigación del estado del arte.
@@ -3810,6 +3792,7 @@ Responde SOLO con JSON válido:
     buffer,
     telemetry.existingPosts,
     telemetry.editorialLog,
+    targetDate,
   );
   const candidateFromBuffer =
     bufferedCandidates.find((c) => c.author === telemetry.recommendedAuthor) ||
@@ -3837,7 +3820,8 @@ Responde SOLO con JSON válido:
         },
         telemetry.existingPosts,
         telemetry.editorialLog,
-      ).allowed && validateArticleBodyLength(candidate.body, "tactical").valid,
+      ).allowed && validateArticleBodyLength(candidate.body, "tactical").valid &&
+      validateEditorialApproval(candidate, targetDate).passed,
   );
   const candidateFromBank =
     availableCandidates.find((candidate) => candidate.author === telemetry.recommendedAuthor) ||
@@ -3862,9 +3846,26 @@ Responde SOLO con JSON válido:
   return null;
 }
 
+export async function approveEditorialCandidate(candidate, targetDate, options = {}) {
+  const result = await reviewTechnologyNovelty(candidate, {
+    asOf: targetDate, reviewerFn: options.noveltyReviewerFn || callLLMWithSearchGrounded,
+  });
+  if (!result.passed) return null;
+  const reviewed = result.article;
+  const jury = await evaluateWithSyntheticPymeJury(reviewed, {
+    asOf: targetDate, policy: options.policy || ACTIVE_SPM_POLICY,
+    llmFn: options.juryFn === undefined ? callLLM : options.juryFn,
+  });
+  if (!jury.passed) return null;
+  return { ...reviewed, editorialApproval: { schema: NOVELTY_SCHEMA,
+    digest: editorialFingerprint(reviewed), checkedAt: targetDate,
+    passed: true, score: jury.score, quorum: jury.verdicts.length } };
+}
+
 // ─── SKILL 2b: REDACCIÓN TRIPARTITA CON GUARDIÁN ADVERSARIAL ──────────────────
 
-async function runEditorialWriter(telemetry, briefing, targetDate) {
+export async function runEditorialWriter(telemetry, briefing, targetDate, options = {}) {
+  if (!briefing) return null;
   const preflight = validateEditorialBriefing(
     briefing,
     telemetry.existingPosts,
@@ -3911,7 +3912,8 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
 1. Título en sentence case según la RAE (solo primera letra y siglas como IA, AI Act, RGPD, SLM, MCP, AIVisio, AIDux, AIJuris en mayúscula; "pyme"/"pymes" en minúscula). Prohibido usar jerga interna ("volante", "curva exponencial", "máquina biológica"), emojis o fórmulas autoinculpatorias («pueden cometer errores»).
 2. Apertura concreta (Anti-Slop): PROHIBIDO iniciar el artículo con clichés ("En el dinámico ecosistema empresarial...", "En el competitivo panorama...", "La inteligencia artificial ha dejado de ser una promesa futurista..."). Abre el primer párrafo con una escena concreta de lunes por la mañana en un taller, comercio, gestoría o familia.
 3. Capa 1 (clarityNote): empieza exactamente con "En 30 segundos:" explicando la idea con 3 puntos clave, una analogía cotidiana y el nivel de esfuerzo real (estantería sencilla, bricolaje guiado o técnica).
-4. Capa 2 (body): ${lengthTarget}. Español llano y cercano (legibilidad Fernández Huerta >= 56, frases directas sin humo corporativo, priorizando herramientas gratuitas o en local de 0 €). PROHIBIDO pedir scripts de Python, código o consola a oficios no técnicos: nombra 2-3 herramientas visuales concretas y gratuitas (0 €) e incluye al menos una plantilla literal o esquema de columnas listo para copiar y pegar el lunes a las 08:00 (con aviso práctico RGPD si trata datos de clientes). Estructura escaneable Bite-Snack-Meal con subencabezados Markdown \`### \` cada 250-300 palabras, párrafos breves de 3-4 líneas (40-60 palabras), definiciones citables, al menos una tabla comparativa en formato Markdown (| Columna A | Columna B | ...), viñetas claras y cierre "**Pasos accionables para aplicar hoy:**" con 3 pasos numerados.
+4. Capa 2 (body): ${lengthTarget}. Español llano y cercano (legibilidad Fernández Huerta >= 56, frases directas sin humo corporativo, declarando costes reales y alternativas abiertas viables). Explica el flujo tecnológico completo y la parte humana. Declara coste, esfuerzo, acceso y privacidad; incluye un experimento con resultado verificable. No conviertas accesibilidad en recetas ofimáticas.
+${NOVELTY_CONTRACT} Estructura escaneable Bite-Snack-Meal con subencabezados Markdown \`### \` cada 250-300 palabras, párrafos breves de 3-4 líneas (40-60 palabras), definiciones citables, al menos una tabla comparativa en formato Markdown (| Columna A | Columna B | ...), viñetas claras y cierre "**Pasos accionables para aplicar hoy:**" con 3 pasos numerados.
 5. PROHIBICIÓN ABSOLUTA DE ALUCINACIONES: queda prohibido inventar porcentajes, ahorros en euros, encuestas, estadísticas o artículos de leyes. Solo cita hechos cuantitativos o normas verificadas con la búsqueda web en vivo; si no hay fuentes verificables para una cifra, publica una guía exclusivamente conceptual y práctica sin estadísticas ni casos simulados.
 6. actionableChecklist: exactamente 3 pasos concretos.
 7. seedQuestion: una pregunta directa al lector para abrir el hilo de comentarios EmoInsight al final del artículo.
@@ -3919,7 +3921,7 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
 {"title":"...","slug":"...","category":"Estrategia|Operaciones|Legal","effortLevel":"basic|intermediate|advanced","clarityNote":"En 30 segundos: ...","excerpt":"...","body":"...","actionableChecklist":["...","...","..."],"seedQuestion":"..."}`;
 
   const spmPolicy = telemetry.spmPolicy || ACTIVE_SPM_POLICY;
-  const groundedResult = await callLLMWithSearchGrounded(articlePrompt);
+  const groundedResult = await (options.generatorFn || callLLMWithSearchGrounded)(articlePrompt);
   const rawArticle = groundedResult?.text || null;
   const groundedSources = cleanAndFilterSources(
     Array.isArray(groundedResult?.sources) ? groundedResult.sources : [],
@@ -3975,6 +3977,7 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
           `En 30 segundos: ${parsed.excerpt || String(parsed.body).slice(0, 180)}`,
         excerpt: parsed.excerpt || parsed.body.substring(0, 140) + "…",
         body: quality.normalizedBody,
+        innovation: parsed.innovation,
         ...(groundedSources.length > 0 ? { sources: groundedSources } : {}),
         actionableChecklist:
           Array.isArray(parsed.actionableChecklist) && parsed.actionableChecklist.length >= 1
@@ -3995,39 +3998,11 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
 
       const dupCheck = isDuplicatePost(candidate, telemetry.existingPosts);
       if (quality.valid && !dupCheck.duplicate) {
-        // Gate 2: Evaluación Adversarial con Jurado Sintético Pyme (F >= 0.80)
-        const juryLlm = process.env.GEMINI_API_KEY || process.env.AI_API_KEY ? callLLM : null;
-        let jury = await evaluateWithSyntheticPymeJury(candidate, {
-          policy: spmPolicy,
-          llmFn: juryLlm,
+        const approved = await approveEditorialCandidate(candidate, targetDate, {
+          ...options, policy: spmPolicy,
         });
-        if (!jury.passed && juryLlm) {
-          console.warn(
-            `[Jurado Sintético Pyme] Borrador debajo del umbral (F=${jury.score} < ${jury.threshold}): solicitando reescritura dirigida...`,
-          );
-          const fix = await repairArticleWithLLM(candidate, articleFormat, {
-            maxAttempts: 1,
-            policy: spmPolicy,
-            extraCritiques: jury.critiques,
-          });
-          candidate = { ...candidate, ...fix.article, body: fix.quality.normalizedBody };
-          quality = fix.quality;
-          if (quality.valid) {
-            jury = await evaluateWithSyntheticPymeJury(candidate, {
-              policy: spmPolicy,
-              llmFn: juryLlm,
-            });
-          }
-        }
-        if (quality.valid && jury.passed) {
-          console.log(
-            `[Comité Editorial] Artículo inédito verificado: "${candidate.title}" (${quality.wordCount} palabras, H3=${quality.h3Count}, FH=${quality.antiSlop.readabilityScore}, F=${jury.score}, fuentes=${groundedSources.length})`,
-          );
-          return candidate;
-        }
-        console.warn(
-          `[Jurado Sintético Pyme] Candidato LLM vetado (F=${jury.score}/${jury.threshold}): ${jury.critiques.join(" | ")}`,
-        );
+        if (approved) return approved;
+        console.warn("[Comité Editorial] Candidato suspendido por novedad o jurado incompleto.");
       } else {
         const rejectionReason = dupCheck.duplicate ? dupCheck.reason : quality.issues.join(" | ");
         console.warn(`[Guardián Adversarial] Candidato LLM descartado: ${rejectionReason}`);
@@ -4041,6 +4016,7 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
     buffer,
     telemetry.existingPosts,
     telemetry.editorialLog,
+    targetDate,
   );
   const bufferedPick =
     (articleFormat === "pillar"
@@ -4058,7 +4034,9 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
       finalPick = fixed.article;
       pickQuality = fixed.quality;
     }
-    if (pickQuality.valid || validateArticleQuality(finalPick, "tactical").valid) {
+    const approvedPick = pickQuality.valid && await approveEditorialCandidate(finalPick, targetDate, options);
+    if (approvedPick) {
+      finalPick = approvedPick;
       const targetItem = buffer.items.find((i) => i.slug === bufferedPick.slug && !i.used);
       if (targetItem) targetItem.used = true;
       await saveEditorialBuffer(buffer);
@@ -4086,7 +4064,8 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
       telemetry.existingPosts,
       telemetry.editorialLog,
     );
-    return briefingCheck.allowed && validateArticleQuality(candidate, "tactical").valid;
+    return briefingCheck.allowed && validateArticleQuality(candidate, articleFormat).valid &&
+      validateEditorialApproval(candidate, targetDate).passed;
   });
   const curatedCandidate =
     availableCandidates.find((candidate) => candidate.slug === briefing.curatedSlug) ||
@@ -4095,17 +4074,19 @@ Normas editoriales Bite-Snack-Meal de 3 capas, Anti-Slop, RAE y veracidad estric
 
   if (!curatedCandidate) {
     console.warn(
-      "[Guardián Adversarial] Todos los artículos de reserva ya fueron publicados y no hay API LLM activa. Abortando publicación para impedir duplicados.",
+      "[Guardián Adversarial] Sin candidatos de reserva con novedad y jurado vigentes. Publicación suspendida.",
     );
     return null;
   }
 
+  const approvedCurated = await approveEditorialCandidate(curatedCandidate, targetDate, options);
+  if (!approvedCurated) return null;
   const normalizedTitle = applyRaeTitleCase(curatedCandidate.title);
   console.log(
     `[Banco Editorial Curado] Seleccionado artículo 100% inédito: "${normalizedTitle}" (${curatedCandidate.author})`,
   );
   return {
-    ...curatedCandidate,
+    ...approvedCurated,
     title: normalizedTitle,
     slug: slugify(curatedCandidate.slug || normalizedTitle),
     date: targetDate,
@@ -4184,7 +4165,13 @@ async function runTechnicalSpiral() {
   return { buildResult, actionsTaken, currentPosts };
 }
 
-async function integrateNewPost(newPost, existingPosts) {
+export async function integrateNewPost(newPost, existingPosts) {
+  const approval = validateEditorialApproval(newPost, newPost.date);
+  const quality = validateArticleQuality(newPost, newPost.format || (isSundayPillarDate(newPost.date) ? "pillar" : "tactical"));
+  if (!approval.passed || !quality.valid) {
+    console.warn(`[Hard Gate] Escritura suspendida: ${[...approval.issues, ...quality.issues].join(" | ")}`);
+    return false;
+  }
   await mkdir(postsDir, { recursive: true });
   const dupCheck = isDuplicatePost(newPost, existingPosts);
   if (dupCheck.duplicate) {
@@ -4301,8 +4288,8 @@ async function runSelfHealer(
 
 **Fecha de ciclo:** ${todayIso}  
 **Naturaleza:** Sistema experimental 100 % operado por IA (AIVisio CEO · AIDux CIO · AIJuris Guardarraíl)  
-**Estado del Guardián Adversarial:** Activo — 0 duplicados · Gate Anti-Slop + Jurado Pyme (\`F >= 0.80\`)  
-**Ciclo editorial:** ${post ? `Nuevo artículo publicado por **${post.author}** (${post.category})` : "Avance técnico del roadmap y verificación adversarial"}
+**Estado del Guardián Adversarial:** Activo — 0 duplicados · Novedad tecnológica + Anti-Slop + Jurado Pyme (\`F >= 0.80\`)  
+**Ciclo editorial:** ${post ? `Artículo integrado en el árbol de trabajo por **${post.author}**; pendiente de CI, sincronización y despliegue (${post.category})` : "Avance técnico del roadmap y verificación adversarial"}
 
 ---
 
@@ -4310,7 +4297,7 @@ async function runSelfHealer(
 - **Artículos únicos en producción:** ${spiralResult.buildResult.articles} (${authorsSummary})
 - **Plano de Control SPM (últimos ${spmState?.windowCount || 14} posts):** ${spmSummaryLine}
 - **Duplicados detectados / bloqueados:** 0 en producción
-- **Colas regenerativas semanales:** Buffer técnico activo: **${techBufCount}/${TECH_BUFFER_TARGET}** (máx. 2/tipo) · Buffer editorial activo: **${editorialBufCount}/${EDITORIAL_BUFFER_TARGET}** (Anti-Slop verificado)
+- **Colas regenerativas semanales:** Buffer técnico activo: **${techBufCount}/${TECH_BUFFER_TARGET}** (máx. 2/tipo) · Buffer editorial activo: **${editorialBufCount}/${EDITORIAL_BUFFER_TARGET}** (novedad y jurado vigentes; objetivo subordinado a calidad)
 - **Páginas dinámicas prerenderizadas:** ${getRenderedPageList(spiralResult.buildResult.pages).join(", ")} + \`feed.xml\` (RSS 2.0)
 - **GA4 (${process.env.GA4_PROPERTY_ID ? "API Conectada" : "Etiqueta G-DDWP8Z4F9B en web"}):** ${
     telemetry.ga4
@@ -4329,7 +4316,7 @@ ${
     ? `- **Hallazgo de frontera (${frontierFinding.leadAgent}):** ${frontierFinding.topic}
 - **Síntesis práctica:** ${frontierFinding.insight}
 - **Impacto directo en \`docs/roadmap.md\`:** ${frontierFinding.roadmapImpact}`
-    : "_Radar de frontera sincronizado en `docs/roadmap.md`._"
+    : "_Sin hallazgo de novedad tecnológica verificado en este ciclo; no se sustituye por un respaldo antiguo._"
 }
 
 ---
@@ -4355,7 +4342,7 @@ ${
 - **Extracto:** ${post.excerpt}
 - **Checklist accionable:**
 ${post.actionableChecklist.map((item) => `  - [x] ${item}`).join("\n")}`
-    : `_Último artículo único en producción verificado para el ciclo ${todayIso}._`
+    : `_Sin nueva integración editorial en este ciclo (${todayIso})._`
 }
 
 ---
@@ -4438,7 +4425,8 @@ async function main() {
         editorialBuffer: editorialBufferState.buffer,
       });
     } else if (Array.isArray(emoInsights.frontierLog) && emoInsights.frontierLog.length > 0) {
-      frontierFinding = emoInsights.frontierLog[emoInsights.frontierLog.length - 1];
+      const lastFinding = emoInsights.frontierLog[emoInsights.frontierLog.length - 1];
+      frontierFinding = validateTechnologyNovelty(lastFinding, targetDate).passed ? lastFinding : null;
       if (Array.isArray(emoInsights.techHistory) && emoInsights.techHistory.length > 0) {
         techStepRecord = emoInsights.techHistory[emoInsights.techHistory.length - 1];
       }
@@ -4453,7 +4441,7 @@ async function main() {
         console.log(
           `[Editorial] Iniciando ciclo de contenido para fecha ${targetDate} (Autor asignado: ${telemetry.recommendedAuthor})...`,
         );
-        briefing = await runAIVisio(telemetry, emoInsights, frontierFinding);
+        briefing = await runAIVisio(telemetry, emoInsights, frontierFinding, targetDate);
         const candidate = requireEditorialCandidate(
           await runEditorialWriter(telemetry, briefing, targetDate),
         );

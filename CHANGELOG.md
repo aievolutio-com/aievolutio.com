@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project adheres to Semantic Versioning.
 
+## [1.6.1] (2026-12-26)
+
+### Fixed
+
+- Veto verificable de novedad tecnológica para Frontier-Scout, artículos y nuevas recetas: capacidad reciente, antecedentes, fuentes y experimento reproducible (issue #168 / US-409).
+- Jurado completo y sin aprobación heurística; controles compartidos por redacción, reparación, buffer y banco curado, con cuarentena y caducidad de revisiones.
+- Eliminadas las instrucciones que obligaban a producir plantillas y la relajación de diversidad para rellenar colas. El objetivo de siete queda subordinado a calidad.
+- Informes de ciclos bloqueados sin anunciar borradores como publicaciones; validación de PR antes de fusionar.
+
 ## [1.6.0](https://github.com/aievolutio-com/aievolutio.com/compare/v1.5.0...v1.6.0) (2026-11-28)
 
 ### Features

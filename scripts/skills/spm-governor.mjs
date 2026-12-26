@@ -52,7 +52,7 @@ export const DEFAULT_SPM_POLICY = {
     bannedPhrases: [],
     bannedSourceDomains: ["vertexaisearch.cloud.google.com"],
     proprietaryToolsRequiringOpenAlternative: [],
-    openAlternativeMarkers: ["0 €", "gratuit", "en local", "plantilla"],
+    openAlternativeMarkers: ["software libre", "codigo abierto", "alternativa abierta"],
   },
 };
 

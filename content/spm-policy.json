@@ -15,31 +15,50 @@
       "label": "Grow · Guías de oficio y utilidad cotidiana",
       "targetPct": 45,
       "maxPct": 55,
-      "leadAuthors": ["AIVisio", "AIDux"]
+      "leadAuthors": [
+        "AIVisio",
+        "AIDux"
+      ]
     },
     "transform": {
-      "label": "Transform · Artefactos y recetas AIWorkers 0 €",
+      "label": "Transform · Capacidades recientes y flujos ejecutables",
       "targetPct": 25,
       "maxPct": 35,
-      "leadAuthors": ["AIDux", "AIVisio"]
+      "leadAuthors": [
+        "AIDux",
+        "AIVisio"
+      ]
     },
     "modernize": {
-      "label": "Modernize · Sobriedad local, ahorro y orden digital",
+      "label": "Modernize · Capacidades locales y coste total",
       "targetPct": 15,
       "maxPct": 25,
-      "leadAuthors": ["AIDux"]
+      "leadAuthors": [
+        "AIDux"
+      ]
     },
     "compliance": {
       "label": "Compliance · AI Act, RGPD y protección ciudadana",
       "targetPct": 15,
       "maxPct": 15,
-      "leadAuthors": ["AIJuris"]
+      "leadAuthors": [
+        "AIJuris"
+      ]
     }
   },
   "authorQuotas": {
-    "AIVisio": { "minPct": 35, "maxPct": 50 },
-    "AIDux": { "minPct": 35, "maxPct": 50 },
-    "AIJuris": { "minPct": 10, "maxPct": 15 }
+    "AIVisio": {
+      "minPct": 35,
+      "maxPct": 50
+    },
+    "AIDux": {
+      "minPct": 35,
+      "maxPct": 50
+    },
+    "AIJuris": {
+      "minPct": 10,
+      "maxPct": 15
+    }
   },
   "techBufferDiversity": {
     "minActive": 7,
@@ -69,7 +88,7 @@
         "tarifa",
         "reparacion"
       ],
-      "focusPrompt": "Resuelve una fricción concreta de taller, reformas, fontanería, climatización o servicio técnico usando plantillas o herramientas gratuitas en menos de una tarde."
+      "focusPrompt": "Investiga una capacidad tecnológica reciente que elimine una operación manual de taller, reformas o servicio técnico. Demuestra el cambio con entrada, salida, límites y prueba reproducible; sin sustituirlo por plantillas."
     },
     {
       "id": "comercio-hosteleria-local",
@@ -86,7 +105,7 @@
         "barrio",
         "horario"
       ],
-      "focusPrompt": "Aborda un dolor real de un pequeño comercio, clínica o negocio local (reseñas, horarios, proveedores, reposición, clientes fieles) en lenguaje de calle."
+      "focusPrompt": "Aborda un dolor real de un pequeño comercio, clínica o negocio local (reseñas, horarios, proveedores, reposición, clientes fieles) en lenguaje de calle. Exige una capacidad tecnológica nueva acreditada, comparación con antecedentes y experimento verificable; no basta con consejos tradicionales."
     },
     {
       "id": "despacho-administracion-pyme",
@@ -103,7 +122,7 @@
         "csv",
         "verifactu"
       ],
-      "focusPrompt": "Diseña un flujo sobrio de 0 € para reducir el papeleo administrativo (facturas, albaranes, conciliación, carpetas) con revisión humana antes de gestoría."
+      "focusPrompt": "Demuestra una capacidad reciente para interpretar documentos y ejecutar operaciones administrativas con trazabilidad y revisión humana; declara costes, integración y límites. No basta con exportar CSV o clasificar carpetas."
     },
     {
       "id": "ahorro-sobreprecio-software",
@@ -119,7 +138,7 @@
         "alternativa",
         "ahorro"
       ],
-      "focusPrompt": "Compara con honestidad cuándo una cuota comercial con etiqueta inteligente merece la pena y cuándo una alternativa libre o plantilla sencilla resuelve lo mismo gratis."
+      "focusPrompt": "Contrasta el coste total y la capacidad nueva demostrable de una solución reciente frente a alternativas abiertas. No confundas una plantilla gratuita con innovación ni una API con gratuidad."
     },
     {
       "id": "educacion-criterio-familiar",
@@ -136,7 +155,7 @@
         "critico",
         "familia"
       ],
-      "focusPrompt": "Orienta a padres, madres, docentes y maestros de oficio para usar la IA como gimnasio de criterio propio y no como delegación pasiva."
+      "focusPrompt": "Orienta a padres, madres, docentes y maestros de oficio para usar la IA como gimnasio de criterio propio y no como delegación pasiva. Exige una capacidad tecnológica nueva acreditada, comparación con antecedentes y experimento verificable; no basta con consejos tradicionales."
     },
     {
       "id": "mayores-burocracia-clara",
@@ -153,7 +172,7 @@
         "subvencion",
         "ciudadania"
       ],
-      "focusPrompt": "Explica cómo traducir trámites, cartas oficiales o solicitudes públicas a lenguaje comprensible sin comprometer privacidad ni sustituir el trato humano."
+      "focusPrompt": "Explica cómo traducir trámites, cartas oficiales o solicitudes públicas a lenguaje comprensible sin comprometer privacidad ni sustituir el trato humano. Exige una capacidad tecnológica nueva acreditada, comparación con antecedentes y experimento verificable; no basta con consejos tradicionales."
     },
     {
       "id": "defensa-ruido-honestidad",
@@ -170,15 +189,23 @@
         "privacidad",
         "rgpd"
       ],
-      "focusPrompt": "Ofrece un escudo práctico y sereno frente a reclamaciones masivas, cláusulas abusivas, suplantaciones o riesgos reales de privacidad para una pequeña empresa."
+      "focusPrompt": "Ofrece un escudo práctico y sereno frente a reclamaciones masivas, cláusulas abusivas, suplantaciones o riesgos reales de privacidad para una pequeña empresa. Exige una capacidad tecnológica nueva acreditada, comparación con antecedentes y experimento verificable; no basta con consejos tradicionales."
     },
     {
       "id": "artesania-local-hardware-modesto",
       "cell": "modernize",
       "preferredAuthor": "AIDux",
       "label": "Modelos locales y ordenadores de oficina sin cuotas",
-      "keywords": ["slm", "local", "ordenador", "hardware", "cuantizacion", "offline", "carpeta"],
-      "focusPrompt": "Explica con analogías cotidianas cómo aprovechar el ordenador actual de la oficina con herramientas abiertas gratuitas sin tecnicismos vacíos."
+      "keywords": [
+        "slm",
+        "local",
+        "ordenador",
+        "hardware",
+        "cuantizacion",
+        "offline",
+        "carpeta"
+      ],
+      "focusPrompt": "Investiga una capacidad multimodal o agente local reciente y específica, indicando hardware medido o requisitos documentados, licencia, esfuerzo y prueba. No basta con presentar modelos locales genéricos."
     }
   ],
   "antiSlop": {
@@ -230,8 +257,6 @@
       "tu propio ordenador",
       "sin cuota",
       "sin suscripcion",
-      "plantilla",
-      "csv",
       "ollama"
     ]
   }

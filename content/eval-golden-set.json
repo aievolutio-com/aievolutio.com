@@ -1,6 +1,6 @@
 {
   "version": "1.5.0",
-  "description": "Golden Dataset de evaluación adversarial (Eval-Driven Development) para evitar deriva semántica y LLM slop en AIEvolutio.",
+  "description": "Golden Dataset de evaluación adversarial (Eval-Driven Development) para evitar deriva semántica y LLM slop en AIEvolutio. Los goodSamples validan estilo Anti-Slop, no novedad tecnológica; esta se comprueba por separado.",
   "goodSamples": [
     {
       "id": "gold-diccionario-sin-miedo",
@@ -54,6 +54,62 @@
       ],
       "expectedPass": false,
       "expectedReason": "Fuente opaca de redirección Vertex AI o blog comercial SaaS"
+    }
+  ],
+  "noveltyRegressionCases": [
+    {
+      "id": "office-only",
+      "reviewOverrides": {
+        "officeOnlyOutcome": true
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "old-equivalent",
+      "reviewOverrides": {
+        "equivalentBeforeCutoff": true
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "marketing-only",
+      "reviewOverrides": {
+        "materialCapabilityDelta": false
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "no-audience-fit",
+      "reviewOverrides": {
+        "audienceFit": false
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "false-production-claim",
+      "reviewOverrides": {
+        "maturityAndCostHonest": false
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "no-reproducible-test",
+      "reviewOverrides": {
+        "reproducibleTest": false
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "unsupported-body",
+      "reviewOverrides": {
+        "articleMatchesClaim": false
+      },
+      "expectedPass": false
+    },
+    {
+      "id": "supported-pilot",
+      "reviewOverrides": {},
+      "expectedPass": true
     }
   ]
 }

@@ -273,8 +273,14 @@ jobs:
 
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             DIGEST_FILE="docs/daily-digest.md"
-            if [ -f "/tmp/daily-digest-latest.md" ]; then
-              DIGEST_FILE="/tmp/daily-digest-latest.md"
+            # Publish the accepted tree's report, never a draft retained before CI/reset.
+            if [ "$TECH_FAILED" = "true" ] || [ "$CONTENT_FAILED" = "true" ] || [ "$VERIFY_FAILED" = "true" ] || [ "${{ steps.final-verify.outcome }}" = "failure" ]; then
+              DIGEST_FILE="/tmp/blocked-cycle-digest.md"
+              {
+                echo "# Ciclo bloqueado — $TODAY"
+                echo "La ejecución no acredita una nueva publicación. No se difunde el informe provisional."
+                echo "Consulte la incidencia ci-blocked y los registros de esta ejecución."
+              } > "$DIGEST_FILE"
             fi
             if [ -f "$DIGEST_FILE" ]; then
               gh label create "weekly-digest" --color "1E6091" --description "Informe semanal consolidado de evolución autónoma" --force || true

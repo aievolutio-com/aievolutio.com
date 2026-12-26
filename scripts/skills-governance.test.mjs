@@ -1,3 +1,4 @@
+import { reviewedFixture } from "./fixtures/technology-novelty-fixtures.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -176,7 +177,7 @@ test("Synthetic Pyme Jury evaluates F >= 0.80 with mocked LLM and vetoes low-val
     0.872,
   );
 
-  const cleanDraft = {
+  const officeDraft = {
     title: "Ordenar presupuestos en tu taller con una hoja limpia de 0 €",
     clarityNote: "En 30 segundos: prepara una tabla de diez partidas en local antes del lunes.",
     body:
@@ -184,6 +185,16 @@ test("Synthetic Pyme Jury evaluates F >= 0.80 with mocked LLM and vetoes low-val
       "**Pasos accionables para aplicar hoy:**\n1. Anota tus diez tarifas.\n2. Dicta la nota tras la visita.\n3. Revisa siempre importes antes de enviar.",
   };
 
+  const officeVeto = await evaluateWithSyntheticPymeJury(officeDraft, { policy });
+  assert.equal(officeVeto.passed, false, "Una hoja útil y clara ya no acredita innovación");
+  assert.equal(officeVeto.mode, "novelty-veto");
+  const cleanDraft = await reviewedFixture({
+    ...officeDraft,
+    title: "Seguimiento de pasos en vídeo para un piloto de montaje supervisado",
+    body: "El taller prueba una API con vídeos sin datos de clientes. La persona revisa cada aviso. " +
+      "El piloto tiene coste por uso y requiere un técnico. No actúa sobre máquinas.\n\n" +
+      "**Pasos accionables para aplicar hoy:**\n1. Graba un montaje de prueba.\n2. Revisa los pasos detectados.\n3. Anota si detecta un paso omitido.",
+  });
   const passRes = await evaluateWithSyntheticPymeJury(cleanDraft, {
     policy,
     llmFn: async () =>
