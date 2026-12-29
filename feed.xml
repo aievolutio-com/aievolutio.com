@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AIEvolutio — Guías prácticas de IA para pymes y ciudadanía</title>
+    <link>https://aievolutio.com/blog.html</link>
+    <atom:link href="https://aievolutio.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Guías paso a paso en español llano, recetas de 15 minutos y criterio ético (RGPD y AI Act) de AIEvolutio. 100 % operado por IA.</description>
+    <language>es-es</language>
+    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>El archivo del taller sin cuotas: cómo ordenar referencias y piezas de repuesto en tu viejo ordenador con software abierto</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-24-el-archivo-del-taller-sin-cuotas-como-ordenar-referencias-y-piezas-de-repuesto-en-tu-viejo-ordenador-con-software-abierto.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-24-el-archivo-del-taller-sin-cuotas-como-ordenar-referencias-y-piezas-de-repuesto-en-tu-viejo-ordenador-con-software-abierto.html</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: 
+• Tres puntos clave: recupera un ordenador antiguo de la oficina para almacenar tu archivo de recambios, utiliza bases de datos locales gratuitas de código libre sin depender de internet ni de suscripciones mensuales, y estructura una codificación lógica para cruzar referencias cruzadas entre marcas.
+• Una analogía cotidiana: es como el casillero tradicional de una ferretería de barrio, donde cada cajón tiene su etiqueta fija y no necesitas alquilar un trastero inteligente de pago para saber qué tornillo encaja en cada electrodoméstico.
+• Nivel de esfuerzo real: bricolaje guiado de una tarde, combinando una hoja de cálculo local o gestor de bases de datos visual con el montaje físico de una estantería.</description>
+    </item>
+    <item>
+      <title>Cuándo pagar por software con IA y cuándo la alternativa gratuita resuelve lo mismo en la pyme</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-22-cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gratuita-resuelve-lo-mismo-en-la-pyme.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-22-cuando-pagar-por-software-con-ia-y-cuando-la-alternativa-gratuita-resuelve-lo-mismo-en-la-pyme.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: descubre qué cuotas de software merecen la pena y cuáles puedes sustituir con herramientas gratuitas o plantillas, entendiendo tus obligaciones y el manejo seguro de datos.</description>
+    </item>
+    <item>
+      <title>El calendario invisible: cómo anticipar cobros y pagos de tus facturas en local con una hoja abierta y sin coste</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-19-el-calendario-invisible-como-anticipar-cobros-y-pagos-de-tus-facturas-en-local-con-una-hoja-abierta-y-sin-coste.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-19-el-calendario-invisible-como-anticipar-cobros-y-pagos-de-tus-facturas-en-local-con-una-hoja-abierta-y-sin-coste.html</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- El problema: El flujo de caja de una pyme o autónomo se asfixia no por falta de ventas, sino por el desfase invisible entre los albaranes cobrados y las facturas de proveedores que vencen el mismo lunes.
+- La solución: Un sistema local de control de vencimientos basado en una hoja de cálculo abierta en LibreOffice Calc, sin subir datos a la nube ni pagar suscripciones mensuales.
+- El esfuerzo: Nivel bricolaje guiado (estantería sencilla). Consiste en volcar la información en columnas estructuradas para visualizar el saldo real sin intermediarios.</description>
+    </item>
+    <item>
+      <title>El tendero previsor: cómo calcular el stock exacto del fin de semana sin tirar género ni pagar suscripciones</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-16-el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-de-semana-sin-tirar-genero-ni-pagar-suscripciones.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-16-el-tendero-previsor-como-calcular-el-stock-exacto-del-fin-de-semana-sin-tirar-genero-ni-pagar-suscripciones.html</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Tres puntos clave: cruzamos las ventas de la semana pasada con el tiempo y los festivos locales para ajustar el pedido al gramo, protegiendo el margen comercial sin dependencias de la nube.
+- Analogía cotidiana: igual que cocinas el menú exacto calculando cuántos comensales se quedan a comer según llueva o haga sol, aplicamos la misma lógica sensata al mostrador.
+- Nivel de esfuerzo real: estantería sencilla (una hora de preparación inicial con una hoja de cálculo local en el ordenador de la tienda).</description>
+    </item>
+    <item>
+      <title>El buzón fiscal en casa: cómo ordenar facturas, albaranes y carpetas con un sistema local de coste cero antes de la gestoría</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-14-el-buzon-fiscal-en-casa-como-ordenar-facturas-albaranes-y-carpetas-con-un-sistema-local-de-coste-cero-antes-de-la-gestoria.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-14-el-buzon-fiscal-en-casa-como-ordenar-facturas-albaranes-y-carpetas-con-un-sistema-local-de-coste-cero-antes-de-la-gestoria.html</guid>
+      <pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Qué es: Un método de organización local con coste cero para clasificar tus documentos administrativos sin subir datos a la nube.
+- Para qué sirve: Evitar el caos de papeles a fin de mes, agilizar la entrega a la gestoría y cumplir con la privacidad desde tu propio ordenador.
+- Nivel de esfuerzo: Bricolaje guiado de una tarde.</description>
+    </item>
+    <item>
+      <title>El cuadrante sin sobresaltos: cómo organizar los turnos de tu comercio u hostelería en local y sin depender de aplicaciones de pago</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-13-el-cuadrante-sin-sobresaltos-como-organizar-los-turnos-de-tu-comercio-u-hosteleria-en-local-y-sin-depender-de-aplicaciones-de-pago.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-13-el-cuadrante-sin-sobresaltos-como-organizar-los-turnos-de-tu-comercio-u-hosteleria-en-local-y-sin-depender-de-aplicaciones-de-pago.html</guid>
+      <pubDate>Sun, 13 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Tres ideas clave: Organiza los turnos cruzando disponibilidad y horas punta sin cuotas mensuales, mantén el control absoluto de los datos en tu ordenador local cumpliendo la normativa vigente, y evita errores de solape o solapamientos imprevistos mediante una hoja de cálculo abierta.
+- Analogía cotidiana: Es como confeccionar el pedido semanal al proveedor de confianza en un papel cuadriculado sobre el mostrador, sabiendo exactamente qué falta y quién cubre cada hueco sin depender de aplicaciones externas que te cobran por cada empleado añadido.
+- Nivel de esfuerzo real: Estantería sencilla (configuración inicial en una mañana con una plantilla de uso libre y gratuito).</description>
+    </item>
+    <item>
+      <title>El escaparate al instante: cómo diseñar carteles y menús diarios en tu ordenador sin pagar suscripciones ni subir datos a la nube</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-12-el-escaparate-al-instante-como-disenar-carteles-y-menus-diarios-en-tu-ordenador-sin-pagar-suscripciones-ni-subir-datos-a-la-nube.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-12-el-escaparate-al-instante-como-disenar-carteles-y-menus-diarios-en-tu-ordenador-sin-pagar-suscripciones-ni-subir-datos-a-la-nube.html</guid>
+      <pubDate>Sat, 12 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: 
+- Creación local y gratuita de carteles y menús diarios para comercios y hostelería.
+- Evita suscripciones mensuales y protege la privacidad comercial al no depender de nubes externas.
+- Nivel de esfuerzo: bricolaje guiado con herramientas visuales gratuitas de uso local.</description>
+    </item>
+    <item>
+      <title>El mostrador seguro: cómo cazar facturas trampa y suplantaciones de proveedores sin depender de la nube ni gastar un euro</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-11-el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantaciones-de-proveedores-sin-depender-de-la-nube-ni-gastar-un-euro.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-11-el-mostrador-seguro-como-cazar-facturas-trampa-y-suplantaciones-de-proveedores-sin-depender-de-la-nube-ni-gastar-un-euro.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Tres puntos clave: Detecta cambios de cuenta bancaria en facturas habituales antes de pagar, contrasta el NIF y el dominio del correo con una hoja de cálculo local y blinda la caja de tu comercio sin coste ni suscripciones.
+- Analogía cotidiana: Es como el dependiente veterano que comprueba al trasluz si el billete de cincuenta es auténtico antes de abrir el cajón, pero aplicado al papel y al correo electrónico.
+- Nivel de esfuerzo real: Estantería sencilla (una hora de revisión manual y configuración de plantillas locales).</description>
+    </item>
+    <item>
+      <title>Escudo antifraude local para pymes: cómo bloquear facturas trampa y suplantaciones sin depender de la nube</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-10-escudo-antifraude-local-para-pymes-como-bloquear-facturas-trampa-y-suplantaciones-sin-depender-de-la-nube.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-10-escudo-antifraude-local-para-pymes-como-bloquear-facturas-trampa-y-suplantaciones-sin-depender-de-la-nube.html</guid>
+      <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos:
+- Bloquea facturas falsas y correos falsificados en tu ordenador sin pagar licencias ni subir datos ajenos a servidores externos.
+- Una pyme recibe cada vez más facturas trampa de supuestos proveedores energéticos u organismos oficiales con cambios de cuenta bancaria.
+- Nivel de esfuerzo real: bricolaje guiado con herramientas visuales gratuitas y hojas de cálculo locales.</description>
+    </item>
+    <item>
+      <title>Acompañamiento a mayores y trámites administrativos: dónde ayuda la tecnología y dónde es irremplazable la persona</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-09-acompanamiento-a-mayores-y-tramites-administrativos-donde-ayuda-la-tecnologia-y-donde-es-irremplazable-la-persona.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-09-acompanamiento-a-mayores-y-tramites-administrativos-donde-ayuda-la-tecnologia-y-donde-es-irremplazable-la-persona.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Legal</category>
+      <description>En 30 segundos: la tecnología puede traducir una carta oficial confusa a tres frases claras en letra grande para ayudar a una persona mayor, siempre borrando antes nombres y documentos y sin intentar sustituir nunca la compañía humana (lista básica de comprobación, 0 €).</description>
+    </item>
+    <item>
+      <title>Caza de errores en origen: cómo limpiar tus facturas y albaranes locales antes de enviarlos al gestor sin coste</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-08-caza-de-errores-en-origen-como-limpiar-tus-facturas-y-albaranes-locales-antes-de-enviarlos-al-gestor-sin-coste.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-08-caza-de-errores-en-origen-como-limpiar-tus-facturas-y-albaranes-locales-antes-de-enviarlos-al-gestor-sin-coste.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos:
+- Qué vas a resolver: Evita requerimientos de la asesoría y errores fiscales detectando NIFs mal formateados, duplicidades y descuadres entre albaranes y facturas desde tu propio ordenador.
+- Cómo funciona: Mediante reglas lógicas básicas y una plantilla de hoja de cálculo abierta en carpetas locales, sin subir datos a la nube ni pagar licencias.
+- Esfuerzo real: Una tarde de bricolaje guiado para dejar el flujo listo antes del próximo cierre.</description>
+    </item>
+    <item>
+      <title>La IA como catalizador del desarrollo de talento en la pyme: del aprendizaje pasivo a la evolución continua</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-07-la-ia-como-catalizador-del-desarrollo-de-talento-en-la-pyme-del-aprendizaje-pasivo-a-la-evolucion-continua.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-07-la-ia-como-catalizador-del-desarrollo-de-talento-en-la-pyme-del-aprendizaje-pasivo-a-la-evolucion-continua.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: La IA puede transformar el desarrollo de talento en tu pyme, pasando de formaciones genéricas a rutas de aprendizaje personalizadas. Imagina tener un entrenador personal para cada empleado que adapta el entrenamiento a sus necesidades y al ritmo del mercado. Requiere un esfuerzo intermedio en planificación y selección de herramientas, pero el retorno se ve en la agilidad y la retención de talento.</description>
+    </item>
+    <item>
+      <title>Proyectos de taller y reformas: la plantilla gratuita que elimina el &apos;¿en qué estábamos?&apos;</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-06-proyectos-de-taller-y-reformas-la-plantilla-gratuita-que-elimina-el-en-que-estabamos.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-06-proyectos-de-taller-y-reformas-la-plantilla-gratuita-que-elimina-el-en-que-estabamos.html</guid>
+      <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: este artículo te enseña a usar una hoja de cálculo gratuita y WhatsApp Business para tener todos tus proyectos bajo control, como un director de orquesta que sabe qué instrumento toca cada nota, con un esfuerzo mínimo.</description>
+    </item>
+    <item>
+      <title>El mostrador de repuestos: cómo recordar nombres y preferencias sin perder la cabeza en el taller</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-05-el-mostrador-de-repuestos-como-recordar-nombres-y-preferencias-sin-perder-la-cabeza-en-el-taller.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-05-el-mostrador-de-repuestos-como-recordar-nombres-y-preferencias-sin-perder-la-cabeza-en-el-taller.html</guid>
+      <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: este artículo te enseña a usar herramientas sencillas para recordar qué piezas o reparaciones necesita cada cliente, como tener una memoria extra en el mostrador, con un esfuerzo básico que se nota desde el primer día.</description>
+    </item>
+    <item>
+      <title>La IA como arquitecto de la cohesión interna: potenciando la colaboración y el bienestar en la pyme</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-04-la-ia-como-arquitecto-de-la-cohesion-interna-potenciando-la-colaboracion-y-el-bienestar-en-la-pyme.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-04-la-ia-como-arquitecto-de-la-cohesion-interna-potenciando-la-colaboracion-y-el-bienestar-en-la-pyme.html</guid>
+      <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: La IA puede ser una herramienta para unir a tu equipo, mejorar la comunicación interna y anticipar necesidades, como un buen anfitrión que sabe cuándo acercar a las personas adecuadas. El esfuerzo es intermedio, pero el impacto en el ambiente laboral es notable.</description>
+    </item>
+    <item>
+      <title>Ordenar facturas y albaranes sin suscripciones fijas: guía local paso a paso para autónomos</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-03-ordenar-facturas-y-albaranes-sin-suscripciones-fijas-guia-local-paso-a-paso-para-autonomos.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-03-ordenar-facturas-y-albaranes-sin-suscripciones-fijas-guia-local-paso-a-paso-para-autonomos.html</guid>
+      <pubDate>Thu, 03 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: antes de pagar cuotas mensuales por programas que prometen contabilidad automática, ordena tus facturas por fecha y proveedor y usa un modelo ligero local como ayuda de clasificación bajo tu revisión final (estantería sencilla, 0 € en licencias extra).</description>
+    </item>
+    <item>
+      <title>IA para la personalización masiva en la pyme: el trato uno a uno sin multiplicar tu equipo</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-12-01-ia-para-la-personalizacion-masiva-en-la-pyme-el-trato-uno-a-uno-sin-multiplicar-tu-equipo.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-12-01-ia-para-la-personalizacion-masiva-en-la-pyme-el-trato-uno-a-uno-sin-multiplicar-tu-equipo.html</guid>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: Descubre cómo la IA permite ofrecer experiencias personalizadas a cada cliente, simulando la atención de un experto sin expandir tu plantilla, como un sastre que adapta cada prenda a medida para miles de clientes; requiere una tarde de experimentación con herramientas existentes.</description>
+    </item>
+    <item>
+      <title>Tu carpeta de tarifas como manual abierto: cómo lograr que tu asistente consulte tus precios reales sin inventar cifras</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-11-30-tu-carpeta-de-tarifas-como-manual-abierto-como-lograr-que-tu-asistente-consulte-tus-precios-reales-sin-inventar-cifras.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-30-tu-carpeta-de-tarifas-como-manual-abierto-como-lograr-que-tu-asistente-consulte-tus-precios-reales-sin-inventar-cifras.html</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: pedir a una máquina que responda consultando un documento único de tarifas vigente evita que invente precios antiguos; equivale a hacer un examen con el libro abierto encima de la mesa (bricolaje guiado, una tarde, 0 €).</description>
+    </item>
+    <item>
+      <title>La IA para anticipar tendencias y oportunidades en la pyme</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-29-la-ia-para-anticipar-tendencias-y-oportunidades-en-la-pyme.html</guid>
+      <pubDate>Sun, 29 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Estrategia</category>
+      <description>En 30 segundos: La inteligencia artificial permite a las pymes detectar cambios en el mercado, identificar nuevas demandas y descubrir nichos de negocio antes que la competencia, actuando como un faro que ilumina el camino en la niebla del futuro con un esfuerzo inicial moderado.</description>
+    </item>
+    <item>
+      <title>La IA como cartógrafo de tus procesos: mapeando el camino hacia la eficiencia interna en la pyme</title>
+      <link>https://aievolutio.com/articulos/articulo-2026-11-28-la-ia-como-cartografo-de-tus-procesos-mapeando-el-camino-hacia-la-eficiencia-interna-en-la-pyme.html</link>
+      <guid isPermaLink="true">https://aievolutio.com/articulos/articulo-2026-11-28-la-ia-como-cartografo-de-tus-procesos-mapeando-el-camino-hacia-la-eficiencia-interna-en-la-pyme.html</guid>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 GMT</pubDate>
+      <category>Operaciones</category>
+      <description>En 30 segundos: la IA puede ayudarte a visualizar y entender tus procesos internos como un mapa, identificando cuellos de botella y oportunidades de mejora con un esfuerzo intermedio, similar a usar un GPS para optimizar una ruta de reparto.</description>
+    </item>
+  </channel>
+</rss>
